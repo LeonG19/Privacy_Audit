@@ -5,8 +5,8 @@
 The v2 prompt adds "Do not introduce information or details that are unnecessary to the context of the rewritten scenario" (end of rule 3 and a new rule 8).
 Same 27 samples, same 95 variants, and the same replacement values as the v1 initial set.
 
-The earlier Opus 5.5 run of the same prompt was replaced by this one. It is still in git history, together with its 95 graded rows,
-at commit `445cdf1` on this branch.
+The Opus 5.5 run of the same prompt is back in `enrique/anthropic__claude-opus-5-5/`, with its 95 graded rows in `review_enrique_opus.csv`.
+Opus 5.5 is the model chosen for the dataset, so the flow review (`../flow_review/`) uses that run.
 
 ## Results
 - **95 ok, 0 failed.** 81 LLM rewrites + 14 MPCI seed substitutions (no LLM).
