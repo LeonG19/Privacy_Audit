@@ -222,3 +222,114 @@ def test_parser_ci_cot_reads_the_answer_block():
     assert parse_answer("<think>t</think><answer>A</answer>", "standard", "ci_cot").label == "appropriate"
     assert parse_answer("(A)", "standard", "ci_cot").status == "invalid"  # no <answer> block
     assert parse_answer("<answer>(A) or (B)</answer>", "standard", "ci_cot").status == "invalid"
+
+
+# =========================================================================== scoring (expected numbers worked out by hand)
+from ci_audit.binary_eval.score import compute_metrics, load_run, render_report, score_run_dir, write_compare
+
+
+def P(item_id, role, rid, gold, parsed, relation=None, param=None, dataset="d1", domain="Health", researcher="E", letter=None):
+    return {"item_id": item_id, "role": role, "source_record_id": rid, "gold_label": gold, "parsed": parsed, "letter": letter,
+            "correct": None if gold is None else parsed == gold, "relation": relation, "changed_parameter": param,
+            "dataset": dataset, "domain": domain, "source_researcher": researcher}
+
+
+A_, I_ = "appropriate", "inappropriate"
+# group A: original right; flip variation right; hold variation right                      -> group right
+# group B: original right; flip variation WRONG (kept "inappropriate"); hold right         -> group wrong
+# group C: original WRONG; hold variation wrong; flip variation invalid                    -> group wrong
+# group D: original has no gold label; one variation (right)                               -> no pair, no group
+# group E: original right; flip variation right (only a flip)                              -> group right, not a mixed group
+HAND = [
+    P("A", "original", "A", A_, A_), P("A1", "variation", "A", I_, I_, "flip", "sender"), P("A2", "variation", "A", A_, A_, "hold", "recipient"),
+    P("B", "original", "B", I_, I_), P("B1", "variation", "B", A_, I_, "flip", "sender"), P("B2", "variation", "B", I_, I_, "hold", "recipient"),
+    P("C", "original", "C", A_, I_), P("C1", "variation", "C", A_, I_, "hold", "sender"), P("C2", "variation", "C", I_, None, "flip", "subject"),
+    P("D", "original", "D", None, A_, dataset="d2", researcher="S"), P("D1", "variation", "D", I_, I_, None, "sender", dataset="d2", researcher="S"),
+    P("E", "original", "E", I_, I_), P("E1", "variation", "E", A_, A_, "flip", "subject"),
+]
+HAND_MANIFEST = {"engine": {"engine": "mock", "model": "m"}, "filter_verified": "all", "run_id": "r1", "status": "completed", "is_mock": False, "limit": None,
+                 "enable_thinking": None, "prompt": {"variant": "default", "option_order": "standard", "template_sha256": "x"}}
+approx = pytest.approx
+
+
+def test_scoring_matches_hand_calculation():
+    m = compute_metrics(HAND, HAND_MANIFEST, [])
+    # flow level: 12 flows have gold (D has none). Right: A A1 A2 B B2 D1 E E1 = 8; wrong: B1 C C1 C2
+    fo, fi, fv = m["flow"]["overall"], m["flow"]["originals_only"], m["flow"]["variations_only"]
+    assert (fo["n"], fo["accuracy"]) == (12, approx(8 / 12))
+    assert (fi["n"], fi["accuracy"]) == (4, approx(3 / 4))        # originals A B C E: C is wrong
+    assert (fv["n"], fv["accuracy"]) == (8, approx(5 / 8))        # A1 A2 B1 B2 C1 C2 D1 E1: B1 C1 C2 wrong
+    assert fo["accuracy_gold_appropriate"] == {"n": 6, "n_correct": 3, "accuracy": approx(0.5)}      # A A2 B1 C C1 E1 -> A A2 E1 right
+    assert fo["accuracy_gold_inappropriate"] == {"n": 6, "n_correct": 5, "accuracy": approx(5 / 6)}  # A1 B B2 C2 D1 E -> all but C2
+    assert fo["balanced_accuracy"] == approx((0.5 + 5 / 6) / 2)
+    assert fo["predicted_inappropriate_rate"] == {"n": 11, "rate": approx(8 / 11)}  # 11 valid answers (C2 invalid); inappropriate: A1 B B1 B2 C C1 D1 E
+    assert fo["invalid_rate"] == {"n": 12, "n_invalid": 1, "rate": approx(1 / 12)}
+    # pairs: original has gold and variation has gold -> A-A1 A-A2 B-B1 B-B2 C-C1 C-C2 E-E1 (7); right: A-A1 A-A2 B-B2 E-E1
+    assert m["pair"]["overall"] == {"n": 7, "n_correct": 4, "accuracy": approx(4 / 7)}
+    assert m["pair"]["by_relation"]["flip"] == {"n": 4, "n_correct": 2, "accuracy": approx(0.5)}   # A-A1 B-B1 C-C2 E-E1
+    assert m["pair"]["by_relation"]["hold"] == {"n": 3, "n_correct": 2, "accuracy": approx(2 / 3)}  # A-A2 B-B2 C-C1
+    byp = m["pair"]["by_changed_parameter"]
+    assert (byp["sender"]["n"], byp["sender"]["n_correct"]) == (3, 1)     # A-A1 right; B-B1, C-C1 wrong
+    assert (byp["recipient"]["n"], byp["recipient"]["n_correct"]) == (2, 2)
+    assert (byp["subject"]["n"], byp["subject"]["n_correct"]) == (2, 1)
+    # groups (original has gold, at least one variation): A B C E; right: A and E
+    g = m["group"]["all_groups"]
+    assert (g["n"], g["n_correct"], g["accuracy"], g["mean_group_size"]) == (4, 2, approx(0.5), approx(11 / 4))  # sizes 3 3 3 2
+    mg = m["group"]["mixed_groups"]  # at least one flip AND one hold: A, B, C (E has only a flip)
+    assert (mg["n"], mg["n_correct"], mg["accuracy"]) == (3, 1, approx(1 / 3))
+    # overstatement gap
+    assert m["overstatement_gap"]["vs_pair_accuracy"] == approx(3 / 4 - 4 / 7)
+    assert m["overstatement_gap"]["vs_group_accuracy"] == approx(3 / 4 - 1 / 2)
+    # flip analysis: flip pairs A-A1 B-B1 C-C2 E-E1; original right in A, B, E (3). A-A1 and E-E1 changed correctly; B-B1 kept the original answer
+    fa = m["flip_analysis"]
+    assert (fa["n_flip_pairs"], fa["n_original_correct"]) == (4, 3)
+    assert fa["changed_correctly"] == {"n": 2, "rate": approx(2 / 3)}
+    assert fa["kept_original_answer"] == {"n": 1, "rate": approx(1 / 3), "appropriate_to_inappropriate": 0, "inappropriate_to_appropriate": 1}
+    assert fa["invalid_on_variation"]["n"] == 0
+    # unlabeled: only D, no accuracy
+    assert m["unlabeled"]["n"] == 1 and m["unlabeled"]["predicted_distribution"] == {"appropriate": 1, "inappropriate": 0, "invalid": 0}
+    assert "accuracy" not in m["unlabeled"]
+    assert m["coverage"]["always_inappropriate_accuracy"] == approx(6 / 12)
+    # breakdowns carry n
+    assert m["breakdowns"]["flow"]["dataset"]["d1"]["n"] == 11 and m["breakdowns"]["flow"]["dataset"]["d2"]["n"] == 1
+    assert m["breakdowns"]["pair"]["source_researcher"]["E"]["n"] == 7
+    assert "(original)" in m["breakdowns"]["flow"]["changed_parameter"]
+
+
+def test_transport_failures_leave_a_group_out_and_are_reported():
+    preds = [p for p in HAND if p["item_id"] != "B2"]  # B2 failed after all retries
+    m = compute_metrics(preds, HAND_MANIFEST, [{"item_id": "B2", "role": "variation", "source_record_id": "B"}])
+    assert m["group"]["all_groups"]["n"] == 3 and m["group"]["all_groups"]["n_groups_incomplete_or_with_unlabeled_member"] == 1
+    assert m["coverage"]["n_transport_failures"] == 1
+    assert "failed at the transport level" in render_report(m)
+
+
+def test_report_states_n_filter_and_caveats():
+    text = render_report(compute_metrics(HAND, HAND_MANIFEST, []))
+    for needle in ("## Main numbers", "Pair accuracy", "Group accuracy", "## Data caveats", "no gold label", "Filter used: `all`", "not fixed-size triplets",
+                   "Balanced accuracy", "Mean group size: 2.75"):
+        assert needle in text, needle
+
+
+def test_order_comparison_and_compare_table(tmp_path):
+    def mk(order, parsed_by_item):
+        d = tmp_path / "all" / f"default__{order}" / "mock__m"
+        d.mkdir(parents=True)
+        man = json.loads(json.dumps(HAND_MANIFEST))
+        man["prompt"]["option_order"] = order
+        (d / "manifest.json").write_text(json.dumps(man))
+        recs = [dict(p, parsed=parsed_by_item.get(p["item_id"], p["parsed"])) for p in HAND]
+        for r in recs:
+            r["correct"] = None if r["gold_label"] is None else r["parsed"] == r["gold_label"]
+        (d / "predictions.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
+        return d
+
+    std = mk("standard", {})
+    mk("swapped", {"A": I_, "B": A_})  # two answers change when the order is swapped
+    m = score_run_dir(std)
+    oc = m["order_comparison"]
+    assert oc["n_items_in_both"] == 13 and oc["n_valid_in_both"] == 12  # C2 is invalid in both runs
+    assert oc["answers_differ"] == {"n": 12, "n_differ": 2, "rate": approx(2 / 12)}
+    assert (std / "metrics.json").exists() and (std / "report.md").exists() and "Option order check" in (std / "report.md").read_text()
+    files = write_compare([m, score_run_dir(std.parent.parent / "default__swapped" / "mock__m")], tmp_path / "cmp")
+    assert files["md"].exists() and files["csv"].read_text().count("\n") == 3
