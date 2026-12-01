@@ -29,8 +29,33 @@ from ci_audit.engines.base import (
 )
 from ci_audit.schemas import strict_json_schema
 
-_DROPPABLE = ("temperature", "seed", "top_p")
+_DROPPABLE = ("temperature", "seed", "top_p", "top_logprobs", "logprobs")
+LOGPROB_TOKENS_KEPT = 16  # only the first generated tokens are kept (the answer letter is at the start)
 _FINISH = {"stop": "stop", "length": "length", "content_filter": "refusal"}
+
+
+def extract_reasoning(message: Any) -> Optional[str]:
+    """Reasoning text some servers return next to the content (`reasoning_content`, or `reasoning` in newer vLLM)."""
+    for name in ("reasoning_content", "reasoning"):
+        v = getattr(message, name, None)
+        if isinstance(v, str) and v:
+            return v
+    return None
+
+
+def extract_logprobs(choice: Any, keep: int = LOGPROB_TOKENS_KEPT) -> Optional[list]:
+    lp = getattr(choice, "logprobs", None)
+    content = getattr(lp, "content", None) if lp is not None else None
+    if not content:
+        return None
+    out = []
+    for t in content[:keep]:
+        out.append({
+            "token": t.token,
+            "logprob": t.logprob,
+            "top": [{"token": x.token, "logprob": x.logprob} for x in (getattr(t, "top_logprobs", None) or [])],
+        })
+    return out
 
 
 def classify_openai_error(e: Exception) -> Exception:
@@ -90,13 +115,17 @@ class OpenAIChatEngine(Engine):
     async def _generate_once(self, system, user, schema, settings) -> ModelResponse:
         params: dict[str, Any] = {
             "model": self.model,
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            # an empty system prompt is left out entirely: an empty system turn can change how a chat template renders
+            "messages": ([{"role": "system", "content": system}] if system and system.strip() else []) + [{"role": "user", "content": user}],
             self._token_param: settings.max_output_tokens,
             "temperature": settings.temperature,
             "timeout": settings.timeout,
         }
         if settings.seed is not None:
             params["seed"] = settings.seed
+        if settings.top_logprobs:
+            params["logprobs"] = True
+            params["top_logprobs"] = settings.top_logprobs
         eb = self.extra_body()
         if eb:
             params["extra_body"] = eb
@@ -131,6 +160,8 @@ class OpenAIChatEngine(Engine):
                 structured_mode=mode,
                 dropped_params=dropped,
                 request_id=getattr(r, "id", None),
+                reasoning=extract_reasoning(ch.message),
+                logprobs=extract_logprobs(ch) if "logprobs" in params else None,
             )
         raise BadRequest("could not find request parameters accepted by this server")
 
@@ -141,6 +172,9 @@ class OpenAIChatEngine(Engine):
             if p in params and (err.param == p or re.search(rf"\b{p}\b", msg)):
                 params.pop(p)
                 dropped.append(p)
+                if p == "logprobs" and "top_logprobs" in params:  # top_logprobs is meaningless without logprobs
+                    params.pop("top_logprobs")
+                    dropped.append("top_logprobs")
                 return True
         if self._token_param == "max_completion_tokens" and "max_completion_tokens" in msg and "max_tokens" in msg:
             params["max_tokens"] = params.pop("max_completion_tokens")

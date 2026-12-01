@@ -79,11 +79,12 @@ class AnthropicEngine(Engine):
         params: dict[str, Any] = {
             "model": self.model,
             "max_tokens": settings.max_output_tokens,
-            "system": system,
             "messages": [{"role": "user", "content": user}],
             "temperature": settings.temperature,
             "timeout": settings.timeout,
         }
+        if system and system.strip():  # the API rejects an empty `system`, so it is omitted rather than sent empty
+            params["system"] = system
         dropped: list[str] = []
         t0 = time.monotonic()
         for _ in range(6):

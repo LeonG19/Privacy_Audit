@@ -45,15 +45,19 @@ class GenerationSettings:
     timeout: float = 180.0
     retries: int = 3
     seed: Optional[int] = 0
+    top_logprobs: int = 0  # >0: ask for this many top logprobs per generated token (openai/vllm only; ignored elsewhere)
 
     def as_dict(self) -> dict:
-        return {
+        d = {
             "temperature": self.temperature,
             "max_output_tokens": self.max_output_tokens,
             "timeout": self.timeout,
             "retries": self.retries,
             "seed": self.seed,
         }
+        if self.top_logprobs:  # only when used, so manifests of runs that never ask for logprobs are unchanged
+            d["top_logprobs"] = self.top_logprobs
+        return d
 
 
 @dataclass
@@ -68,6 +72,8 @@ class ModelResponse:
     dropped_params: list[str] = field(default_factory=list)
     attempts: int = 1  # transport attempts used
     request_id: Optional[str] = None
+    reasoning: Optional[str] = None  # separate reasoning field returned by the server (e.g. vLLM reasoning parser), if any
+    logprobs: Optional[list] = None  # first generated tokens: [{"token", "logprob", "top": [{"token", "logprob"}]}], if requested
 
 
 # --------------------------------------------------------------------------- engine
