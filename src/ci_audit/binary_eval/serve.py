@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from ci_audit.binary_eval import BinaryEvalError
+from ci_audit.storage import utcnow
 
 LOG_TAIL_LINES = 40
 # flags scripts/serve_vllm.sh already sets itself: passing them again would duplicate the flag, so they are turned
@@ -158,7 +159,7 @@ class VLLMServer:
                           "extra_args": rest, "log": str(c.log_path), "timeout_s": c.timeout}
         Path(c.log_path).parent.mkdir(parents=True, exist_ok=True)
         self._log = open(c.log_path, "ab")
-        self._log.write(f"\n===== {time.strftime('%Y-%m-%dT%H:%M:%S')} starting {c.model} =====\n".encode())
+        self._log.write(f"\n===== {utcnow()} starting {c.model} =====\n".encode())
         self._log.flush()
         self._install_signal_handlers()
         atexit.register(self.stop)
