@@ -200,6 +200,12 @@ Options worth knowing: `--filter-verified true_only` (drop variations whose `ver
 [prompts/binary_eval/ci_cot_system.j2](prompts/binary_eval/ci_cot_system.j2)** (the file is used literally, replacing the `TODO` placeholder). Answers that cannot be parsed are
 recorded as `invalid` (no follow-up question is ever sent) and count as wrong; transport failures after all retries go to `failures.jsonl` instead and are retried by `--resume`.
 
+**Unattended campaign:** `scripts/run_binary_eval_campaign.sh` runs a fixed job list (OpenAI mid-tier, Llama-3.1-8B, Qwen3.8-27B-FP8, Llama-3.1-70B-AWQ; standard and swapped order each),
+with time limits, one retry per job, `--resume` on every attempt, and a final `results/binary_eval/_compare/compare.md` plus `campaign/<run>/SUMMARY.md`
+(`setsid nohup scripts/run_binary_eval_campaign.sh > campaign/driver.log 2>&1 &`; a `DONE` file marks the end). Use `--max-spend-usd` with `--price-in/--price-out` to cap a paid run.
+Environment notes for this machine: use a vLLM env whose PyTorch matches the NVIDIA driver (CUDA 12.8 here: `/mnt/lagarza3/envs/vllm-gemma4-cu128`; the cu130 env cannot start), run the client with an interpreter whose NumPy/SciPy are consistent,
+and if the saved Hugging Face login expired set `HF_HUB_DISABLE_IMPLICIT_TOKEN=1` (an expired token is rejected even for public repos; `HF_HUB_OFFLINE=1` once the weights are cached).
+
 Output: `results/binary_eval/<filter>/<prompt_variant>__<option_order>/<engine>__<model-slug>/` with `predictions.jsonl` (one record per item, written as it finishes),
 `failures.jsonl`, `manifest.json` (git commit, CLI args, sha256 of both input CSVs and the prompt, engine, generation settings, serve settings), `metrics.json` and `report.md`.
 `--resume` refuses to continue if the prompt, an input CSV or the generation settings changed; `--force` archives the old folder as `*.bak-<timestamp>`.
