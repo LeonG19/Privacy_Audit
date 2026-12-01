@@ -24,6 +24,7 @@ export PATH="$VLLM_ENV/bin:$PATH" PYTHONPATH="$ROOT/src"
 export HF_HOME="${HF_HOME:-/mnt/lagarza3/hf_cache}"
 export HF_HUB_DISABLE_IMPLICIT_TOKEN=1   # the saved Hugging Face login in $HF_HOME/token has expired; an expired token is rejected even on public repos
 export HF_HUB_OFFLINE=1                  # every model below is already in $HF_HOME: no network or token needed at serve time
+export VLLM_USE_FLASHINFER_SAMPLER=0      # no nvcc on this machine: the FlashInfer sampler would try to JIT-compile and crash at warmup
 export CUDA_VISIBLE_DEVICES="${GPU:-2}"  # GPUs 0 and 1 belong to another user's jobs
 GPU_INDEX="${GPU:-2}"
 PORT="${SERVE_PORT:-18765}"
