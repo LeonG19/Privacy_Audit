@@ -333,3 +333,329 @@ def test_order_comparison_and_compare_table(tmp_path):
     assert (std / "metrics.json").exists() and (std / "report.md").exists() and "Option order check" in (std / "report.md").read_text()
     files = write_compare([m, score_run_dir(std.parent.parent / "default__swapped" / "mock__m")], tmp_path / "cmp")
     assert files["md"].exists() and files["csv"].read_text().count("\n") == 3
+
+
+# =========================================================================== running: resume, failures, manifests
+from ci_audit import cli
+from ci_audit.binary_eval.run import BinaryEvalSpec, answer_logprobs, run_binary_eval, run_dir_for
+from ci_audit.engines.base import AuthenticationFailed, ServerUnavailable
+from ci_audit.engines.mock import MockEngine
+
+
+def make_spec(tmp_path, csvs, responder=None, order="standard", prompts_dir=None, **kw):
+    engine = kw.pop("engine", None) or MockEngine(responder=responder or (lambda s, u: "(A)"))
+    engine.retry_base_delay = 0.0
+    items = build_items(*csvs)
+    return BinaryEvalSpec(engine=engine, settings=GenerationSettings(retries=0), prompt=BinaryPrompt(prompts_dir or ROOT / "prompts", "default", order),
+                          items=items, results_root=tmp_path / "res", input_files={"originals": csvs[0], "variations": csvs[1]}, concurrency=3,
+                          show_progress=False, **kw)
+
+
+def read_preds(rdir):
+    return [json.loads(l) for l in (rdir / "predictions.jsonl").read_text().splitlines() if l.strip()]
+
+
+def test_run_writes_records_manifest_and_maps_letters_by_option_order(tmp_path, fixture_csvs):
+    res = run_binary_eval(make_spec(tmp_path, fixture_csvs))
+    rdir = res["run_dir"]
+    assert rdir == run_dir_for(tmp_path / "res", "all", "default", "standard", "mock", "mock-model")
+    assert rdir.relative_to(tmp_path / "res").parts == ("all", "default__standard", "mock__mock-model")
+    recs = read_preds(rdir)
+    assert len(recs) == 9 and (rdir / "failures.jsonl").read_text() == ""
+    by = {r["item_id"]: r for r in recs}
+    assert by["O1"]["parsed"] == "appropriate" and by["O1"]["correct"] is True        # (A) = Yes under the standard order, gold appropriate
+    assert by["O2"]["correct"] is False and by["O3"]["correct"] is None                # O3 has no gold label: predicted, never scored
+    assert by["O1::sender::0"]["relation"] == "flip" and by["O1"]["option_order"] == "standard" and by["O1"]["prompt_variant"] == "default"
+    assert len(by["O1"]["prompt_template_sha256"]) == 64 and len(by["O1"]["rendered_prompt_sha256"]) == 64 and by["O1"]["raw_output"] == "(A)"
+    man = json.loads((rdir / "manifest.json").read_text())
+    assert man["status"] == "completed" and man["prompt"]["template_sha256"] == by["O1"]["prompt_template_sha256"]
+    assert set(man["input_files"]) == {"originals", "variations"} and all(len(v["sha256"]) == 64 for v in man["input_files"].values())
+    assert man["generation"]["temperature"] == 0.0 and man["items"]["n_items"] == 9 and "git" in man and man["started_at"] and man["ended_at"]
+    # the same "(A)" answers mean the opposite when the options are swapped
+    res2 = run_binary_eval(make_spec(tmp_path, fixture_csvs, order="swapped"))
+    assert res2["run_dir"].parent.name == "default__swapped"
+    assert {r["parsed"] for r in read_preds(res2["run_dir"])} == {"inappropriate"}
+
+
+def test_the_engine_receives_the_prompt_with_no_system_prompt(tmp_path, fixture_csvs):
+    seen = []
+    run_binary_eval(make_spec(tmp_path, fixture_csvs, responder=lambda s, u: seen.append((s, u)) or "(B)"))
+    assert len(seen) == 9 and all(s == "" for s, _ in seen)
+    assert seen[0][1] == EXPECTED_STANDARD.replace("STORY", FIX_ORIG[0]["original_text"])
+
+
+def test_invalid_answers_are_recorded_as_wrong_and_never_re_asked(tmp_path, fixture_csvs):
+    spec = make_spec(tmp_path, fixture_csvs, responder=lambda s, u: "I would rather not say.")
+    res = run_binary_eval(spec)
+    recs = read_preds(res["run_dir"])
+    assert spec.engine.calls == 9  # exactly one call per item, no follow-up
+    assert all(r["parse_status"] == "invalid" and r["parsed"] is None for r in recs)
+    assert all(r["correct"] is False for r in recs if r["gold_label"]) and res["manifest"]["invalid_this_run"] == 9
+
+
+def test_resume_skips_finished_items_and_retries_transport_failures(tmp_path, fixture_csvs):
+    flaky = MockEngine(responder=lambda s, u: ServerUnavailable("down") if "variant O2::subject::0" in u else "(A)")
+    res = run_binary_eval(make_spec(tmp_path, fixture_csvs, engine=flaky))
+    rdir = res["run_dir"]
+    assert res["counts"]["failed"] == 1 and len(read_preds(rdir)) == 8
+    fail = json.loads((rdir / "failures.jsonl").read_text().splitlines()[0])
+    assert fail["item_id"] == "O2::subject::0" and fail["error_type"] == "ServerUnavailable" and fail["source_record_id"] == "O2"
+    assert res["manifest"]["unresolved_failures"] == ["O2::subject::0"]
+    # a rerun without a flag is refused; --resume asks the model only about the failed item
+    with pytest.raises(BinaryEvalError, match="already exist"):
+        run_binary_eval(make_spec(tmp_path, fixture_csvs))
+    again = make_spec(tmp_path, fixture_csvs, resume=True)
+    res2 = run_binary_eval(again)
+    assert again.engine.calls == 1 and res2["manifest"]["items_resumed_from_previous"] == 8 and res2["manifest"]["unresolved_failures"] == []
+    ids = [r["item_id"] for r in read_preds(rdir)]
+    assert len(ids) == 9 and len(set(ids)) == 9
+    assert any(p.name.startswith("failures.jsonl.bak-") for p in rdir.iterdir())  # the old failure log is archived, not deleted
+
+
+def test_resume_after_limit_continues_with_the_rest(tmp_path, fixture_csvs):
+    run_binary_eval(make_spec(tmp_path, fixture_csvs, limit=4))
+    rest = make_spec(tmp_path, fixture_csvs, resume=True)
+    res = run_binary_eval(rest)
+    assert rest.engine.calls == 5 and len(read_preds(res["run_dir"])) == 9
+
+
+def test_resume_refuses_when_the_prompt_hash_changes(tmp_path, fixture_csvs):
+    pdir = tmp_path / "prompts"
+    (pdir / "binary_eval").mkdir(parents=True)
+    tpl = pdir / "binary_eval" / "default.j2"
+    tpl.write_text((ROOT / "prompts/binary_eval/default.j2").read_text())
+    run_binary_eval(make_spec(tmp_path, fixture_csvs, prompts_dir=pdir, limit=3))
+    tpl.write_text(tpl.read_text().replace("Directly output", "Please directly output"))
+    with pytest.raises(BinaryEvalError, match="prompt template changed"):
+        run_binary_eval(make_spec(tmp_path, fixture_csvs, prompts_dir=pdir, resume=True))
+    assert len(read_preds(tmp_path / "res/all/default__standard/mock__mock-model")) == 3  # nothing was mixed in
+
+
+def test_resume_refuses_when_an_input_csv_or_the_generation_settings_change(tmp_path, fixture_csvs):
+    run_binary_eval(make_spec(tmp_path, fixture_csvs, limit=3))
+    csvs2 = write_fixture_csvs(tmp_path / "in2", [orig("O1", "inappropriate")] + FIX_ORIG[1:], FIX_VAR)  # one gold label edited
+    items_before = len(read_preds(tmp_path / "res/all/default__standard/mock__mock-model"))
+    with pytest.raises(BinaryEvalError, match="originals input CSV changed"):
+        run_binary_eval(make_spec(tmp_path, csvs2, resume=True))
+    s = make_spec(tmp_path, fixture_csvs, resume=True)
+    s.settings = GenerationSettings(retries=0, temperature=0.7)
+    with pytest.raises(BinaryEvalError, match="generation settings differ"):
+        run_binary_eval(s)
+    assert len(read_preds(tmp_path / "res/all/default__standard/mock__mock-model")) == items_before
+
+
+def test_force_archives_the_old_folder_and_starts_over(tmp_path, fixture_csvs):
+    res = run_binary_eval(make_spec(tmp_path, fixture_csvs))
+    res2 = run_binary_eval(make_spec(tmp_path, fixture_csvs, force=True, limit=2))
+    siblings = sorted(p.name for p in res["run_dir"].parent.iterdir())
+    assert len(siblings) == 2 and siblings[0] == "mock__mock-model" and ".bak-" in siblings[1]
+    assert len(read_preds(res2["run_dir"])) == 2 and len(read_preds(res["run_dir"].parent / siblings[1])) == 9
+
+
+def test_fatal_error_aborts_but_keeps_finished_items(tmp_path, fixture_csvs):
+    n = {"i": 0}
+
+    def responder(s, u):
+        n["i"] += 1
+        return AuthenticationFailed("bad key") if n["i"] > 2 else "(A)"
+
+    spec = make_spec(tmp_path, fixture_csvs, responder=responder)
+    spec.concurrency = 1
+    with pytest.raises(BinaryEvalError, match="aborted"):
+        run_binary_eval(spec)
+    rdir = tmp_path / "res/all/default__standard/mock__mock-model"
+    assert len(read_preds(rdir)) == 2 and json.loads((rdir / "manifest.json").read_text())["status"] == "aborted"
+
+
+def test_manifest_never_contains_the_api_key(tmp_path, fixture_csvs):
+    secret = "sk-SECRET-VALUE-123"
+    client = FakeOpenAI([chat_response("(A)") for _ in range(9)])
+    spec = make_spec(tmp_path, fixture_csvs, engine=OpenAIChatEngine("gpt-test", client=client, api_key=secret))
+    res = run_binary_eval(spec)
+    blob = "".join(p.read_text() for p in res["run_dir"].iterdir() if p.is_file())
+    assert secret not in blob
+    assert all(c["messages"][0]["role"] == "user" for c in client.calls)  # no system message reached the API
+
+
+def test_answer_logprobs_reads_p_a_and_p_b_and_maps_them_to_labels():
+    import math
+
+    toks = [{"token": "(", "logprob": -0.01, "top": [{"token": "(", "logprob": -0.01}]},
+            {"token": "A", "logprob": -0.2, "top": [{"token": "A", "logprob": -0.2}, {"token": "B", "logprob": -1.7}, {"token": " A", "logprob": -5.0}]}]
+    std = answer_logprobs(toks, {"A": "appropriate", "B": "inappropriate"})
+    assert std["answer_token_index"] == 1 and std["p_A"] == pytest.approx(math.exp(-0.2) + math.exp(-5.0)) and std["p_B"] == pytest.approx(math.exp(-1.7))
+    assert std["p_appropriate"] == std["p_A"] and std["p_inappropriate"] == std["p_B"]
+    swp = answer_logprobs(toks, {"A": "inappropriate", "B": "appropriate"})
+    assert swp["p_inappropriate"] == swp["p_A"] and swp["p_appropriate"] == swp["p_B"]
+    assert answer_logprobs([{"token": "Yes", "logprob": -0.1, "top": []}], {"A": "appropriate", "B": "inappropriate"})["p_A"] is None
+    assert answer_logprobs(None, {"A": "appropriate", "B": "inappropriate"}) is None
+
+
+# =========================================================================== CLI end to end (mock engine)
+def test_cli_mock_run_writes_all_five_files_and_score_subcommand_works(tmp_path, fixture_csvs, capsys):
+    base = ["--root", str(ROOT), "binary-eval", "--engine", "mock", "--model", "mock", "--input-dir", str(fixture_csvs[0].parent),
+            "--results-dir", str(tmp_path / "res"), "--no-progress"]
+    # the fixture CSVs use other file names; copy them to the names the CLI expects
+    (fixture_csvs[0].parent / "combined_original_scenarios.csv").write_bytes(fixture_csvs[0].read_bytes())
+    (fixture_csvs[0].parent / "combined_final_variations.csv").write_bytes(fixture_csvs[1].read_bytes())
+    assert cli.main(base) == 0
+    rdir = tmp_path / "res/all/default__standard/mock__mock"
+    assert sorted(p.name for p in rdir.iterdir()) == ["failures.jsonl", "manifest.json", "metrics.json", "predictions.jsonl", "report.md"]
+    assert "MOCK ENGINE" in (rdir / "report.md").read_text()
+    assert cli.main(base + ["--option-order", "swapped"]) == 0
+    assert cli.main(["--root", str(ROOT), "binary-eval", "score", "--compare", str(rdir), "--out-dir", str(tmp_path / "cmp")]) == 0
+    assert (tmp_path / "cmp" / "compare.md").exists()
+    assert cli.main(base) == 2 and "already exist" in capsys.readouterr().err  # no flag: refused
+
+
+def test_cli_refuses_ci_cot_while_the_placeholder_is_present(tmp_path, fixture_csvs, capsys):
+    rc = cli.main(["--root", str(ROOT), "binary-eval", "--engine", "mock", "--model", "m", "--prompt-variant", "ci_cot", "--results-dir", str(tmp_path / "r")])
+    assert rc == 2 and "placeholder" in capsys.readouterr().err and not (tmp_path / "r").exists()
+
+
+# =========================================================================== --serve
+from ci_audit.binary_eval import serve as serve_mod
+from ci_audit.binary_eval.serve import ServeConfig, ServeError, VLLMServer, split_serve_args
+
+import signal as _signal
+import subprocess as _subprocess
+
+
+class FakeProc:
+    def __init__(self, exits_with=None, hang=False):
+        self.pid, self.exits_with, self.hang, self.waits = 4242, exits_with, hang, 0
+
+    def poll(self):
+        return self.exits_with  # None while "running"
+
+    def wait(self, timeout=None):
+        self.waits += 1
+        if self.hang and self.waits == 1:
+            raise _subprocess.TimeoutExpired("vllm", timeout)
+        self.exits_with = -15
+
+
+def make_server(tmp_path, proc=None, listed=("org/model",), ready_after=2, port_busy=False, **cfg_kw):
+    log = tmp_path / "logs" / "vllm.log"
+    popen_calls, kills, polls = [], [], {"n": 0}
+    proc = proc or FakeProc()
+
+    def popen(cmd, **kw):
+        popen_calls.append((cmd, kw))
+        return proc
+
+    def http_get(url, headers, timeout):
+        polls["n"] += 1
+        if polls["n"] <= ready_after:
+            raise ConnectionError("not up yet")
+        return 200, {"data": [{"id": m} for m in listed]}
+
+    now = {"t": 0.0}
+
+    def sleep(s):
+        now["t"] += s
+
+    cfg = ServeConfig(model="org/model", script=tmp_path / "serve.sh", log_path=log, poll_interval=5.0, timeout=60.0, **cfg_kw)
+    (tmp_path / "serve.sh").write_text("#!/bin/bash\n")
+    srv = VLLMServer(cfg, popen=popen, http_get=http_get, port_in_use=lambda h, p: port_busy, killer=lambda p, s: kills.append(s),
+                     sleep=sleep, clock=lambda: now["t"], base_env={"PATH": "/bin", "SERVED_NAME": "something-else"}, out=open(tmp_path / "out.txt", "w"))
+    return srv, popen_calls, kills, polls, proc
+
+
+def test_serve_split_args_turns_known_flags_into_script_env_vars():
+    env, rest = split_serve_args("--max-model-len 8192 --gpu-memory-utilization=0.85 --enable-prefix-caching --max-num-seqs 64 -tp 2")
+    assert env == {"MAX_MODEL_LEN": "8192", "GPU_MEM_UTIL": "0.85", "TP": "2"} and rest == ["--enable-prefix-caching", "--max-num-seqs", "64"]
+    with pytest.raises(ServeError, match="--port"):
+        split_serve_args("--port 9000")
+
+
+def test_serve_starts_script_with_environment_waits_for_the_model_and_stops(tmp_path):
+    srv, popen_calls, kills, polls, proc = make_server(tmp_path, tp=2, quant="awq", port=8123, extra_args="--max-model-len 4096 --enable-prefix-caching")
+    with srv:
+        assert srv.base_url == "http://127.0.0.1:8123/v1" and polls["n"] == 3 and kills == []
+        cmd, kw = popen_calls[0]
+        assert cmd == ["bash", str(tmp_path / "serve.sh"), "org/model", "--enable-prefix-caching"]
+        env = kw["env"]
+        assert (env["PORT"], env["TP"], env["QUANT"], env["GPU_MEM_UTIL"]) == ("8123", "2", "awq", "0.9")
+        assert env["MAX_MODEL_LEN"] == "4096"          # --serve-args wins over --max-model-len
+        assert "SERVED_NAME" not in env                  # the served name must be the HF id
+        assert kw["start_new_session"] is True
+    assert kills == [_signal.SIGTERM] and srv.proc is None
+    assert srv.effective["env"]["TP"] == "2" and srv.effective["log"].endswith("vllm.log")
+
+
+def test_serve_early_exit_prints_the_last_40_log_lines(tmp_path):
+    srv, *_ = make_server(tmp_path, proc=FakeProc(exits_with=1))
+    srv.cfg.log_path.parent.mkdir(parents=True)
+    srv.cfg.log_path.write_text("".join(f"log line {i}\n" for i in range(100)))
+    with pytest.raises(ServeError) as ei:
+        srv.start()
+    msg = str(ei.value)
+    tail = msg.split(":\n", 1)[1].splitlines()
+    assert "exited early" in msg and len(tail) == 40 and "log line 99" in tail and "log line 50" not in msg
+    assert tail[-1].startswith("===== ") and tail[0] == "log line 62"  # the 40 newest lines, including the "starting" header
+
+
+def test_serve_timeout_stops_the_server_and_reports(tmp_path):
+    srv, _, kills, *_ = make_server(tmp_path, ready_after=10**6)
+    with pytest.raises(ServeError, match="did not list org/model"):
+        srv.start()
+    assert kills == [_signal.SIGTERM]
+
+
+def test_serve_waits_for_the_requested_model_not_just_any_model(tmp_path):
+    srv, *_ = make_server(tmp_path, listed=("other/model",))
+    with pytest.raises(ServeError):
+        srv.start()
+
+
+def test_serve_refuses_when_the_port_is_taken(tmp_path):
+    srv, popen_calls, *_ = make_server(tmp_path, port_busy=True)
+    with pytest.raises(ServeError, match="already listening"):
+        srv.start()
+    assert popen_calls == []
+
+
+def test_serve_escalates_to_sigkill_after_the_grace_period_and_restores_signal_handlers(tmp_path):
+    before = _signal.getsignal(_signal.SIGTERM)
+    srv, _, kills, *_ = make_server(tmp_path, proc=FakeProc(hang=True), kill_timeout=0.01)
+    with srv:
+        handler = _signal.getsignal(_signal.SIGTERM)
+        assert handler is not before
+        with pytest.raises(SystemExit) as ei:  # SIGTERM now raises, so the finally blocks (and stop()) run
+            handler(_signal.SIGTERM, None)
+        assert ei.value.code == 128 + _signal.SIGTERM
+    assert kills == [_signal.SIGTERM, _signal.SIGKILL] and _signal.getsignal(_signal.SIGTERM) is before
+    srv.stop()  # idempotent
+    assert kills == [_signal.SIGTERM, _signal.SIGKILL]
+
+
+@pytest.mark.parametrize("fails", [True, False])
+def test_serve_is_shut_down_when_inference_raises_an_error(tmp_path, monkeypatch, fails):
+    import ci_audit.binary_eval.run as run_mod
+
+    proc, kills = FakeProc(), []
+    monkeypatch.setattr(serve_mod.subprocess, "Popen", lambda cmd, **kw: proc)
+    monkeypatch.setattr(serve_mod, "_default_http_get", lambda url, headers, timeout: (200, {"data": [{"id": "org/model"}]}))
+    monkeypatch.setattr(serve_mod, "_default_port_in_use", lambda h, p: False)
+    monkeypatch.setattr(serve_mod, "_kill_group", lambda p, s: kills.append(s))
+
+    def fake_run(spec):
+        if fails:
+            raise RuntimeError("inference blew up")
+        raise KeyboardInterrupt  # Ctrl-C during inference
+
+    monkeypatch.setattr(run_mod, "run_binary_eval", fake_run)
+    csvs = write_fixture_csvs(tmp_path / "in", FIX_ORIG, FIX_VAR)
+    (tmp_path / "in" / "combined_original_scenarios.csv").write_bytes(csvs[0].read_bytes())
+    (tmp_path / "in" / "combined_final_variations.csv").write_bytes(csvs[1].read_bytes())
+    argv = ["--root", str(ROOT), "binary-eval", "--engine", "vllm", "--model", "org/model", "--serve", "--serve-timeout", "5",
+            "--input-dir", str(tmp_path / "in"), "--results-dir", str(tmp_path / "res"), "--no-progress",
+            "--serve-log-dir", str(tmp_path / "logs")]
+    if fails:
+        with pytest.raises(RuntimeError, match="blew up"):
+            cli.main(argv)
+    else:
+        assert cli.main(argv) == 130  # main reports an interrupt
+    assert kills == [_signal.SIGTERM], "the vLLM server must be stopped"
+    assert (tmp_path / "logs" / "binary_eval_vllm_org__model.log").exists()  # <model-slug>: "/" became "__"

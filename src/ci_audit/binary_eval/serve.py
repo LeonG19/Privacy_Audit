@@ -111,12 +111,16 @@ class ServeConfig:
 
 
 class VLLMServer:
-    def __init__(self, cfg: ServeConfig, popen: Callable = subprocess.Popen, http_get: Callable = _default_http_get,
-                 port_in_use: Callable = _default_port_in_use, killer: Callable = _kill_group, sleep: Callable = time.sleep,
-                 clock: Callable = time.monotonic, base_env: Optional[dict] = None, out=None):
+    def __init__(self, cfg: ServeConfig, popen: Optional[Callable] = None, http_get: Optional[Callable] = None,
+                 port_in_use: Optional[Callable] = None, killer: Optional[Callable] = None, sleep: Optional[Callable] = None,
+                 clock: Optional[Callable] = None, base_env: Optional[dict] = None, out=None):
+        """Every collaborator can be replaced (tests); the defaults are looked up when the server object is created."""
         self.cfg = cfg
-        self._popen, self._http_get, self._port_in_use, self._killer = popen, http_get, port_in_use, killer
-        self._sleep, self._clock = sleep, clock
+        self._popen = popen or subprocess.Popen
+        self._http_get = http_get or _default_http_get
+        self._port_in_use = port_in_use or _default_port_in_use
+        self._killer = killer or _kill_group
+        self._sleep, self._clock = sleep or time.sleep, clock or time.monotonic
         self._base_env = dict(os.environ if base_env is None else base_env)
         self._out = out
         self.proc = None

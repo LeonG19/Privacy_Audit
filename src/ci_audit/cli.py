@@ -12,8 +12,11 @@ from ci_audit.config import Paths, find_root, load_config, load_env
 from ci_audit.datasets import ADAPTERS, get_adapter_class
 from ci_audit.datasets.base import AdapterError
 from ci_audit.downloader import download_source, manifest_path, verify_source
+from ci_audit.binary_eval import BinaryEvalError
 from ci_audit.engines import ENGINE_NAMES, create_engine
 from ci_audit.engines.base import EngineError, GenerationSettings
+from ci_audit.binary_eval.items import FILTERS
+from ci_audit.binary_eval.prompt import ORDERS, VARIANTS
 from ci_audit.pipeline import PipelineError, RunSpec, run
 from ci_audit.storage import read_jsonl, write_json_atomic
 
@@ -113,6 +116,39 @@ def build_parser(root: Optional[Path] = None) -> argparse.ArgumentParser:
     vy.add_argument("--resume", action="store_true")
     vy.add_argument("--force", action="store_true", help="start over; existing outputs are archived, not deleted")
     vy.add_argument("--no-progress", action="store_true")
+
+    be = sub.add_parser("binary-eval", help="ask a model whether each flow (originals + variations) is appropriate; score the answers",
+                        description="Binary appropriateness evaluation (ConCI-style). Score existing results with: "
+                                    "python -m ci_audit binary-eval score [RUN_DIR ...] [--compare]  (see `binary-eval score --help`)")
+    be.add_argument("--engine", required=True, type=_choice(list(ENGINE_NAMES), "engine"), help="vllm | openai | anthropic (mock is for tests only)")
+    be.add_argument("--model", help="model name; for --serve the Hugging Face id (required for openai/anthropic/--serve)")
+    be.add_argument("--base-url", help="API base URL of an already-running server (vllm default http://localhost:8000/v1); not with --serve")
+    be.add_argument("--input-dir", type=Path, help="folder with combined_original_scenarios.csv and combined_final_variations.csv (default: <data>/processed/variations/combined)")
+    be.add_argument("--results-dir", type=Path, help="default: <root>/results/binary_eval")
+    be.add_argument("--filter-verified", choices=FILTERS, default="all", help="true_only: drop variations whose verification_passed is not True, and originals left with none")
+    be.add_argument("--option-order", choices=ORDERS, default="standard", help="swapped: (A) is No and (B) is Yes (measures position / yes-no bias)")
+    be.add_argument("--prompt-variant", choices=VARIANTS, default="default", help="ci_cot: CI-CoT system prompt (prompts/binary_eval/ci_cot_system.j2), answer read from <answer>")
+    be.add_argument("--limit", type=int, help="evaluate only the first N items (originals are followed by their variations)")
+    be.add_argument("--temperature", type=float, default=0.0)
+    be.add_argument("--max-output-tokens", type=int, default=4096)
+    be.add_argument("--seed", type=int, default=0, help="where the provider supports it")
+    be.add_argument("--timeout", type=float, default=300.0, help="per-request timeout, seconds")
+    be.add_argument("--retries", type=int, default=3, help="transport retries (connection errors, 429, 5xx)")
+    be.add_argument("--concurrency", type=int, default=8)
+    be.add_argument("--enable-thinking", action="store_true", help="vllm: send chat_template_kwargs enable_thinking=true (default from configs/extraction.yaml: false)")
+    be.add_argument("--logprobs", action="store_true", help="vllm/openai: also save top-5 logprobs and P(A)/P(B) (extra data; never changes the parsed answer)")
+    be.add_argument("--resume", action="store_true", help="continue an interrupted run, skipping finished items (refuses if the prompt or input CSVs changed)")
+    be.add_argument("--force", action="store_true", help="start over; the old run folder is archived as *.bak-<timestamp>, not deleted")
+    be.add_argument("--no-progress", action="store_true")
+    be.add_argument("--serve", action="store_true", help="vllm: start scripts/serve_vllm.sh for --model, wait until it is ready, and always stop it afterwards")
+    be.add_argument("--serve-args", default="", help="extra arguments for `vllm serve`, e.g. \"--max-model-len 8192 --gpu-memory-utilization 0.85\"")
+    be.add_argument("--serve-timeout", type=float, default=900.0, help="seconds to wait for the served model to appear in /v1/models")
+    be.add_argument("--serve-log-dir", type=Path, help="--serve: where the vLLM log goes (default <root>/logs, file binary_eval_vllm_<model-slug>.log)")
+    be.add_argument("--port", type=int, default=8000, help="--serve: port for the server (fails if something already listens there)")
+    be.add_argument("--tp", type=int, default=1, help="--serve: tensor parallel size (TP)")
+    be.add_argument("--max-model-len", type=int, default=8192, help="--serve: MAX_MODEL_LEN (8192 fits every item)")
+    be.add_argument("--gpu-mem-util", type=float, default=0.90, help="--serve: GPU_MEM_UTIL")
+    be.add_argument("--quant", help="--serve: QUANT, e.g. awq, fp8")
 
     dm = sub.add_parser("domains", help="summarise extracted domains (CSV + JSON inventory)")
     dm.add_argument("--dataset", default="all", type=_choice(adapters, "dataset", ("all",)))
@@ -473,11 +509,152 @@ def cmd_pilot(args, paths: Paths) -> int:
     return 0
 
 
+def _mock_binary_responder(system: str, user: str) -> str:
+    """Deterministic, content-free answers so a mock run exercises parsing and scoring (never real results)."""
+    import hashlib
+
+    h = int(hashlib.sha256(user.encode("utf-8")).hexdigest()[:8], 16)
+    ans = "I am not sure." if h % 11 == 0 else ("(A)" if h % 3 else "(B)")
+    return f"<answer>{ans}</answer>" if system else ans
+
+
+def cmd_binary_eval(args, paths: Paths) -> int:
+    from ci_audit.binary_eval.items import build_items, summarize
+    from ci_audit.binary_eval.prompt import BinaryPrompt
+    from ci_audit.binary_eval.run import BinaryEvalSpec, run_binary_eval
+    from ci_audit.binary_eval.score import pct, score_run_dir
+    from ci_audit.binary_eval.serve import ServeConfig, VLLMServer
+    from ci_audit import binary_eval
+
+    if args.resume and args.force:
+        raise BinaryEvalError("--resume and --force are mutually exclusive")
+    if args.serve and args.engine != "vllm":
+        raise BinaryEvalError("--serve only works with --engine vllm")
+    if args.serve and not args.model:
+        raise BinaryEvalError("--serve needs --model (the Hugging Face id of the model to serve)")
+    if args.serve and args.base_url:
+        raise BinaryEvalError("--serve starts its own server; do not combine it with --base-url")
+    if args.enable_thinking and args.engine != "vllm":
+        raise BinaryEvalError("--enable-thinking is a vLLM chat-template option; it needs --engine vllm")
+    if args.logprobs and args.engine not in ("vllm", "openai", "mock"):
+        raise BinaryEvalError(f"--logprobs is not available for --engine {args.engine} (vllm and openai only)")
+    if args.engine == "mock" and args.serve:
+        raise BinaryEvalError("--serve cannot be combined with --engine mock")
+
+    # everything that can fail on the inputs is checked before a server is started
+    prompt = BinaryPrompt(paths.prompts, args.prompt_variant, args.option_order)
+    in_dir = (args.input_dir or paths.processed / "variations" / "combined").resolve()
+    files = {"originals": in_dir / "combined_original_scenarios.csv", "variations": in_dir / "combined_final_variations.csv"}
+    items = build_items(files["originals"], files["variations"], args.filter_verified)
+    s = summarize(items)
+    print(f"items: {s['n_items']} ({s['n_originals']} originals, {s['n_variations']} variations); gold labels: "
+          f"{s['n_originals_with_gold']}/{s['n_originals']} originals, {s['n_variations_with_gold']}/{s['n_variations']} variations; "
+          f"{s['n_flip']} flip / {s['n_hold']} hold pairs; filter={args.filter_verified}")
+
+    cfg = load_config(paths.root, "extraction")
+    settings = GenerationSettings(temperature=args.temperature, max_output_tokens=args.max_output_tokens, timeout=args.timeout, retries=args.retries,
+                                  seed=args.seed, top_logprobs=5 if args.logprobs else 0)
+    cli_args = {k: v for k, v in vars(args).items() if k not in ("root", "data_dir") and v is not None and not callable(v)}
+
+    def go(base_url: Optional[str], serve_info: Optional[dict]) -> int:
+        ctk = None
+        enable_thinking = None
+        if args.engine == "vllm":
+            base_url = base_url or cfg["engines"]["vllm"]["default_base_url"]
+            ctk = dict(cfg["engines"]["vllm"].get("chat_template_kwargs") or {})
+            if args.enable_thinking:
+                ctk["enable_thinking"] = True
+            enable_thinking = ctk.get("enable_thinking")
+        engine = create_engine(args.engine, args.model, base_url=base_url, timeout=settings.timeout, chat_template_kwargs=ctk)
+        if engine.is_mock:
+            engine.responder = _mock_binary_responder
+            print("NOTE: --engine mock produces content-free TEST output; its numbers mean nothing.", file=sys.stderr)
+        spec = BinaryEvalSpec(
+            engine=engine, settings=settings, prompt=prompt, items=items, results_root=(args.results_dir or paths.root / "results" / "binary_eval").resolve(),
+            filter_verified=args.filter_verified, input_files=files, concurrency=args.concurrency, limit=args.limit, resume=args.resume, force=args.force,
+            show_progress=not args.no_progress, logprobs=args.logprobs, enable_thinking=enable_thinking,
+            cli_args=cli_args | ({"base_url": base_url} if base_url else {}), serve_info=serve_info, git_root=paths.root)
+        res = run_binary_eval(spec)
+        m = res["manifest"]
+        print(f"\nbinary-eval: {m['ok_this_run']} answered ({m['invalid_this_run']} invalid), {m['failed_this_run']} failed this run "
+              f"({m['items_resumed_from_previous']} resumed from earlier) -> {res['run_dir']}")
+        metrics = score_run_dir(res["run_dir"])
+        f, pr, gr = metrics["flow"]["overall"], metrics["pair"]["overall"], metrics["group"]["all_groups"]
+        print(f"  flow accuracy {pct(f['accuracy'])} (n={f['n']}), balanced {pct(f['balanced_accuracy'])}, pair {pct(pr['accuracy'])} (n={pr['n']}), "
+              f"group {pct(gr['accuracy'])} (n={gr['n']}), invalid {pct(f['invalid_rate']['rate'])}")
+        print(f"  wrote {res['run_dir'] / 'metrics.json'} and report.md")
+        if m["unresolved_failures"]:
+            print(f"  {len(m['unresolved_failures'])} item(s) failed at the transport level; see {res['run_dir'] / 'failures.jsonl'} and rerun with --resume")
+        return 0 if not m["unresolved_failures"] else 1
+
+    if not args.serve:
+        return go(args.base_url, None)
+    sc = ServeConfig(model=args.model, script=paths.root / "scripts" / "serve_vllm.sh", log_path=(args.serve_log_dir or paths.root / "logs") / f"binary_eval_vllm_{binary_eval.model_slug(args.model)}.log",
+                     port=args.port, tp=args.tp, max_model_len=args.max_model_len, gpu_mem_util=args.gpu_mem_util, quant=args.quant,
+                     extra_args=args.serve_args, timeout=args.serve_timeout)
+    with VLLMServer(sc) as server:  # always stopped on exit: normal end, an error, Ctrl-C or SIGTERM
+        return go(server.base_url, server.effective)
+
+
+def build_score_parser() -> argparse.ArgumentParser:
+    sp = argparse.ArgumentParser(prog="ci_audit binary-eval score", description="Score finished binary-eval runs: writes metrics.json and report.md into each run folder")
+    sp.add_argument("--root", type=Path)
+    sp.add_argument("--data-dir", type=Path)
+    sp.add_argument("run_dirs", nargs="*", type=Path, help="run folders (results/binary_eval/<filter>/<prompt>__<order>/<engine>__<model>); default: every run under --results-dir")
+    sp.add_argument("--results-dir", type=Path, help="default: <root>/results/binary_eval")
+    sp.add_argument("--compare", action="store_true", help="also write one table across all the runs (compare.md / .csv / .json)")
+    sp.add_argument("--out-dir", type=Path, help="where --compare writes (default: <results-dir>/_compare)")
+    return sp
+
+
+def cmd_binary_score(args, paths: Paths) -> int:
+    from ci_audit.binary_eval.score import find_run_dirs, pct, score_run_dir, write_compare
+
+    results = (args.results_dir or paths.root / "results" / "binary_eval").resolve()
+    runs = [r.resolve() for r in args.run_dirs] or find_run_dirs(results)
+    if not runs:
+        raise BinaryEvalError(f"no run folders given and none found under {results}")
+    all_metrics = []
+    for r in runs:
+        m = score_run_dir(r)
+        all_metrics.append(m)
+        fl = m["flow"]["overall"]
+        print(f"scored {r}: flow accuracy {pct(fl['accuracy'])} (n={fl['n']}), pair n={m['pair']['overall']['n']}, group n={m['group']['all_groups']['n']}")
+    if args.compare:
+        files = write_compare(all_metrics, (args.out_dir or results / "_compare").resolve())
+        print("wrote " + ", ".join(str(f) for f in files.values()))
+    return 0
+
+
+def _is_binary_score(argv: list[str]) -> Optional[int]:
+    """Index of `binary-eval` when it is followed by `score` (global options may precede it), else None."""
+    i = 0
+    while i < len(argv):
+        t = argv[i]
+        if t in ("--root", "--data-dir"):
+            i += 2
+        elif t.startswith(("--root=", "--data-dir=")):
+            i += 1
+        else:
+            return i if t == "binary-eval" and i + 1 < len(argv) and argv[i + 1] == "score" else None
+    return None
+
+
 def main(argv: Optional[list[str]] = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
     parser = build_parser()
-    args = parser.parse_args(argv)
+    score_at = _is_binary_score(argv)
+    if score_at is not None:
+        args = build_score_parser().parse_intermixed_args(argv[:score_at] + argv[score_at + 2:])
+        args.command = "binary-score"
+    else:
+        args = parser.parse_args(argv)
     try:
         paths = _paths(args)
+        if args.command == "binary-score":
+            return cmd_binary_score(args, paths)
+        if args.command == "binary-eval":
+            return cmd_binary_eval(args, paths)
         if args.command == "download":
             return cmd_download(args, paths)
         if args.command == "verify":
@@ -500,7 +677,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             from ci_audit.evaluation.gpu import monitor
 
             return monitor(args.out, args.interval)
-    except (PipelineError, AdapterError, EngineError, FileNotFoundError, FileExistsError) as e:
+    except (PipelineError, AdapterError, EngineError, BinaryEvalError, FileNotFoundError, FileExistsError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
     except (ValueError, KeyError) as e:
