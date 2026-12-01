@@ -659,3 +659,41 @@ def test_serve_is_shut_down_when_inference_raises_an_error(tmp_path, monkeypatch
         assert cli.main(argv) == 130  # main reports an interrupt
     assert kills == [_signal.SIGTERM], "the vLLM server must be stopped"
     assert (tmp_path / "logs" / "binary_eval_vllm_org__model.log").exists()  # <model-slug>: "/" became "__"
+
+
+# =========================================================================== spend cap, key hygiene, compression header
+def test_spend_cap_aborts_the_run_and_keeps_finished_items(tmp_path, fixture_csvs):
+    # every fake response uses 11 prompt + 7 completion tokens: at $1000 / $2000 per 1M that is $0.025 per item
+    client = FakeOpenAI([chat_response("(A)") for _ in range(9)])
+    spec = make_spec(tmp_path, fixture_csvs, engine=OpenAIChatEngine("gpt-test", client=client, api_key="k"),
+                     price_in_per_m=1000.0, price_out_per_m=2000.0, max_spend_usd=0.06)
+    spec.concurrency = 1
+    with pytest.raises(BinaryEvalError, match="spend .* reached the cap"):
+        run_binary_eval(spec)
+    rdir = tmp_path / "res/all/default__standard/openai__gpt-test"
+    man = json.loads((rdir / "manifest.json").read_text())
+    assert man["status"] == "aborted" and len(read_preds(rdir)) == 3  # 3 items = $0.075 >= $0.06
+    assert man["estimated_spend_usd_this_run"] == pytest.approx(0.075) and man["prompt_tokens_this_run"] == 33 and man["completion_tokens_this_run"] == 21
+    assert len(client.calls) == 3  # nothing was sent after the cap was hit
+
+
+def test_cli_spend_cap_needs_prices(tmp_path, fixture_csvs, capsys):
+    rc = cli.main(["--root", str(ROOT), "binary-eval", "--engine", "mock", "--model", "m", "--max-spend-usd", "1", "--results-dir", str(tmp_path / "r")])
+    assert rc == 2 and "--price-in" in capsys.readouterr().err
+
+
+def test_serve_does_not_pass_provider_api_keys_to_the_vllm_process(tmp_path):
+    srv, popen_calls, *_ = make_server(tmp_path)
+    srv._base_env.update({"OPENAI_API_KEY": "sk-secret", "ANTHROPIC_API_KEY": "sk-ant-secret", "HF_HOME": "/x"})
+    with srv:
+        env = popen_calls[0][1]["env"]
+    assert "OPENAI_API_KEY" not in env and "ANTHROPIC_API_KEY" not in env and env["HF_HOME"] == "/x"
+
+
+def test_hosted_clients_only_advertise_encodings_every_environment_can_decode(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "k")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "k")
+    for name in ("openai", "anthropic"):
+        from ci_audit.engines import create_engine
+
+        assert create_engine(name, "m").client.default_headers["Accept-Encoding"] == "gzip, deflate"  # no brotli: old `brotli` packages crash the SDK

@@ -24,6 +24,7 @@ from ci_audit.engines.base import (
     GenerationSettings,
     ModelNotFound,
     ModelResponse,
+    SAFE_ACCEPT_ENCODING,
     ServerUnavailable,
     TransientError,
 )
@@ -95,7 +96,7 @@ class OpenAIChatEngine(Engine):
         key = api_key or os.environ.get("OPENAI_API_KEY")
         if not key:
             raise AuthenticationFailed("OPENAI_API_KEY is not set (export it or put it in .env)")
-        return openai.AsyncOpenAI(api_key=key, base_url=base_url, timeout=timeout, max_retries=0)
+        return openai.AsyncOpenAI(api_key=key, base_url=base_url, timeout=timeout, max_retries=0, default_headers=SAFE_ACCEPT_ENCODING)
 
     def extra_body(self) -> Optional[dict]:
         return None

@@ -137,6 +137,9 @@ def build_parser(root: Optional[Path] = None) -> argparse.ArgumentParser:
     be.add_argument("--concurrency", type=int, default=8)
     be.add_argument("--enable-thinking", action="store_true", help="vllm: send chat_template_kwargs enable_thinking=true (default from configs/extraction.yaml: false)")
     be.add_argument("--logprobs", action="store_true", help="vllm/openai: also save top-5 logprobs and P(A)/P(B) (extra data; never changes the parsed answer)")
+    be.add_argument("--price-in", type=float, help="USD per 1M input tokens (enables the spend estimate in the manifest)")
+    be.add_argument("--price-out", type=float, help="USD per 1M output tokens (include hidden reasoning tokens' price)")
+    be.add_argument("--max-spend-usd", type=float, help="abort the run once the estimated spend (needs --price-in/--price-out) reaches this; finished items are kept")
     be.add_argument("--resume", action="store_true", help="continue an interrupted run, skipping finished items (refuses if the prompt or input CSVs changed)")
     be.add_argument("--force", action="store_true", help="start over; the old run folder is archived as *.bak-<timestamp>, not deleted")
     be.add_argument("--no-progress", action="store_true")
@@ -538,6 +541,8 @@ def cmd_binary_eval(args, paths: Paths) -> int:
         raise BinaryEvalError("--enable-thinking is a vLLM chat-template option; it needs --engine vllm")
     if args.logprobs and args.engine not in ("vllm", "openai", "mock"):
         raise BinaryEvalError(f"--logprobs is not available for --engine {args.engine} (vllm and openai only)")
+    if args.max_spend_usd is not None and (args.price_in is None or args.price_out is None):
+        raise BinaryEvalError("--max-spend-usd needs --price-in and --price-out (USD per 1M tokens) to estimate the spend")
     if args.engine == "mock" and args.serve:
         raise BinaryEvalError("--serve cannot be combined with --engine mock")
 
@@ -573,7 +578,8 @@ def cmd_binary_eval(args, paths: Paths) -> int:
             engine=engine, settings=settings, prompt=prompt, items=items, results_root=(args.results_dir or paths.root / "results" / "binary_eval").resolve(),
             filter_verified=args.filter_verified, input_files=files, concurrency=args.concurrency, limit=args.limit, resume=args.resume, force=args.force,
             show_progress=not args.no_progress, logprobs=args.logprobs, enable_thinking=enable_thinking,
-            cli_args=cli_args | ({"base_url": base_url} if base_url else {}), serve_info=serve_info, git_root=paths.root)
+            cli_args=cli_args | ({"base_url": base_url} if base_url else {}), serve_info=serve_info, git_root=paths.root,
+            price_in_per_m=args.price_in, price_out_per_m=args.price_out, max_spend_usd=args.max_spend_usd)
         res = run_binary_eval(spec)
         m = res["manifest"]
         print(f"\nbinary-eval: {m['ok_this_run']} answered ({m['invalid_this_run']} invalid), {m['failed_this_run']} failed this run "

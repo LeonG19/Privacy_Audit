@@ -21,6 +21,7 @@ from ci_audit.engines.base import (
     Engine,
     GenerationSettings,
     ModelNotFound,
+    SAFE_ACCEPT_ENCODING,
     ModelResponse,
     ServerUnavailable,
     TransientError,
@@ -61,7 +62,7 @@ class AnthropicEngine(Engine):
             key = api_key or os.environ.get("ANTHROPIC_API_KEY")
             if not key:
                 raise AuthenticationFailed("ANTHROPIC_API_KEY is not set (export it or put it in .env)")
-            client = anthropic.AsyncAnthropic(api_key=key, timeout=timeout, max_retries=0)
+            client = anthropic.AsyncAnthropic(api_key=key, timeout=timeout, max_retries=0, default_headers=SAFE_ACCEPT_ENCODING)
         self.client = client
 
     async def verify(self) -> None:

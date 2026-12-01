@@ -102,6 +102,8 @@ class ServeConfig:
         """Environment for scripts/serve_vllm.sh and the extra arguments to pass through."""
         env = dict(base_env)
         env.pop("SERVED_NAME", None)  # with --serve the served name is the HF id
+        for k in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY"):  # the server has no use for provider keys
+            env.pop(k, None)
         env.update({"HOST": self.host, "PORT": str(self.port), "TP": str(self.tp), "MAX_MODEL_LEN": str(self.max_model_len),
                     "GPU_MEM_UTIL": str(self.gpu_mem_util)})
         if self.quant:

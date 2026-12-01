@@ -51,6 +51,10 @@ class BinaryEvalSpec:
     cli_args: dict = field(default_factory=dict)
     serve_info: Optional[dict] = None
     git_root: Optional[Path] = None
+    # optional cost guard for paid APIs: USD per 1M tokens; the run aborts (finished items are kept) once the estimate reaches the cap
+    price_in_per_m: Optional[float] = None
+    price_out_per_m: Optional[float] = None
+    max_spend_usd: Optional[float] = None
 
 
 def run_dir_for(results_root: Path, filter_verified: str, variant: str, option_order: str, engine: str, model: str) -> Path:
@@ -199,7 +203,7 @@ async def run_binary_eval_async(spec: BinaryEvalSpec) -> dict:
     todo = [i for i in items if i.item_id not in done]
     run_id = uuid.uuid4().hex[:12]
     started = utcnow()
-    counts = {"ok": 0, "invalid": 0, "failed": 0, "skipped_after_abort": 0}
+    counts = {"ok": 0, "invalid": 0, "failed": 0, "skipped_after_abort": 0, "spend_usd": 0.0}
     manifest: dict[str, Any] = {
         "run_id": run_id,
         "status": "running",
@@ -225,6 +229,7 @@ async def run_binary_eval_async(spec: BinaryEvalSpec) -> dict:
         "items_resumed_from_previous": len(done & {i.item_id for i in items}),
         "items_attempted_this_run": len(todo),
         "serve": spec.serve_info,
+        "pricing": {"usd_per_1m_input": spec.price_in_per_m, "usd_per_1m_output": spec.price_out_per_m, "max_spend_usd_per_invocation": spec.max_spend_usd},
         "environment": {"ci_audit": __version__, "python": platform.python_version(), "platform": platform.platform()},
         "note": "Mock-engine output is content-free test data." if spec.engine.is_mock else None,
     }
@@ -248,6 +253,9 @@ async def run_binary_eval_async(spec: BinaryEvalSpec) -> dict:
             "invalid_this_run": counts["invalid"],
             "failed_this_run": counts["failed"],
             "skipped_after_abort": counts["skipped_after_abort"],
+            "estimated_spend_usd_this_run": round(counts["spend_usd"], 6) if spec.price_in_per_m is not None else None,
+            "prompt_tokens_this_run": counts.get("prompt_tokens", 0),
+            "completion_tokens_this_run": counts.get("completion_tokens", 0),
             "total_predictions_in_file": len(preds),
             "unresolved_failures": unresolved,
             "dropped_params_seen": sorted({p for r in preds for p in r.get("dropped_params", [])}),
@@ -290,6 +298,13 @@ async def _execute(spec: BinaryEvalSpec, todo: list[Item], rdir: Path, run_id: s
             pred_w.write(make_record(item, spec, rendered.rendered_sha256, resp, parsed, run_id))
             counts["ok"] += 1
             counts["invalid"] += parsed.status == "invalid"
+            pt, ct = resp.usage.get("prompt_tokens") or 0, resp.usage.get("completion_tokens") or 0  # completion tokens include hidden reasoning
+            counts["prompt_tokens"] = counts.get("prompt_tokens", 0) + pt
+            counts["completion_tokens"] = counts.get("completion_tokens", 0) + ct
+            if spec.price_in_per_m is not None:
+                counts["spend_usd"] += pt * spec.price_in_per_m / 1e6 + ct * (spec.price_out_per_m or 0.0) / 1e6
+                if spec.max_spend_usd is not None and counts["spend_usd"] >= spec.max_spend_usd and not abort:
+                    abort["reason"] = f"estimated spend ${counts['spend_usd']:.4f} reached the cap of ${spec.max_spend_usd:.2f} (--max-spend-usd)"
             if bar:
                 bar.update(1)
 

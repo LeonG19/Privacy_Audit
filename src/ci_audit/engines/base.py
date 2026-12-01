@@ -37,6 +37,11 @@ class TransientError(EngineError):
     """Retryable: rate limit, 5xx, timeout, connection error."""
 
 
+# Advertise only the encodings every environment can decode. Some installs pair an SDK's HTTP layer with an older `brotli`
+# package, and then crash on any response the API chooses to compress with brotli (TypeError in the decoder).
+SAFE_ACCEPT_ENCODING = {"Accept-Encoding": "gzip, deflate"}
+
+
 # --------------------------------------------------------------------------- data classes
 @dataclass
 class GenerationSettings:
