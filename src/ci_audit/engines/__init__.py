@@ -27,5 +27,5 @@ def create_engine(name: str, model: Optional[str], base_url: Optional[str] = Non
         # imported lazily so vllm/openai runs do not require the anthropic SDK to be installed
         from ci_audit.engines.anthropic_api import AnthropicEngine
 
-        return AnthropicEngine(model, timeout=timeout)
+        return AnthropicEngine(model, timeout=timeout, base_url=base_url)
     return MockEngine(model or "mock-model")

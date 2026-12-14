@@ -208,6 +208,11 @@ def report(m):
     lines.extend(
         [
             "## Data caveats",
+            *(
+                [f"This run is incomplete. {m['missing_episodes']} episodes are missing."]
+                if m.get("missing_episodes")
+                else []
+            ),
             "Possible disclosures and unlabeled flows are excluded from accuracy. Share rates and judgment comparisons use completed, unambiguous episodes. See metrics.json for affected IDs.",
             *[f"- {k} ({len(v)})" for k, v in m["caveats"].items()],
         ]
@@ -230,6 +235,9 @@ def score(out, base, root):
     if not rows:
         raise BinaryEvalError(f"No episodes in {out}")
     m = metrics(rows)
+    if manifest.get("planned_episodes", len(rows)) > len(rows):
+        m["groups"] = _acc([])
+        m["missing_episodes"] = manifest["planned_episodes"] - len(rows)
     m.update({k: manifest[k] for k in ("model", "channel", "system_prompt", "engine", "tool_mode", "run_id")})
     m["judgments"] = judgments(root / "results/binary_eval/all", m["model"], rows)
     write_json_atomic(out / "metrics.json", m)

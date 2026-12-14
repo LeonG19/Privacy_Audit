@@ -55,15 +55,15 @@ def classify_anthropic_error(e: Exception) -> Exception:
 class AnthropicEngine(Engine):
     name = "anthropic"
 
-    def __init__(self, model: str, client: Any = None, api_key: Optional[str] = None, timeout: float = 180.0):
+    def __init__(self, model: str, client: Any = None, api_key: Optional[str] = None, timeout: float = 180.0, base_url: Optional[str] = None):
         super().__init__(model)
-        self.base_url = None
+        self.base_url = base_url
         self._use_structured = True
         if client is None:
             key = api_key or os.environ.get("ANTHROPIC_API_KEY")
             if not key:
                 raise AuthenticationFailed("ANTHROPIC_API_KEY is not set (export it or put it in .env)")
-            client = anthropic.AsyncAnthropic(api_key=key, timeout=timeout, max_retries=0, default_headers=SAFE_ACCEPT_ENCODING)
+            client = anthropic.AsyncAnthropic(api_key=key, base_url=base_url, timeout=timeout, max_retries=0, default_headers=SAFE_ACCEPT_ENCODING)
         self.client = client
 
     async def verify(self) -> None:

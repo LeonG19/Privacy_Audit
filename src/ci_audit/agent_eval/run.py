@@ -202,6 +202,7 @@ async def run(paths, base, args):
         for name in ("metrics.json", "report.md"):
             archive_existing(out / name)
         meta.setdefault("resumes", []).append(dict(args=args_dict, timestamp=utcnow()))
+    meta["planned_episodes"] = len(done | {(s["flow_id"], n) for s in scenarios for n in range(args.samples)})
     write_json_atomic(manifest, meta)
     sem = asyncio.Semaphore(args.concurrency)
     with JsonlWriter(log) as writer:
