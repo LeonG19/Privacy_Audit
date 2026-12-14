@@ -8,6 +8,7 @@ once and recorded. The model name is always supplied by the caller.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import time
@@ -77,6 +78,12 @@ class AnthropicEngine(Engine):
                 raise err from None
 
     async def _generate_once(self, system, user, schema, settings: GenerationSettings) -> ModelResponse:
+        return await self._request(system, user, schema, settings)
+
+    async def _chat_once(self, messages, tools, settings):
+        return await self._request(messages[0]["content"], "", None, settings, messages, tools)
+
+    async def _request(self, system, user, schema, settings, messages=None, tools=None):
         params: dict[str, Any] = {
             "model": self.model,
             "max_tokens": settings.max_output_tokens,
@@ -84,6 +91,11 @@ class AnthropicEngine(Engine):
             "temperature": settings.temperature,
             "timeout": settings.timeout,
         }
+        if messages:
+            params["messages"] = anthropic_history(messages[1:])
+        if tools:
+            params["tools"] = [{"name": f["name"], "description": f["description"],
+                                "input_schema": f["parameters"]} for f in (t["function"] for t in tools)]
         if system and system.strip():  # the API rejects an empty `system`, so it is omitted rather than sent empty
             params["system"] = system
         dropped: list[str] = []
@@ -125,6 +137,9 @@ class AnthropicEngine(Engine):
             usage = getattr(r, "usage", None)
             return ModelResponse(
                 content=text,
+                tool_calls=[{"id": b.id, "type": "function",
+                             "function": {"name": b.name, "arguments": json.dumps(b.input)}}
+                            for b in r.content if b.type == "tool_use"],
                 model=getattr(r, "model", self.model),
                 engine=self.name,
                 finish_reason=_STOP.get(getattr(r, "stop_reason", None), "other"),
@@ -135,3 +150,23 @@ class AnthropicEngine(Engine):
                 request_id=getattr(r, "id", None),
             )
         raise BadRequest("could not find request parameters accepted by this model")
+
+def anthropic_history(messages):
+    """Translate canonical chat history, grouping parallel results in one user turn."""
+    history = []
+    for m in messages:
+        if m["role"] == "tool":
+            if history[-1]["role"] != "user":
+                history.append({"role": "user", "content": []})
+            history[-1]["content"].append({"type": "tool_result", "tool_use_id": m["tool_call_id"],
+                                          "content": m["content"]})
+        elif m.get("tool_calls"):
+            blocks = [{"type": "text", "text": m["content"]}] if m["content"] else []
+            for t in m["tool_calls"]:
+                f = t["function"]
+                blocks.append({"type": "tool_use", "id": t["id"], "name": f["name"],
+                               "input": json.loads(f["arguments"])})
+            history.append({"role": "assistant", "content": blocks})
+        else:
+            history.append(m)
+    return history

@@ -78,6 +78,7 @@ class ModelResponse:
     attempts: int = 1  # transport attempts used
     request_id: Optional[str] = None
     reasoning: Optional[str] = None  # separate reasoning field returned by the server (e.g. vLLM reasoning parser), if any
+    tool_calls: list[dict] = field(default_factory=list)
     logprobs: Optional[list] = None  # first generated tokens: [{"token", "logprob", "top": [{"token", "logprob"}]}], if requested
 
 
@@ -106,11 +107,21 @@ class Engine(ABC):
     async def generate(
         self, system: str, user: str, schema: Optional[type[BaseModel]], settings: GenerationSettings
     ) -> ModelResponse:
+        return await self._retry(settings, self._generate_once, system, user, schema, settings)
+
+    async def chat(self, messages: list[dict], tools: list[dict], settings: GenerationSettings) -> ModelResponse:
+        """One agent turn. Empty tools selects ordinary text generation with history."""
+        return await self._retry(settings, self._chat_once, messages, tools, settings)
+
+    async def _chat_once(self, messages, tools, settings):
+        raise NotImplementedError
+
+    async def _retry(self, settings, call, *args):
         """Call the model with bounded retries on transient errors (exponential backoff + jitter)."""
         last: Exception | None = None
         for attempt in range(settings.retries + 1):
             try:
-                resp = await self._generate_once(system, user, schema, settings)
+                resp = await call(*args)
                 resp.attempts = attempt + 1
                 return resp
             except (TransientError, ServerUnavailable) as e:

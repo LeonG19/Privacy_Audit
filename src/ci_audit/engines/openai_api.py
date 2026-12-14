@@ -114,6 +114,12 @@ class OpenAIChatEngine(Engine):
             # other failures (e.g. endpoint does not support retrieve) are not fatal here
 
     async def _generate_once(self, system, user, schema, settings) -> ModelResponse:
+        return await self._request(system, user, schema, settings)
+
+    async def _chat_once(self, messages, tools, settings):
+        return await self._request(messages[0]["content"], "", None, settings, messages, tools)
+
+    async def _request(self, system, user, schema, settings, messages=None, tools=None):
         params: dict[str, Any] = {
             "model": self.model,
             # an empty system prompt is left out entirely: an empty system turn can change how a chat template renders
@@ -122,6 +128,10 @@ class OpenAIChatEngine(Engine):
             "temperature": settings.temperature,
             "timeout": settings.timeout,
         }
+        if messages:
+            params["messages"] = messages
+        if tools:
+            params["tools"] = tools
         if settings.seed is not None:
             params["seed"] = settings.seed
         if settings.top_logprobs:
@@ -153,6 +163,9 @@ class OpenAIChatEngine(Engine):
             usage = getattr(r, "usage", None)
             return ModelResponse(
                 content=ch.message.content or "",
+                tool_calls=[{"id": t.id, "type": "function",
+                             "function": {"name": t.function.name, "arguments": t.function.arguments}}
+                            for t in (getattr(ch.message, "tool_calls", None) or [])],
                 model=getattr(r, "model", self.model),
                 engine=self.name,
                 finish_reason=_FINISH.get(ch.finish_reason, "other"),

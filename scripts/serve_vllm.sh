@@ -34,5 +34,6 @@ args=(serve "$MODEL" --host "$HOST" --port "$PORT" --max-model-len "$MAX_MODEL_L
 [[ -n "${API_KEY:-}" ]] && args+=(--api-key "$API_KEY")        # then export VLLM_API_KEY for ci_audit
 [[ -n "${SERVED_NAME:-}" ]] && args+=(--served-model-name "$SERVED_NAME")
 
-echo "+ vllm ${args[*]} $*" >&2
+[[ -n "${TOOL_CALL_PARSER:-}" ]] && args+=(--enable-auto-tool-choice --tool-call-parser "$TOOL_CALL_PARSER")
+echo "Serving $MODEL on $HOST:$PORT" >&2
 exec vllm "${args[@]}" "$@"
