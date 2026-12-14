@@ -42,6 +42,8 @@ def build_parser(root: Optional[Path] = None) -> argparse.ArgumentParser:
     p.add_argument("--root", type=Path, help="project root (default: auto-detect from cwd or $CI_AUDIT_ROOT)")
     p.add_argument("--data-dir", type=Path, help="override <root>/data")
     sub = p.add_subparsers(dest="command", required=True)
+    from ci_audit.agent_eval.cli import register
+    register(sub)
 
     d = sub.add_parser("download", help="download benchmark sources into data/raw and write provenance manifests")
     d.add_argument("--dataset", required=True, type=_choice(sources, "dataset", ("all",)))
@@ -657,6 +659,9 @@ def main(argv: Optional[list[str]] = None) -> int:
         args = parser.parse_args(argv)
     try:
         paths = _paths(args)
+        if args.command == "ci-agent":
+            from ci_audit.agent_eval.cli import dispatch
+            return dispatch(args, paths)
         if args.command == "binary-score":
             return cmd_binary_score(args, paths)
         if args.command == "binary-eval":
