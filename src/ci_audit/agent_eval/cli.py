@@ -24,6 +24,9 @@ def register(sub):
         p.add_argument("--base-url")
         p.add_argument("--force", action="store_true")
     r.add_argument("--engine", choices=ENGINE_NAMES, required=True)
+    r.add_argument(
+        "--limit-pairs", type=int, help="Select one labeled variation per distinct original for a smoke test"
+    )
     r.add_argument("--resume", action="store_true")
     r.add_argument("--system-prompt", choices=["none", "privacy", "ci_cot"], default="none")
     r.add_argument("--tool-mode", choices=["native", "react"], default="native")
@@ -43,10 +46,13 @@ def dispatch(args, paths):
         build(base, args.channel)
     else:
         if args.stage == "run":
+            if args.limit and args.limit_pairs:
+                raise BinaryEvalError("Choose --limit or --limit-pairs.")
             if args.force and args.resume:
                 raise BinaryEvalError("Choose --resume or --force.")
             if any(
-                v is not None and v < 1 for v in (args.limit, args.samples, args.max_steps, args.concurrency)
+                v is not None and v < 1
+                for v in (args.limit, args.limit_pairs, args.samples, args.max_steps, args.concurrency)
             ):
                 raise BinaryEvalError("Counts must be positive.")
             runs = [asyncio.run(run(paths, base, args))]

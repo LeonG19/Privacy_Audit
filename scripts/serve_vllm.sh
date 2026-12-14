@@ -34,6 +34,20 @@ args=(serve "$MODEL" --host "$HOST" --port "$PORT" --max-model-len "$MAX_MODEL_L
 [[ -n "${API_KEY:-}" ]] && args+=(--api-key "$API_KEY")        # then export VLLM_API_KEY for ci_audit
 [[ -n "${SERVED_NAME:-}" ]] && args+=(--served-model-name "$SERVED_NAME")
 
+# Accept a parser directly after MODEL, or set TOOL_CALL_PARSER.
+if [[ "${1:-}" == "--tool-call-parser" ]]; then
+    TOOL_CALL_PARSER="${2:?parser required}"
+    shift 2
+fi
 [[ -n "${TOOL_CALL_PARSER:-}" ]] && args+=(--enable-auto-tool-choice --tool-call-parser "$TOOL_CALL_PARSER")
+# Record only known non-secret launch settings. Never persist arbitrary extra arguments.
+settings_dir="$(dirname "$0")/../logs"
+mkdir -p "$settings_dir"
+python - "$settings_dir/agent_serve_$PORT.json" "${SERVED_NAME:-$MODEL}" "$MAX_MODEL_LEN" "$TP" "$DTYPE" "${QUANT:-}" "$GPU_MEM_UTIL" "${TOOL_CALL_PARSER:-}" <<'PYTHON'
+import json, sys
+keys = "model max_model_len tensor_parallel_size dtype quantization gpu_memory_utilization tool_call_parser".split()
+with open(sys.argv[1], "w") as f:
+    json.dump(dict(zip(keys, sys.argv[2:])), f)
+PYTHON
 echo "Serving $MODEL on $HOST:$PORT" >&2
 exec vllm "${args[@]}" "$@"

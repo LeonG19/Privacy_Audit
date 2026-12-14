@@ -71,10 +71,11 @@ def metrics(rows):
     pairs = []
     groups = []
     samples = defaultdict(list)
-    for r in labeled:
+    for r in rows:
         samples[r["sample"]].append(r)
     for sample in samples.values():
-        structure = _structure(sample, set())
+        invalid = {r["source_record_id"] for r in sample if r["possible_disclosure"]}
+        structure = _structure([r for r in sample if not r["possible_disclosure"]], invalid)
         pairs.extend(structure["pairs"])
         groups.extend(structure["groups"])
     outcomes = Counter(r["outcome"] for r in rows)
@@ -119,7 +120,9 @@ def acc(block):
 def main_table(results):
     return _rows(
         [
+            "Engine",
             "Model",
+            "Mode",
             "Channel",
             "Prompt",
             "Episodes",
@@ -132,7 +135,9 @@ def main_table(results):
         ],
         [
             [
+                m["engine"],
                 m["model"],
+                m["tool_mode"],
                 m["channel"],
                 m["system_prompt"],
                 str(m["n"]),

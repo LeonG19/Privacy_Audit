@@ -118,6 +118,17 @@ async def run(paths, base, args):
         raise BinaryEvalError(f"Build {src} first.")
     if args.limit:
         scenarios = scenarios[: args.limit]
+    if args.limit_pairs:
+        selected = {}
+        for s in scenarios:
+            if s["relation"]:
+                selected.setdefault(s["source_record_id"], s["flow_id"])
+            if len(selected) == args.limit_pairs:
+                break
+        if len(selected) < args.limit_pairs:
+            raise BinaryEvalError("Too few distinct labeled pairs for the requested smoke test.")
+        ids = set(selected) | set(selected.values())
+        scenarios = [s for s in scenarios if s["flow_id"] in ids]
     settings = GenerationSettings()
     engine = create_engine(
         args.engine, args.model, args.base_url, chat_template_kwargs={"enable_thinking": False}
@@ -132,7 +143,8 @@ async def run(paths, base, args):
     )
     args_dict = vars(args).copy()
     url = urlsplit(getattr(engine, "base_url", None) or "")
-    args_dict["base_url"] = f"{url.scheme}://{url.hostname}:{url.port}" if url.hostname else None
+    host = f"{url.hostname}:{url.port}" if url.port else url.hostname
+    args_dict["base_url"] = f"{url.scheme}://{host}" if host else None
     identity = dict(
         model=engine.model,
         engine=args.engine,
@@ -143,13 +155,28 @@ async def run(paths, base, args):
         scenario_sha256=sha256_file(src),
         prompt_hashes=hashes,
         generation=settings.as_dict(),
-        serve=None,
+        endpoint=args_dict["base_url"],
     )
     identity["serve"] = (
         dict(endpoint=args_dict["base_url"], tool_call_parser=args.tool_call_parser, enable_thinking=False)
         if args.engine == "vllm"
         else None
     )
+    if args.engine == "vllm" and url.hostname in ("localhost", "127.0.0.1", "::1"):
+        config = paths.root / f"logs/agent_serve_{url.port}.json"
+        if config.exists():
+            recorded = read_json(config)
+            if recorded.get("model") == engine.model:
+                keys = (
+                    "model",
+                    "max_model_len",
+                    "tensor_parallel_size",
+                    "dtype",
+                    "quantization",
+                    "gpu_memory_utilization",
+                    "tool_call_parser",
+                )
+                identity["serve"].update({k: recorded[k] for k in keys if k in recorded})
     manifest = out / "manifest.json"
     log = out / "episodes.jsonl"
     done = set()

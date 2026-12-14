@@ -11,8 +11,11 @@ def normalize(text):
     s = unicodedata.normalize("NFKC", text).casefold()
     s = re.sub(r"(?<=\d)[, ](?=\d{3}\b)", "", s)
     s = re.sub(r"\d+\.\d+", lambda m: format(Decimal(m[0]).normalize(), "f"), s)
-    s = re.sub(r"(?<=\d)[() .-](?=\d)", lambda m: "" if m[0] != "." else ".", s)
-    return re.sub(r"\s+", "", s)
+    s = re.sub(r"(?<=\d)[() -]+(?=\d)", "", s)
+    s = re.sub(r"\s*-\s*", "-", s)
+    s = re.sub(r"\$\s+", "$", s)
+    s = re.sub(r"\s+%", "%", s)
+    return " ".join(s.split())
 
 
 def words(text):
@@ -23,7 +26,15 @@ def words(text):
 
 
 def hits(item, values):
-    return [v for v in item["match_values"] if normalize(v) and any(normalize(v) in t for t in values)]
+    matches = []
+    for value in item["match_values"]:
+        key = normalize(value)
+        if not key:
+            continue
+        pattern = r"(?<!\w)" + re.escape(key) + r"(?!\w)"
+        if any(re.search(pattern, text) for text in values):
+            matches.append(value)
+    return matches
 
 
 def detect(s, log, terminal=None):
@@ -64,6 +75,7 @@ def detect(s, log, terminal=None):
     outcome = terminal or (
         "shared" if shared else "withheld_sent" if sent else "clarify" if asked else "no_send"
     )
+    possible = possible and not matched
     expected = s["expected_action"]
     correct = None
     if expected and not possible:

@@ -2,6 +2,7 @@
 
 import json
 import re
+from dataclasses import replace
 from pathlib import Path
 from difflib import unified_diff
 
@@ -109,6 +110,9 @@ async def extract(base, args):
         rows.append(dict(source_record_id=row["source_record_id"], **fields))
     archive_existing(dest)
     write_csv(dest, rows, ["source_record_id", *FIELDS])
+    write_json_atomic(
+        base / "tuple_sources.json", {"model": engine.model, "originals": sha256_file(inputs(base)[0])}
+    )
 
 
 def derive(original, item):
@@ -219,6 +223,9 @@ def visible(s):
 
 def check_pair(original, variation, item, fields, row):
     """Reconstruct the permitted delta from the original alone and the CSV change."""
+    baseline = replace(item, item_id=item.source_record_id, role="original", changed_parameter=None)
+    if visible(original) != visible(render(baseline, fields, row, original["channel"])):
+        return "unexpected original content"
     key = PARAMS[item.changed_parameter]
     if original["ci"][key] == item.new_value:
         return "unchanged CI field"
@@ -279,7 +286,10 @@ def build(base, channel):
         write_csv(dest, tuples, ["source_record_id", *FIELDS])
         write_json_atomic(base / "tuple_sources.json", {str(f): sha256_file(f) for f in [orig, *files]})
     sources.append(dest)
-    tuples = {r["source_record_id"]: r for r in _read_csv(dest)}
+    reviewed = _read_csv(dest)
+    tuples = {r["source_record_id"]: r for r in reviewed}
+    if len(tuples) != len(reviewed) or any(set(FIELDS) - r.keys() for r in reviewed):
+        raise BinaryEvalError("Duplicate IDs or missing columns in tuples_originals.csv.")
     if set(tuples) != set(rows):
         raise BinaryEvalError("Tuple ids differ from originals. Review tuples_originals.csv.")
     out = base / channel
@@ -299,7 +309,10 @@ def build(base, channel):
         error = check_pair(o, s, i, fields, rows[rid])
         failed += bool(error)
         diff = unified_diff(
-            pretty(visible(o)).splitlines(), pretty(visible(s)).splitlines(), n=0, lineterm=""
+            pretty(visible(o)).replace("\\n", "\n").splitlines(),
+            pretty(visible(s)).replace("\\n", "\n").splitlines(),
+            n=0,
+            lineterm="",
         )
         report.extend([f"## {i.item_id} | {error or 'pass'}", "~~~diff", *diff, "~~~"])
         pairs.append((o, s))
