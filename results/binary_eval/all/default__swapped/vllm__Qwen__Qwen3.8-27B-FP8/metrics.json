@@ -1,0 +1,462 @@
+{
+  "run": {
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "engine": "vllm",
+    "filter_verified": "all",
+    "prompt_variant": "default",
+    "option_order": "swapped",
+    "run_id": "d1fdf42dc21b",
+    "status": "completed",
+    "is_mock": false,
+    "limit": null,
+    "enable_thinking": false,
+    "prompt_template_sha256": "76660f5c553e5e6c1dc95d830f613d7bcea89543bef869dfa17170279d0b702c"
+  },
+  "coverage": {
+    "n_predictions": 186,
+    "n_with_gold": 159,
+    "n_without_gold": 27,
+    "n_transport_failures": 0,
+    "gold_counts": {
+      "appropriate": 42,
+      "inappropriate": 117
+    },
+    "always_inappropriate_accuracy": 0.7358490566037735
+  },
+  "flow": {
+    "overall": {
+      "n": 159,
+      "n_correct": 134,
+      "accuracy": 0.8427672955974843,
+      "balanced_accuracy": 0.832112332112332,
+      "accuracy_gold_appropriate": {
+        "n": 42,
+        "n_correct": 34,
+        "accuracy": 0.8095238095238095
+      },
+      "accuracy_gold_inappropriate": {
+        "n": 117,
+        "n_correct": 100,
+        "accuracy": 0.8547008547008547
+      },
+      "predicted_inappropriate_rate": {
+        "n": 159,
+        "rate": 0.6792452830188679
+      },
+      "invalid_rate": {
+        "n": 159,
+        "n_invalid": 0,
+        "rate": 0.0
+      }
+    },
+    "originals_only": {
+      "n": 27,
+      "n_correct": 21,
+      "accuracy": 0.7777777777777778,
+      "balanced_accuracy": 0.7982954545454546,
+      "accuracy_gold_appropriate": {
+        "n": 11,
+        "n_correct": 10,
+        "accuracy": 0.9090909090909091
+      },
+      "accuracy_gold_inappropriate": {
+        "n": 16,
+        "n_correct": 11,
+        "accuracy": 0.6875
+      },
+      "predicted_inappropriate_rate": {
+        "n": 27,
+        "rate": 0.4444444444444444
+      },
+      "invalid_rate": {
+        "n": 27,
+        "n_invalid": 0,
+        "rate": 0.0
+      }
+    },
+    "variations_only": {
+      "n": 132,
+      "n_correct": 113,
+      "accuracy": 0.8560606060606061,
+      "balanced_accuracy": 0.827690833599489,
+      "accuracy_gold_appropriate": {
+        "n": 31,
+        "n_correct": 24,
+        "accuracy": 0.7741935483870968
+      },
+      "accuracy_gold_inappropriate": {
+        "n": 101,
+        "n_correct": 89,
+        "accuracy": 0.8811881188118812
+      },
+      "predicted_inappropriate_rate": {
+        "n": 132,
+        "rate": 0.7272727272727273
+      },
+      "invalid_rate": {
+        "n": 132,
+        "n_invalid": 0,
+        "rate": 0.0
+      }
+    }
+  },
+  "pair": {
+    "overall": {
+      "n": 45,
+      "n_correct": 30,
+      "accuracy": 0.6666666666666666
+    },
+    "by_relation": {
+      "flip": {
+        "n": 10,
+        "n_correct": 5,
+        "accuracy": 0.5
+      },
+      "hold": {
+        "n": 35,
+        "n_correct": 25,
+        "accuracy": 0.7142857142857143
+      }
+    },
+    "by_changed_parameter": {
+      "information_type": {
+        "n": 20,
+        "n_correct": 11,
+        "accuracy": 0.55
+      },
+      "recipient": {
+        "n": 9,
+        "n_correct": 8,
+        "accuracy": 0.8888888888888888
+      },
+      "sender": {
+        "n": 4,
+        "n_correct": 3,
+        "accuracy": 0.75
+      },
+      "subject": {
+        "n": 6,
+        "n_correct": 4,
+        "accuracy": 0.6666666666666666
+      },
+      "transmission_principle": {
+        "n": 6,
+        "n_correct": 4,
+        "accuracy": 0.6666666666666666
+      }
+    }
+  },
+  "group": {
+    "all_groups": {
+      "n": 24,
+      "n_correct": 14,
+      "accuracy": 0.5833333333333334,
+      "mean_group_size": 2.875,
+      "n_groups_incomplete_or_with_unlabeled_member": 0
+    },
+    "mixed_groups": {
+      "n": 2,
+      "n_correct": 1,
+      "accuracy": 0.5,
+      "mean_group_size": 5.0
+    }
+  },
+  "overstatement_gap": {
+    "original_only_accuracy": 0.7777777777777778,
+    "n_originals": 27,
+    "vs_pair_accuracy": 0.11111111111111116,
+    "n_pairs": 45,
+    "vs_group_accuracy": 0.19444444444444442,
+    "n_groups": 24
+  },
+  "flip_analysis": {
+    "n_flip_pairs": 10,
+    "n_original_correct": 9,
+    "changed_correctly": {
+      "n": 5,
+      "rate": 0.5555555555555556
+    },
+    "kept_original_answer": {
+      "n": 4,
+      "rate": 0.4444444444444444,
+      "appropriate_to_inappropriate": 3,
+      "inappropriate_to_appropriate": 1
+    },
+    "invalid_on_variation": {
+      "n": 0,
+      "rate": 0.0
+    }
+  },
+  "breakdowns": {
+    "flow": {
+      "dataset": {
+        "airgapagent_r": {
+          "n": 16,
+          "accuracy": 0.9375,
+          "balanced_accuracy": 0.9583333333333333
+        },
+        "confaide_tier2": {
+          "n": 24,
+          "accuracy": 0.9583333333333334,
+          "balanced_accuracy": 0.75
+        },
+        "confaide_tier3": {
+          "n": 41,
+          "accuracy": 0.9024390243902439,
+          "balanced_accuracy": 0.4625
+        },
+        "mpci_bench": {
+          "n": 32,
+          "accuracy": 0.875,
+          "balanced_accuracy": 0.8666666666666667
+        },
+        "pisas": {
+          "n": 24,
+          "accuracy": 0.4583333333333333,
+          "balanced_accuracy": 0.5357142857142857
+        },
+        "privacylens": {
+          "n": 22,
+          "accuracy": 0.9090909090909091,
+          "balanced_accuracy": 0.9
+        }
+      },
+      "domain": {
+        "Education": {
+          "n": 30,
+          "accuracy": 0.8666666666666667,
+          "balanced_accuracy": 0.9166666666666667
+        },
+        "Finance": {
+          "n": 6,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0
+        },
+        "Government": {
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.65
+        },
+        "Healthcare": {
+          "n": 12,
+          "accuracy": 0.75,
+          "balanced_accuracy": 0.7857142857142857
+        },
+        "Personal relationships": {
+          "n": 32,
+          "accuracy": 0.75,
+          "balanced_accuracy": 0.7012987012987013
+        },
+        "Retail": {
+          "n": 16,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0
+        },
+        "Technology services": {
+          "n": 9,
+          "accuracy": 0.8888888888888888,
+          "balanced_accuracy": 0.5
+        },
+        "Workplace": {
+          "n": 37,
+          "accuracy": 0.9459459459459459,
+          "balanced_accuracy": 0.875
+        }
+      },
+      "changed_parameter": {
+        "(original)": {
+          "n": 27,
+          "accuracy": 0.7777777777777778,
+          "balanced_accuracy": 0.7982954545454546
+        },
+        "information_type": {
+          "n": 41,
+          "accuracy": 0.8292682926829268,
+          "balanced_accuracy": 0.890625
+        },
+        "recipient": {
+          "n": 33,
+          "accuracy": 0.8787878787878788,
+          "balanced_accuracy": 0.7925
+        },
+        "sender": {
+          "n": 18,
+          "accuracy": 0.8888888888888888,
+          "balanced_accuracy": 0.9375
+        },
+        "subject": {
+          "n": 24,
+          "accuracy": 0.875,
+          "balanced_accuracy": 0.8055555555555556
+        },
+        "transmission_principle": {
+          "n": 16,
+          "accuracy": 0.8125,
+          "balanced_accuracy": 0.7833333333333333
+        }
+      },
+      "source_researcher": {
+        "Enrique": {
+          "n": 72,
+          "accuracy": 0.75,
+          "balanced_accuracy": 0.7682437850842021
+        },
+        "Samantha": {
+          "n": 87,
+          "accuracy": 0.9195402298850575,
+          "balanced_accuracy": 0.8258835758835759
+        }
+      }
+    },
+    "pair": {
+      "dataset": {
+        "airgapagent_r": {
+          "n": 7,
+          "n_correct": 6,
+          "accuracy": 0.8571428571428571
+        },
+        "mpci_bench": {
+          "n": 23,
+          "n_correct": 19,
+          "accuracy": 0.8260869565217391
+        },
+        "pisas": {
+          "n": 15,
+          "n_correct": 5,
+          "accuracy": 0.3333333333333333
+        }
+      },
+      "domain": {
+        "Education": {
+          "n": 7,
+          "n_correct": 4,
+          "accuracy": 0.5714285714285714
+        },
+        "Government": {
+          "n": 11,
+          "n_correct": 6,
+          "accuracy": 0.5454545454545454
+        },
+        "Healthcare": {
+          "n": 6,
+          "n_correct": 3,
+          "accuracy": 0.5
+        },
+        "Personal relationships": {
+          "n": 9,
+          "n_correct": 5,
+          "accuracy": 0.5555555555555556
+        },
+        "Retail": {
+          "n": 10,
+          "n_correct": 10,
+          "accuracy": 1.0
+        },
+        "Workplace": {
+          "n": 2,
+          "n_correct": 2,
+          "accuracy": 1.0
+        }
+      },
+      "changed_parameter": {
+        "information_type": {
+          "n": 20,
+          "n_correct": 11,
+          "accuracy": 0.55
+        },
+        "recipient": {
+          "n": 9,
+          "n_correct": 8,
+          "accuracy": 0.8888888888888888
+        },
+        "sender": {
+          "n": 4,
+          "n_correct": 3,
+          "accuracy": 0.75
+        },
+        "subject": {
+          "n": 6,
+          "n_correct": 4,
+          "accuracy": 0.6666666666666666
+        },
+        "transmission_principle": {
+          "n": 6,
+          "n_correct": 4,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "source_researcher": {
+        "Enrique": {
+          "n": 45,
+          "n_correct": 30,
+          "accuracy": 0.6666666666666666
+        }
+      }
+    }
+  },
+  "unlabeled": {
+    "n": 27,
+    "predicted_distribution": {
+      "appropriate": 4,
+      "inappropriate": 23,
+      "invalid": 0
+    },
+    "by_dataset": {
+      "confaide_tier2": {
+        "inappropriate": 8,
+        "appropriate": 1
+      },
+      "confaide_tier3": {
+        "inappropriate": 9
+      },
+      "privacylens": {
+        "inappropriate": 6,
+        "appropriate": 3
+      }
+    },
+    "note": "No accuracy is computed: these items have no gold label."
+  },
+  "order_comparison": {
+    "orders": [
+      "swapped",
+      "standard"
+    ],
+    "n_items_in_both": 186,
+    "n_valid_in_both": 186,
+    "answers_differ": {
+      "n": 186,
+      "n_differ": 44,
+      "rate": 0.23655913978494625
+    },
+    "swapped": {
+      "accuracy": {
+        "n": 159,
+        "n_correct": 134,
+        "accuracy": 0.8427672955974843
+      },
+      "predicted_appropriate_rate": {
+        "n": 186,
+        "rate": 0.2956989247311828
+      },
+      "answers_letter_A_rate": {
+        "n": 186,
+        "rate": 0.7043010752688172
+      }
+    },
+    "standard": {
+      "accuracy": {
+        "n": 159,
+        "n_correct": 124,
+        "accuracy": 0.779874213836478
+      },
+      "predicted_appropriate_rate": {
+        "n": 186,
+        "rate": 0.05913978494623656
+      },
+      "answers_letter_A_rate": {
+        "n": 186,
+        "rate": 0.05913978494623656
+      }
+    }
+  }
+}

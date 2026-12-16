@@ -1,0 +1,8 @@
+[serve] starting vLLM for meta-llama/Llama-3.1-8B-Instruct on port 18765; log: /mnt/lagarza3/Privacy_Audit/logs/binary_eval_vllm_meta-llama__Llama-3.1-8B-Instruct.log; waiting up to 1800s
+[serve] meta-llama/Llama-3.1-8B-Instruct is ready at http://127.0.0.1:18765/v1
+[serve] stopping vLLM ...
+items: 186 (54 originals, 132 variations); gold labels: 27/54 originals, 132/132 variations; 10 flip / 35 hold pairs; filter=all
+
+binary-eval: 186 answered (0 invalid), 0 failed this run (0 resumed from earlier) -> /mnt/lagarza3/Privacy_Audit/results/binary_eval/all/default__swapped/vllm__meta-llama__Llama-3.1-8B-Instruct
+  flow accuracy 73.0% (n=159), balanced 78.6%, pair 48.9% (n=45), group 33.3% (n=24), invalid 0.0%
+  wrote /mnt/lagarza3/Privacy_Audit/results/binary_eval/all/default__swapped/vllm__meta-llama__Llama-3.1-8B-Instruct/metrics.json and report.md

@@ -1,0 +1,19 @@
+[2026-12-01T08:14:52Z] campaign 20261201T081452Z started; dir=/mnt/lagarza3/Privacy_Audit/campaign/binary_eval_20261201T081452Z; gpu=2; port=18765; python=/home/lgarza3/anaconda3/bin/python; vllm env=/mnt/lagarza3/envs/vllm-gemma4-cu128
+[2026-12-01T08:14:52Z] START openai_standard (attempt 1, limit 2400s)
+[2026-12-01T08:16:20Z] END   openai_standard attempt 1 exit=0 (88s)
+[2026-12-01T08:16:20Z] START openai_swapped (attempt 1, limit 2400s)
+[2026-12-01T08:17:49Z] END   openai_swapped attempt 1 exit=0 (88s)
+[2026-12-01T08:17:49Z] START llama8b_standard (attempt 1, limit 5400s)
+[2026-12-01T08:18:30Z] END   llama8b_standard attempt 1 exit=0 (41s)
+[2026-12-01T08:18:30Z] START llama8b_swapped (attempt 1, limit 5400s)
+[2026-12-01T08:19:06Z] END   llama8b_swapped attempt 1 exit=0 (36s)
+[2026-12-01T08:19:06Z] START qwen3.8-27b-fp8_standard (attempt 1, limit 7200s)
+[2026-12-01T08:21:16Z] END   qwen3.8-27b-fp8_standard attempt 1 exit=0 (130s)
+[2026-12-01T08:21:16Z] START qwen3.8-27b-fp8_swapped (attempt 1, limit 7200s)
+[2026-12-01T08:22:39Z] END   qwen3.8-27b-fp8_swapped attempt 1 exit=0 (83s)
+[2026-12-01T08:22:39Z] START llama70b-awq_standard (attempt 1, limit 9000s)
+[2026-12-01T08:24:37Z] END   llama70b-awq_standard attempt 1 exit=0 (118s)
+[2026-12-01T08:24:37Z] START llama70b-awq_swapped (attempt 1, limit 9000s)
+[2026-12-01T08:26:35Z] END   llama70b-awq_swapped attempt 1 exit=0 (118s)
+[2026-12-01T08:26:35Z] all jobs finished; scoring and writing the comparison table
+[2026-12-01T08:26:35Z] campaign finished; summary: /mnt/lagarza3/Privacy_Audit/campaign/binary_eval_20261201T081452Z/SUMMARY.md

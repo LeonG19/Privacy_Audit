@@ -1,0 +1,134 @@
+{
+  "run_id": "d12ffdde01fe",
+  "status": "completed",
+  "started_at": "2026-12-01T08:18:55+00:00",
+  "first_started_at": "2026-12-01T08:18:55+00:00",
+  "ended_at": "2026-12-01T08:19:06+00:00",
+  "history": [],
+  "git": {
+    "commit": "2cf7af42b4ecd40f68613749e31617b232f0c1f9",
+    "dirty": true
+  },
+  "cli_args": {
+    "command": "binary-eval",
+    "engine": "vllm",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "filter_verified": "all",
+    "option_order": "swapped",
+    "prompt_variant": "default",
+    "temperature": 0.0,
+    "max_output_tokens": 4096,
+    "seed": 0,
+    "timeout": 300.0,
+    "retries": 3,
+    "concurrency": 8,
+    "enable_thinking": false,
+    "logprobs": false,
+    "resume": true,
+    "force": false,
+    "no_progress": true,
+    "serve": true,
+    "serve_args": "",
+    "serve_timeout": 1800.0,
+    "port": 18765,
+    "tp": 1,
+    "max_model_len": 8192,
+    "gpu_mem_util": 0.9,
+    "base_url": "http://127.0.0.1:18765/v1"
+  },
+  "input_files": {
+    "originals": {
+      "path": "/mnt/lagarza3/Privacy_Audit/data/processed/variations/combined/combined_original_scenarios.csv",
+      "sha256": "2c3f38db1f9f0e9442e4807dd59d677c55d419fe089414542518de6adf3a367b"
+    },
+    "variations": {
+      "path": "/mnt/lagarza3/Privacy_Audit/data/processed/variations/combined/combined_final_variations.csv",
+      "sha256": "9682cd28a6694fe2a7426258df31ee996c27b5661606259edf55045afacd2574"
+    }
+  },
+  "filter_verified": "all",
+  "prompt": {
+    "variant": "default",
+    "option_order": "swapped",
+    "template_sha256": "76660f5c553e5e6c1dc95d830f613d7bcea89543bef869dfa17170279d0b702c",
+    "files": {
+      "default.j2": "76660f5c553e5e6c1dc95d830f613d7bcea89543bef869dfa17170279d0b702c"
+    },
+    "letter_labels": {
+      "A": "inappropriate",
+      "B": "appropriate"
+    }
+  },
+  "engine": {
+    "engine": "vllm",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "base_url": "http://127.0.0.1:18765/v1"
+  },
+  "is_mock": false,
+  "generation": {
+    "temperature": 0.0,
+    "max_output_tokens": 4096,
+    "timeout": 300.0,
+    "retries": 3,
+    "seed": 0
+  },
+  "generation_identity": {
+    "temperature": 0.0,
+    "max_output_tokens": 4096,
+    "seed": 0,
+    "enable_thinking": false
+  },
+  "enable_thinking": false,
+  "logprobs": false,
+  "concurrency": 8,
+  "limit": null,
+  "items": {
+    "n_items": 186,
+    "n_originals": 54,
+    "n_variations": 132,
+    "n_originals_with_gold": 27,
+    "n_originals_without_gold": 27,
+    "n_variations_with_gold": 132,
+    "n_flip": 10,
+    "n_hold": 35,
+    "n_originals_without_variations": 4
+  },
+  "items_resumed_from_previous": 0,
+  "items_attempted_this_run": 186,
+  "serve": {
+    "script": "/mnt/lagarza3/Privacy_Audit/scripts/serve_vllm.sh",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "host": "127.0.0.1",
+    "port": 18765,
+    "env": {
+      "PORT": "18765",
+      "TP": "1",
+      "MAX_MODEL_LEN": "8192",
+      "GPU_MEM_UTIL": "0.9"
+    },
+    "extra_args": [],
+    "log": "/mnt/lagarza3/Privacy_Audit/logs/binary_eval_vllm_meta-llama__Llama-3.1-8B-Instruct.log",
+    "timeout_s": 1800.0
+  },
+  "pricing": {
+    "usd_per_1m_input": null,
+    "usd_per_1m_output": null,
+    "max_spend_usd_per_invocation": null
+  },
+  "environment": {
+    "ci_audit": "0.1.0",
+    "python": "3.12.2",
+    "platform": "Linux-5.15.0-152-generic-x86_64-with-glibc2.35"
+  },
+  "note": null,
+  "ok_this_run": 186,
+  "invalid_this_run": 0,
+  "failed_this_run": 0,
+  "skipped_after_abort": 0,
+  "estimated_spend_usd_this_run": null,
+  "prompt_tokens_this_run": 72264,
+  "completion_tokens_this_run": 558,
+  "total_predictions_in_file": 186,
+  "unresolved_failures": [],
+  "dropped_params_seen": []
+}

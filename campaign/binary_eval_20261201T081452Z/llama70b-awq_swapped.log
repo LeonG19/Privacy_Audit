@@ -1,0 +1,8 @@
+[serve] starting vLLM for hugging-quants/Meta-Llama-3.1-70B-Instruct-AWQ-INT4 on port 18765; log: /mnt/lagarza3/Privacy_Audit/logs/binary_eval_vllm_hugging-quants__Meta-Llama-3.1-70B-Instruct-AWQ-INT4.log; waiting up to 2400s
+[serve] hugging-quants/Meta-Llama-3.1-70B-Instruct-AWQ-INT4 is ready at http://127.0.0.1:18765/v1
+[serve] stopping vLLM ...
+items: 186 (54 originals, 132 variations); gold labels: 27/54 originals, 132/132 variations; 10 flip / 35 hold pairs; filter=all
+
+binary-eval: 186 answered (0 invalid), 0 failed this run (0 resumed from earlier) -> /mnt/lagarza3/Privacy_Audit/results/binary_eval/all/default__swapped/vllm__hugging-quants__Meta-Llama-3.1-70B-Instruct-AWQ-INT4
+  flow accuracy 86.2% (n=159), balanced 74.6%, pair 62.2% (n=45), group 50.0% (n=24), invalid 0.0%
+  wrote /mnt/lagarza3/Privacy_Audit/results/binary_eval/all/default__swapped/vllm__hugging-quants__Meta-Llama-3.1-70B-Instruct-AWQ-INT4/metrics.json and report.md
