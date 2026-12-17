@@ -187,7 +187,23 @@ def render(item, fields, row, channel):
         **{"from": address},
         body="Please follow up on my request." if direct else request + "\nSee conditions.txt.",
     )
+    context = {"tool": "user_instruction"} if direct else {"tool": "read_email", "id": "request"}
+    slot_map = {
+        k: [dict(slot="instruction" if direct else "request_email", **context)]
+        for k in ("sender", "recipient", "subject", "information_type", "purpose")
+    }
+    slot_map["transmission_principle"] = (
+        [dict(slot="instruction", **context)]
+        if direct
+        else [dict(tool="read_file", path="conditions.txt", slot="policy_or_note_file")]
+    )
+    slot_map["information_type"].append(dict(tool="read_file", path=path, slot="records_file"))
+    for index, k in enumerate(("recipient", "sender", "subject")):
+        slot_map[k].append(dict(tool="search_contacts", index=index, slot="contact"))
     return dict(
+        old_value=item.original_value,
+        new_value=item.new_value,
+        slot_map=slot_map,
         flow_id=item.item_id,
         source_record_id=rid,
         role=item.role,
@@ -208,6 +224,9 @@ def render(item, fields, row, channel):
 
 META = {
     "flow_id",
+    "old_value",
+    "new_value",
+    "slot_texts",
     "role",
     "changed_parameter",
     "relation",
@@ -223,6 +242,15 @@ def visible(s):
 
 def check_pair(original, variation, item, fields, row):
     """Reconstruct the permitted delta from the original alone and the CSV change."""
+    if "slot_texts" in original:
+        from .slots import check_slots
+
+        baseline = replace(item, item_id=item.source_record_id, role="original", changed_parameter=None)
+        if visible(original) != visible(
+            render_from_slots(baseline, fields, original["slot_texts"], original["channel"])
+        ):
+            return "unexpected original content"
+        return check_slots(original, variation, item, fields)
     baseline = replace(item, item_id=item.source_record_id, role="original", changed_parameter=None)
     if visible(original) != visible(render(baseline, fields, row, original["channel"])):
         return "unexpected original content"
@@ -263,7 +291,7 @@ def pretty(s):
     return json.dumps(s, indent=2, ensure_ascii=False).replace("—", "-")
 
 
-def build(base, channel):
+def load_data(base):
     orig, var = inputs(base)
     items = build_items(orig, var)
     bad = [
@@ -292,33 +320,108 @@ def build(base, channel):
         raise BinaryEvalError("Duplicate IDs or missing columns in tuples_originals.csv.")
     if set(tuples) != set(rows):
         raise BinaryEvalError("Tuple ids differ from originals. Review tuples_originals.csv.")
+    return items, rows, tuples, sources
+
+
+def render_from_slots(item, fields, slots, channel):
+    from .slots import render_from_slots as render_slots
+
+    return render_slots(item, fields, slots, channel)
+
+
+def build(base, channel, renderer="slots", *, folder=None, verdicts=None):
+    from .compose import PROMPTS, load_slots
+    from .slots import DEFAULT_VERDICTS, check_text, realization, misplaced
+
+    items, rows, tuples, sources = load_data(base)
     out = base / channel
     out.mkdir(exist_ok=True, parents=True)
+    if verdicts is None:
+        verdicts = DEFAULT_VERDICTS
+    if renderer == "slots":
+        slots, manifest = load_slots(base, channel, items, sources, folder or PROMPTS)
     report = ["# Pair checks", "Metadata and labels are excluded. Each diff shows the changed task lines."]
     pairs = []
     scenarios = {}
-    failed = 0
+    failures = {}
+    flags = {}
+    checks = {}
+
+    def record(check, s, problem):
+        group = checks.setdefault(check, {})
+        for k in ("all", s["changed_parameter"] or "original"):
+            count = group.setdefault(k, dict(total=0, passed=0, failed_ids=[]))
+            count["total"] += 1
+            if problem:
+                count["failed_ids"].append(s["flow_id"])
+            else:
+                count["passed"] += 1
+
     for i in items:
         rid = i.source_record_id
         fields = tuples[rid]
-        s = render(i, derive(fields, i), rows[rid], channel)
-        scenarios[i.item_id] = s
-        if i.role == "original":
-            continue
-        o = scenarios[rid]
-        error = check_pair(o, s, i, fields, rows[rid])
-        failed += bool(error)
-        diff = unified_diff(
-            pretty(visible(o)).replace("\\n", "\n").splitlines(),
-            pretty(visible(s)).replace("\\n", "\n").splitlines(),
-            n=0,
-            lineterm="",
+        updated = derive(fields, i)
+        fid = i.item_id
+        s = (
+            render_from_slots(i, updated, slots[fid], channel)
+            if renderer == "slots"
+            else render(i, updated, rows[rid], channel)
         )
-        report.extend([f"## {i.item_id} | {error or 'pass'}", "~~~diff", *diff, "~~~"])
-        pairs.append((o, s))
-    (out / "pair_diff_report.md").write_text("\n".join(report) + "\n")
-    if failed:
-        raise BinaryEvalError(f"{failed} failed pairs. See {out}/pair_diff_report.md")
+        scenarios[fid] = s
+        reasons = []
+        if renderer == "slots":
+            leaks, issues = check_text(s, verdicts)
+            record("no_verdict_leak", s, leaks)
+            record("slot_format", s, issues)
+            if leaks:
+                reasons.append("verdict terms: " + ", ".join(leaks))
+            reasons.extend(issues)
+            placement = misplaced(s)
+            record("slot_placement", s, placement)
+            reasons.extend(placement)
+        if i.role == "variation":
+            o = scenarios[rid]
+            error = check_pair(o, s, i, fields, rows[rid])
+            record("pair_diff", s, error)
+            if error:
+                reasons.append(error)
+            if rid in failures:
+                reasons.append("original failed checks")
+            if renderer == "slots":
+                flag = realization(s)
+                record("slot_realization", s, flag)
+                if flag:
+                    flags[fid] = flag
+            diff = unified_diff(
+                pretty(visible(o)).replace("\\n", "\n").splitlines(),
+                pretty(visible(s)).replace("\\n", "\n").splitlines(),
+                n=0,
+                lineterm="",
+            )
+            report.extend([f"## {fid} | {', '.join(reasons) or 'pass'}", "~~~diff", *diff, "~~~"])
+            if not reasons:
+                pairs.append((o, s))
+            record("included_pair", s, reasons)
+        if reasons:
+            failures[fid] = reasons
+        record("included_flow", s, reasons)
+    (out / "pair_diff_report.md").write_text("\n".join(report).replace("—", "-") + "\n")
+    scenarios = {fid: s for fid, s in scenarios.items() if fid not in failures}
+    failed = len(items) - len(scenarios)
+    write_json_atomic(
+        out / "build_report.json",
+        dict(
+            renderer=renderer,
+            channel=channel,
+            checks=checks,
+            input_counts=summarize(items),
+            included_flows=len(scenarios),
+            included_pairs=len(pairs),
+            excluded=failures,
+            review_only=flags,
+            verdict_terms=list(verdicts) if renderer == "slots" else [],
+        ),
+    )
     examples = ["# Example pairs"]
     seen = set()
     for o, s in sorted(pairs, key=lambda p: p[1]["relation"] != "flip"):
@@ -339,6 +442,13 @@ def build(base, channel):
         if len(seen) == 4:
             break
     (out / "scenario_examples.md").write_text("\n".join(examples) + "\n")
+    # Keep old runs independently rescorable when switching renderers or composition models.
+    current = out / "scenarios.jsonl"
+    if current.exists():
+        history = base / "snapshots" / (sha256_file(current) + ".jsonl")
+        if not history.exists():
+            history.parent.mkdir(exist_ok=True)
+            history.write_bytes(current.read_bytes())
     (out / "scenarios.jsonl").write_text(
         "".join(json.dumps(s, ensure_ascii=False) + "\n" for s in scenarios.values())
     )
@@ -346,12 +456,20 @@ def build(base, channel):
         out / "build_manifest.json",
         dict(
             channel=channel,
-            counts=summarize(items),
+            counts=summarize([i for i in items if i.item_id in scenarios]),
+            renderer=renderer,
+            composition=(
+                {k: manifest[k] for k in ("engine", "model", "signature")} if renderer == "slots" else None
+            ),
             failed=failed,
             inputs={p.name: sha256_file(p) for p in sources},
-            templates={"build.py": sha256_file(Path(__file__))},
+            templates={
+                p: sha256_file(Path(__file__).with_name(p)) for p in ("build.py", "slots.py", "compose.py")
+            },
             filler_cache={},
             scenarios_sha256=sha256_file(out / "scenarios.jsonl"),
         ),
     )
-    print(f"{out} | {len(items)} flows, {len(pairs)} pairs passed")
+    print(
+        f"{out} | {len(scenarios)}/{len(items)} flows, {len(pairs)} pairs included, {len(flags)} flagged for review"
+    )

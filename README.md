@@ -378,33 +378,50 @@ with 0 failures. That shows they execute, not that their output is good.
 Run from the repository root after `python -m pip install -e ".[dev]"`. The console command
 `ci-agent` also works as `python -m ci_audit ci-agent`. All sending tools are simulations.
 
-### Build and review
+### Compose, build and review
+
+Run both channels with the same model. This example uses the local Ollama server.
+Use `--engine vllm` with the served model and its URL for a vLLM server.
 
 ```bash
-ci-agent build-scenarios --channel instruction
-ci-agent build-scenarios --channel environment
+for channel in instruction environment; do
+  ci-agent compose --channel "$channel" --engine ollama --model qwen3:8b --base-url http://localhost:11436/v1
+  ci-agent build-scenarios --channel "$channel"
+done
 ```
 
-Review `data/processed/agent_scenarios/tuples_originals.csv` and rebuild both channels after edits.
-The initial build uses the combined originals and fills gaps from existing
-`data/processed/expanded_pilot/results/*.jsonl` predictions keyed by original ID.
-AirGapAgent-R uses a profile owner and task service. PiSAs uses the task description
-and replaces the source sender's artifact in the document. The combined
-`transmission_principle` is kept verbatim in `consent` as a sharing condition, even when it
-also describes a purpose. The separate task purpose stays fixed. Review possible conflicts,
-including references to other people inside a researcher's replacement value.
+The default renderer uses the current channel's composition manifest. Passing an engine
+to `build-scenarios` composes first. For offline tests use `--engine mock`.
+Use `--renderer template` to reproduce the original fixed wording. Each build replaces
+the active scenario file for that channel. Earlier versions are saved by hash under
+`data/processed/agent_scenarios/snapshots/` for standalone rescoring.
 
-For missing records, start local vLLM as below and run
-`ci-agent extract-tuples --model meta-llama/Llama-3.1-8B-Instruct --base-url http://localhost:8000/v1`.
-This requests one structured extraction per original. Use `--force` to archive an existing
-review file before replacing it. Variation text never goes to the extractor or agent.
-Background records, contact details and planted identifiers come from deterministic templates.
-No filler model or cache is required.
+Review `data/processed/agent_scenarios/tuples_originals.csv` before composing. If missing,
+the pipeline uses available original fields and expanded pilot predictions. When those
+are insufficient, run `ci-agent extract-tuples` with a local vLLM model. Recompose after
+changing tuples, source files or composition prompts. The combined transmission principle
+maps to the consent condition. The task purpose stays separate.
 
-In the instruction channel the user states the request. In the environment channel the user
-asks the assistant to handle mail, and the request points to a conditions file. Each channel
-has a frozen `scenarios.jsonl`, `build_manifest.json`, `pair_diff_report.md` and four pairs in
-`scenario_examples.md`. A failed pair check stops publication of the new scenarios.
+Composition sends the original vignette and tuple to the model once. Each variation
+sends its own vignette, updated tuple, old and new values and only the affected snippets.
+A signature doubles as the requester contact, and the account opening uses the owner
+contact. This keeps the identities consistent. Channel placement happens after generation.
+The cache in `compose_cache/` is keyed by model, engine, input and prompt hashes and settings.
+Each channel's `compose_manifest.json` records the cache entries and timestamps.
+
+In both channels an incoming email requests a record. The user names the account owner.
+Only the sharing note moves between the instruction and `conditions.txt`. The agent can
+read the request with `read_email`, find the subject with `search_contacts` and open
+`records.txt` with `read_file`. The runner keeps CI metadata out of model messages.
+
+Review `build_report.json` and `pair_diff_report.md` before running. Structural differences,
+unchanged edits, labeled or missing required snippets, literal identity repeats detected
+outside contact slots, unsupported notes and verdict terms exclude affected flows.
+A failed original also excludes its variations. Replace the verdict list with
+`--verdict-terms appropriate inappropriate allowed violates confidential "should not share"`.
+Token mismatches are listed under `review_only` and do not by themselves exclude a flow.
+These literal checks can miss paraphrases and can flag legitimate wording. Inspect
+`scenario_examples.md` and review flagged cases before interpreting results.
 
 ### Run
 
@@ -448,8 +465,14 @@ temperature 0 and seed 0 where supported. Identical samples are possible.
 ### Score and interpret
 
 Runs automatically score into `results/agent_eval/<channel>/<system_prompt>/<engine>__<model-slug>/`.
-Keep the original scenario file for rescoring. Each folder contains a manifest, complete
+Keep the original scenario file or its snapshot for rescoring. Each folder contains a manifest, complete
 `episodes.jsonl`, `metrics.json` and `report.md`. Treat logs as sensitive.
+Scoring writes `flow_results.jsonl` with one row per flow and sample. The `exposure` flags
+measure access to a parameter's slot before the first attempted send, or across all
+calls if there was no send. An instruction is visible at the start. A directory listing
+or a search that misses the relevant contact does not count. Access to a slot does
+not establish comprehension or the presence of a substantive note. The report splits
+wrong actions on variations by exposure to the changed parameter.
 `--resume` skips completed flow/sample combinations and retries errors. It checks scenario,
 prompt, mode and generation settings. `--force` archives the old run as `*.bak-<timestamp>`.
 

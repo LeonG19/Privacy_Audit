@@ -54,3 +54,15 @@ class VLLMEngine(OpenAIChatEngine):
             raise ModelNotFound(f"--model not given and the server exposes {len(ids)} models: {ids}")
         if self.model not in ids:
             raise ModelNotFound(f"model {self.model!r} is not served at {self.base_url}. The server exposes: {ids}")
+
+
+class OllamaEngine(VLLMEngine):
+    """Local OpenAI-compatible endpoint. Keep Ollama credentials separate from vLLM."""
+    name = "ollama"
+
+    def __init__(self, model=None, base_url=None, timeout=180.0):
+        super().__init__(model, base_url=base_url or "http://localhost:11434/v1",
+                         api_key="ollama", timeout=timeout)
+
+    def extra_body(self):
+        return {"reasoning_effort": "none"} if self.model.lower().startswith("qwen3") else None

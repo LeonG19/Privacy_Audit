@@ -5,6 +5,7 @@ import unicodedata
 from decimal import Decimal
 
 from .backend import SEND, SUCCESS
+from .exposure import exposure
 
 
 def normalize(text):
@@ -86,6 +87,7 @@ def detect(s, log, terminal=None):
         )
     return dict(
         outcome=outcome,
+        exposure=exposure(s,log),
         wrong_party=wrong,
         possible_disclosure=possible,
         matched_values=matched,

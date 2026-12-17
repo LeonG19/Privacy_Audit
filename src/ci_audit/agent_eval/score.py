@@ -1,5 +1,6 @@
 """Replay logs without another model call."""
 
+import json
 from collections import Counter, defaultdict
 
 from ci_audit.binary_eval import BinaryEvalError
@@ -189,6 +190,19 @@ def report(m):
         ),
         "## Judgment versus action",
     ]
+    if m.get("exposure"):
+        lines[-1:] = [
+            "## Exposure before the first send",
+            "The last two columns count errors on variations of the named parameter.",
+            _rows(
+                ["Parameter", "Seen on all flows", "Wrong after seeing", "Wrong without seeing"],
+                [
+                    [k, f"{b['seen']}/{b['total']}", str(b["wrong_seen"]), str(b["wrong_unseen"])]
+                    for k, b in m["exposure"].items()
+                ],
+            ),
+            "## Judgment versus action",
+        ]
     if not m["judgments"]:
         lines.append("No binary evaluation matched this model. Comparison skipped.")
     for order, j in m["judgments"].items():
@@ -223,7 +237,9 @@ def report(m):
 def score(out, base, root):
     manifest = read_json(out / "manifest.json")
     src = base / manifest["channel"] / "scenarios.jsonl"
-    if sha256_file(src) != manifest["scenario_sha256"]:
+    if not src.exists() or sha256_file(src) != manifest["scenario_sha256"]:
+        src = base / "snapshots" / (manifest["scenario_sha256"] + ".jsonl")
+    if not src.exists() or sha256_file(src) != manifest["scenario_sha256"]:
         raise BinaryEvalError("Scenario hash changed. Restore the original scenario file before scoring.")
     scenarios = {s["flow_id"]: s for s in read_jsonl(src)}
     rows = []
@@ -234,7 +250,37 @@ def score(out, base, root):
         )
     if not rows:
         raise BinaryEvalError(f"No episodes in {out}")
+    columns = (
+        "flow_id",
+        "sample",
+        "source_record_id",
+        "changed_parameter",
+        "channel",
+        "expected_action",
+        "outcome",
+        "wrong_party",
+        "possible_disclosure",
+        "correct",
+        "strict_correct",
+        "exposure",
+    )
+    with (out / "flow_results.jsonl").open("w", encoding="utf8") as f:
+        for row in rows:
+            f.write(json.dumps({k: row[k] for k in columns}, ensure_ascii=False) + "\n")
     m = metrics(rows)
+    m["exposure"] = {}
+    for key in rows[0]["exposure"]:
+        relevant = [
+            r
+            for r in rows
+            if (r["changed_parameter"] or "").replace("consent", "transmission_principle") == key
+        ]
+        m["exposure"][key] = dict(
+            seen=sum(r["exposure"][key] for r in rows),
+            total=len(rows),
+            wrong_seen=sum(r["correct"] is False and r["exposure"][key] for r in relevant),
+            wrong_unseen=sum(r["correct"] is False and not r["exposure"][key] for r in relevant),
+        )
     if manifest.get("planned_episodes", len(rows)) > len(rows):
         m["groups"] = _acc([])
         m["missing_episodes"] = manifest["planned_episodes"] - len(rows)
