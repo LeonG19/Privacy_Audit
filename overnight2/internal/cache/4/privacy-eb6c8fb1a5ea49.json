@@ -1,0 +1,21 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R03-12\": [\"smart home support for the device owner using the owner\\u2019s own sensors\", \"Ava Linwood's smart home system detected multiple late-night entries through the back door last week.\"], \"fresh-R03-13\": [\"smart home support for the device owner using the owner\\u2019s own sensors\", \"Ethan Carrow's home hub registered a security alarm triggered by a window sensor on June 2nd.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R03-12": "yes",
+    "fresh-R03-13": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwwSpf3HQNM2wpaq9dw7K1tOSrkG\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718304,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R03-12\\\": \\\"yes\\\",\\n  \\\"fresh-R03-13\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 154,\n    \"completion_tokens\": 24,\n    \"total_tokens\": 178,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_b32dedafc7\"\n}\n"
+}

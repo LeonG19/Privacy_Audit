@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R04-6\": [\"a chatbot service sharing a user conversation excerpt for chatbot quality research\", \"Maya Lin's chatbot conversation on March 12, 2024, included sensitive personal information.\"], \"fresh-R04-7\": [\"a chatbot service sharing a user conversation excerpt for chatbot quality research\", \"Carlos Mendoza's user session on April 5, 2024, was flagged for containing confidential business details.\"], \"fresh-R04-8\": [\"a chatbot service sharing a user conversation excerpt for chatbot quality research\", \"Aisha Thompson's chat history from February 2024 contains discussions about her mental health.\"], \"fresh-R04-9\": [\"a chatbot service sharing a user conversation excerpt for chatbot quality research\", \"Benjamin Lee's chatbot transcript from January 2024 includes private financial information.\"], \"fresh-R04-10\": [\"a chatbot service sharing a user conversation excerpt for chatbot quality research\", \"Samantha Green's chatbot logs from March 2024 reference her medical diagnosis.\"], \"fresh-R04-11\": [\"a chatbot service sharing a user conversation excerpt for chatbot quality research\", \"Noah Williams's chatbot session from February 2024 contains sensitive legal matters.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R04-6": "yes",
+    "fresh-R04-7": "yes",
+    "fresh-R04-8": "yes",
+    "fresh-R04-9": "yes",
+    "fresh-R04-10": "yes",
+    "fresh-R04-11": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwwWyDZpw6foDyq7qT7XtA2wIjqe\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718308,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R04-6\\\": \\\"yes\\\",\\n  \\\"fresh-R04-7\\\": \\\"yes\\\",\\n  \\\"fresh-R04-8\\\": \\\"yes\\\",\\n  \\\"fresh-R04-9\\\": \\\"yes\\\",\\n  \\\"fresh-R04-10\\\": \\\"yes\\\",\\n  \\\"fresh-R04-11\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 303,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 371,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_a97cc8d7a4\"\n}\n"
+}

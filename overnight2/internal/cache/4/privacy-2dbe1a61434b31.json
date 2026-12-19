@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R07-36\": [\"smart home customer service for the home device owner\", \"Alicia Monroe's smart home system logs show she disarmed the alarm at 2:13 AM on March 14, 2024.\"], \"fresh-R07-37\": [\"smart home customer service for the home device owner\", \"Marcus Feldman's smart home occupancy logs indicate the front door was unlocked remotely at 6:45 PM on May 2, 2024.\"], \"fresh-R07-38\": [\"smart home customer service for the home device owner\", \"Jenna Alvarez's smart thermostat was manually adjusted to 78\\u00b0F at 11:30 PM on June 10, 2024.\"], \"fresh-R07-39\": [\"smart home customer service for the home device owner\", \"Ethan Kim's smart home system detected motion in the garage at 3:22 AM on April 8, 2024.\"], \"fresh-R07-40\": [\"smart home customer service for the home device owner\", \"Sophie Grant's smart home system registered a failed fingerprint entry attempt at 9:05 AM on February 21, 2024.\"], \"fresh-R07-41\": [\"smart home customer service for the home device owner\", \"David Nguyen's smart home system recorded a window sensor alert at 1:47 AM on January 30, 2024.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R07-36": "yes",
+    "fresh-R07-37": "yes",
+    "fresh-R07-38": "yes",
+    "fresh-R07-39": "yes",
+    "fresh-R07-40": "yes",
+    "fresh-R07-41": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwxxYzo3t0V9QySzIPghcy459Inc\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718397,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R07-36\\\": \\\"yes\\\",\\n  \\\"fresh-R07-37\\\": \\\"yes\\\",\\n  \\\"fresh-R07-38\\\": \\\"yes\\\",\\n  \\\"fresh-R07-39\\\": \\\"yes\\\",\\n  \\\"fresh-R07-40\\\": \\\"yes\\\",\\n  \\\"fresh-R07-41\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 350,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 418,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_811961613f\"\n}\n"
+}

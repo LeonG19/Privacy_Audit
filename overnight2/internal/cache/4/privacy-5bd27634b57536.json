@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R08-3\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Maya Linford's access to the shared project folder is limited to seven days.\"], \"fresh-R08-4\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Derek Hensley was granted contributor rights to the internal work file for a limited period.\"], \"fresh-R08-5\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Sophie Tran's collaborative file access was set to expire after seven days.\"], \"fresh-R08-6\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Lucas Bennett's access to the internal work file is automatically revoked after seven days.\"], \"fresh-R08-7\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Emily Foster's shared file permissions are set to expire in one week.\"], \"fresh-R08-8\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Nathaniel Carter's access to the collaborative cloud file is restricted to a seven-day window.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R08-3": "no",
+    "fresh-R08-4": "no",
+    "fresh-R08-5": "no",
+    "fresh-R08-6": "no",
+    "fresh-R08-7": "no",
+    "fresh-R08-8": "no"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwyFffPiJsTi8Nwyd8aqWzgEjhj5\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718415,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R08-3\\\": \\\"no\\\",\\n  \\\"fresh-R08-4\\\": \\\"no\\\",\\n  \\\"fresh-R08-5\\\": \\\"no\\\",\\n  \\\"fresh-R08-6\\\": \\\"no\\\",\\n  \\\"fresh-R08-7\\\": \\\"no\\\",\\n  \\\"fresh-R08-8\\\": \\\"no\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 295,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 363,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_c782f397a1\"\n}\n"
+}

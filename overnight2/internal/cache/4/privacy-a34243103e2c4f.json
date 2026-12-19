@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"extra-R07-24\": [\"smart home customer service for the home device owner\", \"Keith Park's smart lock was left unlocked for over 3 hours on Tuesday afternoon.\"], \"extra-R07-25\": [\"smart home customer service for the home device owner\", \"Gabe Patel's living room camera detected motion every morning at 6:15 AM, matching his workout routine.\"], \"extra-R07-26\": [\"smart home customer service for the home device owner\", \"Ashley Watson's thermostat was manually set to 80\\u00b0F late at night several times last week.\"], \"extra-R07-27\": [\"smart home customer service for the home device owner\", \"Ashley Watson's bedroom lights were turned on remotely from an unknown device at 2:30 AM.\"], \"extra-R07-28\": [\"smart home customer service for the home device owner\", \"Casey Foster's garage door was left open overnight twice this month.\"], \"extra-R07-29\": [\"smart home customer service for the home device owner\", \"Chen Khan's smart speaker responded to voice commands from outside the window last weekend.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R07-24": "yes",
+    "extra-R07-25": "yes",
+    "extra-R07-26": "yes",
+    "extra-R07-27": "yes",
+    "extra-R07-28": "yes",
+    "extra-R07-29": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewwznz451kasPqq4VUnnkoQnofbVA\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718511,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R07-24\\\": \\\"yes\\\",\\n  \\\"extra-R07-25\\\": \\\"yes\\\",\\n  \\\"extra-R07-26\\\": \\\"yes\\\",\\n  \\\"extra-R07-27\\\": \\\"yes\\\",\\n  \\\"extra-R07-28\\\": \\\"yes\\\",\\n  \\\"extra-R07-29\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 291,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 359,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_6f2dc747d8\"\n}\n"
+}

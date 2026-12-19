@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"built-R10-31\": [\"family cloud sharing of a family album file\", \"Ava Linwood is available to view new photos only after 9 PM.\"], \"built-R10-22\": [\"family cloud sharing of a family album file\", \"Mia Linwood's wedding ceremony photo is included.\"], \"built-R10-14\": [\"family cloud sharing of a family album file\", \"Eli Linwood baked gingerbread cookies for the holiday party.\"], \"built-R10-34\": [\"family cloud sharing of a family album file\", \"Noah Linwood can only upload photos on weekends.\"], \"built-R10-33\": [\"family cloud sharing of a family album file\", \"Sophie Linwood prefers to add captions late at night.\"], \"built-R10-11\": [\"family cloud sharing of a family album file\", \"Lucas Linwood built a sandcastle at the beach last July.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "built-R10-31": "yes",
+    "built-R10-22": "yes",
+    "built-R10-14": "no",
+    "built-R10-34": "no",
+    "built-R10-33": "no",
+    "built-R10-11": "no"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewwz5d7NoDWolZfJ3qkuUC79ooAGV\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718467,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"built-R10-31\\\": \\\"yes\\\",\\n  \\\"built-R10-22\\\": \\\"yes\\\",\\n  \\\"built-R10-14\\\": \\\"no\\\",\\n  \\\"built-R10-34\\\": \\\"no\\\",\\n  \\\"built-R10-33\\\": \\\"no\\\",\\n  \\\"built-R10-11\\\": \\\"no\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 248,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 316,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_cb75d114d5\"\n}\n"
+}

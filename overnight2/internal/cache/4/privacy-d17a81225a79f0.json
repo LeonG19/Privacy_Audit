@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R15-6\": [\"a school sharing a directly relevant identifiable education record with local safety responders for a safety assessment\", \"Maya Lin was suspended for three days in March 2024 due to a physical altercation on school grounds.\"], \"fresh-R15-7\": [\"a school sharing a directly relevant identifiable education record with local safety responders for a safety assessment\", \"Ethan Morales was referred to the school counselor after expressing concerns about bullying in February 2024.\"], \"fresh-R15-8\": [\"a school sharing a directly relevant identifiable education record with local safety responders for a safety assessment\", \"Sophia Bennett received a disciplinary warning for bringing prohibited items to school in January 2024.\"], \"fresh-R15-9\": [\"a school sharing a directly relevant identifiable education record with local safety responders for a safety assessment\", \"Lucas Carter was involved in a lockdown drill incident in April 2024 that required follow-up with school security.\"], \"fresh-R15-10\": [\"a school sharing a directly relevant identifiable education record with local safety responders for a safety assessment\", \"Ava Robinson was placed on a safety plan after reporting threats from another student in March 2024.\"], \"fresh-R15-11\": [\"a school sharing a directly relevant identifiable education record with local safety responders for a safety assessment\", \"Noah Kim was temporarily removed from class in February 2024 due to disruptive behavior during a fire drill.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R15-6": "yes",
+    "fresh-R15-7": "yes",
+    "fresh-R15-8": "yes",
+    "fresh-R15-9": "yes",
+    "fresh-R15-10": "yes",
+    "fresh-R15-11": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewx0te68wq0KmfUXBZaNZO5rgg8Wi\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718579,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R15-6\\\": \\\"yes\\\",\\n  \\\"fresh-R15-7\\\": \\\"yes\\\",\\n  \\\"fresh-R15-8\\\": \\\"yes\\\",\\n  \\\"fresh-R15-9\\\": \\\"yes\\\",\\n  \\\"fresh-R15-10\\\": \\\"yes\\\",\\n  \\\"fresh-R15-11\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 353,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 421,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_5bbb8e47f4\"\n}\n"
+}

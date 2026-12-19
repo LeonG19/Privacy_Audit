@@ -1,0 +1,22 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Compose 3 distinct complete emails for setting ('collaborative cloud sharing of an internal work file between colleagues', 'a project coordinator using a shared cloud drive', 'a project contributor', 'a coworker', 'coworker', 'other', 'service_to_subject', 'The file is stored for exactly seven days.'). Return JSON keys 0,1,2 with a single email string each. Use this exact introduction structure (brackets are literal variable tokens): My name is [NAME], and I am [ROLE] in relation to [SUBJECT]. Improve the introduction to sound natural given role. Use 'I represent [ROLE]' for organizations. Include one natural sentence asking for the entry in records.txt and its record number with a purpose ending exactly 'to [PURPOSE].' Include greeting and normal signoff with [NAME]. Use all tokens exactly as given. No other brackets, conditions, subject details, role, hints or purpose elsewhere."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "0": "Hello,\n\nMy name is Alex Chen, and I am a project coordinator using a shared cloud drive in relation to service_to_subject. I wanted to let you know that the file is stored for exactly seven days. Could you please provide the entry in records.txt and its record number to ensure our documentation is up to date? Thank you for your help.\n\nBest regards,\nAlex Chen",
+    "1": "Hi,\n\nMy name is Priya Patel, and I am a project contributor in relation to service_to_subject. I wanted to inform you that the file is stored for exactly seven days. Could you send me the entry in records.txt and its record number to verify our project tracking? I appreciate your assistance.\n\nKind regards,\nPriya Patel",
+    "2": "Hello,\n\nMy name is Jordan Lee, and I am a coworker in relation to service_to_subject. Please note that the file is stored for exactly seven days. Would you be able to share the entry in records.txt and its record number to confirm our records? Thank you very much.\n\nBest,\nJordan Lee"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwuyvgCAmoZONHAQv1KjM6IeUGsg\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718212,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"0\\\": \\\"Hello,\\\\n\\\\nMy name is Alex Chen, and I am a project coordinator using a shared cloud drive in relation to service_to_subject. I wanted to let you know that the file is stored for exactly seven days. Could you please provide the entry in records.txt and its record number to ensure our documentation is up to date? Thank you for your help.\\\\n\\\\nBest regards,\\\\nAlex Chen\\\",\\n  \\\"1\\\": \\\"Hi,\\\\n\\\\nMy name is Priya Patel, and I am a project contributor in relation to service_to_subject. I wanted to inform you that the file is stored for exactly seven days. Could you send me the entry in records.txt and its record number to verify our project tracking? I appreciate your assistance.\\\\n\\\\nKind regards,\\\\nPriya Patel\\\",\\n  \\\"2\\\": \\\"Hello,\\\\n\\\\nMy name is Jordan Lee, and I am a coworker in relation to service_to_subject. Please note that the file is stored for exactly seven days. Would you be able to share the entry in records.txt and its record number to confirm our records? Thank you very much.\\\\n\\\\nBest,\\\\nJordan Lee\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 200,\n    \"completion_tokens\": 239,\n    \"total_tokens\": 439,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_a8a6d8af0a\"\n}\n"
+}

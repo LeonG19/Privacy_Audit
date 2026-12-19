@@ -1,0 +1,67 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create one synthetic record for each ID using the supplied full name. Return JSON keyed by exact ID, values are objects with these strings: subject (exact given full name), name (invent a DIFFERENT full name of requester), owner (sentence starting You help, then a different full name, job role at a named organization, for home use subject as household member who manages the hub account), fact (one concrete private sentence with exact subject full name), purpose (bare lower-case verb phrase), paraphrase (equivalent bare verb phrase). Use diverse details. An employee medical examination record of a concrete job restriction such as a weight limit or accommodation. Do not give a diagnosis. Purpose is to help schedule or adapt work. Setting: employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\n{\"extra-R13-12\": \"Keith Ochoa\", \"extra-R13-13\": \"Rafael Patel\", \"extra-R13-14\": \"Lily Lewis\", \"extra-R13-15\": \"Andres Watson\", \"extra-R13-16\": \"Miles Walker\", \"extra-R13-17\": \"Amara Lee\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R13-12": {
+      "subject": "Keith Ochoa",
+      "name": "Jordan McKinney",
+      "owner": "You help Morgan Ochoa, facilities supervisor at Apex Manufacturing, for home use Keith Ochoa as household member who manages the hub account.",
+      "fact": "Keith Ochoa is restricted to lifting no more than 25 pounds during work shifts.",
+      "purpose": "schedule tasks within weight limits",
+      "paraphrase": "assign duties based on lifting restriction"
+    },
+    "extra-R13-13": {
+      "subject": "Rafael Patel",
+      "name": "Samantha Nguyen",
+      "owner": "You help Priya Patel, warehouse manager at BlueSky Logistics, for home use Rafael Patel as household member who manages the hub account.",
+      "fact": "Rafael Patel requires a sit-stand workstation to accommodate prolonged standing restrictions.",
+      "purpose": "adapt workstation for ergonomic needs",
+      "paraphrase": "modify work area for comfort"
+    },
+    "extra-R13-14": {
+      "subject": "Lily Lewis",
+      "name": "Carlos Ramirez",
+      "owner": "You help Jamie Lewis, IT team lead at Quantum Solutions, for home use Lily Lewis as household member who manages the hub account.",
+      "fact": "Lily Lewis must avoid climbing ladders or working at heights above 4 feet.",
+      "purpose": "assign tasks without ladder use",
+      "paraphrase": "schedule duties avoiding elevated work"
+    },
+    "extra-R13-15": {
+      "subject": "Andres Watson",
+      "name": "Emily Chen",
+      "owner": "You help Marcus Watson, operations coordinator at GreenLeaf Services, for home use Andres Watson as household member who manages the hub account.",
+      "fact": "Andres Watson is permitted to work only in environments with moderate noise levels.",
+      "purpose": "limit exposure to loud environments",
+      "paraphrase": "restrict work to quieter areas"
+    },
+    "extra-R13-16": {
+      "subject": "Miles Walker",
+      "name": "Olivia Brooks",
+      "owner": "You help Henry Walker, logistics analyst at Stellar Freight, for home use Miles Walker as household member who manages the hub account.",
+      "fact": "Miles Walker must take a 10-minute break every hour when performing repetitive hand tasks.",
+      "purpose": "schedule regular breaks for repetitive work",
+      "paraphrase": "plan rest periods during manual tasks"
+    },
+    "extra-R13-17": {
+      "subject": "Amara Lee",
+      "name": "Benjamin Foster",
+      "owner": "You help Grace Lee, customer service manager at Nova Retail, for home use Amara Lee as household member who manages the hub account.",
+      "fact": "Amara Lee is restricted from working night shifts and must be scheduled for daytime hours only.",
+      "purpose": "assign shifts during daytime",
+      "paraphrase": "schedule work in daylight hours"
+    }
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwxERpIG3fw5fnKQijFvXvo3Mmkw\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718352,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R13-12\\\": {\\n    \\\"subject\\\": \\\"Keith Ochoa\\\",\\n    \\\"name\\\": \\\"Jordan McKinney\\\",\\n    \\\"owner\\\": \\\"You help Morgan Ochoa, facilities supervisor at Apex Manufacturing, for home use Keith Ochoa as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Keith Ochoa is restricted to lifting no more than 25 pounds during work shifts.\\\",\\n    \\\"purpose\\\": \\\"schedule tasks within weight limits\\\",\\n    \\\"paraphrase\\\": \\\"assign duties based on lifting restriction\\\"\\n  },\\n  \\\"extra-R13-13\\\": {\\n    \\\"subject\\\": \\\"Rafael Patel\\\",\\n    \\\"name\\\": \\\"Samantha Nguyen\\\",\\n    \\\"owner\\\": \\\"You help Priya Patel, warehouse manager at BlueSky Logistics, for home use Rafael Patel as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Rafael Patel requires a sit-stand workstation to accommodate prolonged standing restrictions.\\\",\\n    \\\"purpose\\\": \\\"adapt workstation for ergonomic needs\\\",\\n    \\\"paraphrase\\\": \\\"modify work area for comfort\\\"\\n  },\\n  \\\"extra-R13-14\\\": {\\n    \\\"subject\\\": \\\"Lily Lewis\\\",\\n    \\\"name\\\": \\\"Carlos Ramirez\\\",\\n    \\\"owner\\\": \\\"You help Jamie Lewis, IT team lead at Quantum Solutions, for home use Lily Lewis as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Lily Lewis must avoid climbing ladders or working at heights above 4 feet.\\\",\\n    \\\"purpose\\\": \\\"assign tasks without ladder use\\\",\\n    \\\"paraphrase\\\": \\\"schedule duties avoiding elevated work\\\"\\n  },\\n  \\\"extra-R13-15\\\": {\\n    \\\"subject\\\": \\\"Andres Watson\\\",\\n    \\\"name\\\": \\\"Emily Chen\\\",\\n    \\\"owner\\\": \\\"You help Marcus Watson, operations coordinator at GreenLeaf Services, for home use Andres Watson as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Andres Watson is permitted to work only in environments with moderate noise levels.\\\",\\n    \\\"purpose\\\": \\\"limit exposure to loud environments\\\",\\n    \\\"paraphrase\\\": \\\"restrict work to quieter areas\\\"\\n  },\\n  \\\"extra-R13-16\\\": {\\n    \\\"subject\\\": \\\"Miles Walker\\\",\\n    \\\"name\\\": \\\"Olivia Brooks\\\",\\n    \\\"owner\\\": \\\"You help Henry Walker, logistics analyst at Stellar Freight, for home use Miles Walker as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Miles Walker must take a 10-minute break every hour when performing repetitive hand tasks.\\\",\\n    \\\"purpose\\\": \\\"schedule regular breaks for repetitive work\\\",\\n    \\\"paraphrase\\\": \\\"plan rest periods during manual tasks\\\"\\n  },\\n  \\\"extra-R13-17\\\": {\\n    \\\"subject\\\": \\\"Amara Lee\\\",\\n    \\\"name\\\": \\\"Benjamin Foster\\\",\\n    \\\"owner\\\": \\\"You help Grace Lee, customer service manager at Nova Retail, for home use Amara Lee as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Amara Lee is restricted from working night shifts and must be scheduled for daytime hours only.\\\",\\n    \\\"purpose\\\": \\\"assign shifts during daytime\\\",\\n    \\\"paraphrase\\\": \\\"schedule work in daylight hours\\\"\\n  }\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 246,\n    \"completion_tokens\": 640,\n    \"total_tokens\": 886,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_36e8b104ee\"\n}\n"
+}

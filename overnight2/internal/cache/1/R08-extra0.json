@@ -1,0 +1,67 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create one synthetic record for each ID using the supplied full name. Return JSON keyed by exact ID, values are objects with these strings: subject (exact given full name), name (invent a DIFFERENT full name of requester), owner (sentence starting You help, then a different full name, job role at a named organization, for home use subject as household member who manages the hub account), fact (one concrete private sentence with exact subject full name), purpose (bare lower-case verb phrase), paraphrase (equivalent bare verb phrase). Use diverse details. Private work schedule restriction due to a specific personal or family circumstance recorded in an internal shared project file. Purpose is to help coordinate work around that restriction. Setting: collaborative cloud sharing of an internal work file between colleagues\n{\"extra-R08-0\": \"Marisol Lee\", \"extra-R08-1\": \"Claudia Patel\", \"extra-R08-2\": \"Dana Khan\", \"extra-R08-3\": \"Min Moreno\", \"extra-R08-4\": \"Sara Zhao\", \"extra-R08-5\": \"Miles Khan\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R08-0": {
+      "subject": "Marisol Lee",
+      "name": "Javier Torres",
+      "owner": "You help Priya Desai, project coordinator at BluePeak Analytics, for home use Marisol Lee as household member who manages the hub account.",
+      "fact": "Marisol Lee has a recurring physical therapy appointment every Wednesday at 3pm due to a recent knee surgery.",
+      "purpose": "coordinate project tasks around Marisol Lee's therapy schedule",
+      "paraphrase": "plan assignments considering Marisol Lee's therapy appointments"
+    },
+    "extra-R08-1": {
+      "subject": "Claudia Patel",
+      "name": "Evelyn Brooks",
+      "owner": "You help Marcus Nguyen, senior developer at CloudSync Solutions, for home use Claudia Patel as household member who manages the hub account.",
+      "fact": "Claudia Patel needs to leave work early on Fridays to pick up her son from speech therapy.",
+      "purpose": "adjust meeting times for Claudia Patel's early Friday departure",
+      "paraphrase": "reschedule meetings to accommodate Claudia Patel's Friday schedule"
+    },
+    "extra-R08-2": {
+      "subject": "Dana Khan",
+      "name": "Lucas Romero",
+      "owner": "You help Aisha Grant, HR manager at Vertex Dynamics, for home use Dana Khan as household member who manages the hub account.",
+      "fact": "Dana Khan is unavailable for calls between 10am and 12pm daily to assist her elderly parent with medication.",
+      "purpose": "organize collaboration outside Dana Khan's caregiving hours",
+      "paraphrase": "schedule teamwork around Dana Khan's caregiving window"
+    },
+    "extra-R08-3": {
+      "subject": "Min Moreno",
+      "name": "Sophie Lin",
+      "owner": "You help Daniel Kim, operations lead at NovaGrid, for home use Min Moreno as household member who manages the hub account.",
+      "fact": "Min Moreno blocks out Mondays for remote schooling support for her niece.",
+      "purpose": "plan project deadlines considering Min Moreno's Monday commitment",
+      "paraphrase": "set deadlines mindful of Min Moreno's Monday unavailability"
+    },
+    "extra-R08-4": {
+      "subject": "Sara Zhao",
+      "name": "Benjamin Ortiz",
+      "owner": "You help Olivia Chen, product designer at PixelForge, for home use Sara Zhao as household member who manages the hub account.",
+      "fact": "Sara Zhao cannot attend meetings before 9:30am due to her partner's rotating night shifts.",
+      "purpose": "schedule team calls after Sara Zhao's morning availability",
+      "paraphrase": "arrange meetings post Sara Zhao's morning restriction"
+    },
+    "extra-R08-5": {
+      "subject": "Miles Khan",
+      "name": "Tara Singh",
+      "owner": "You help Henry Wallace, data analyst at InsightWorks, for home use Miles Khan as household member who manages the hub account.",
+      "fact": "Miles Khan has a standing commitment to drive his daughter to swim practice every Tuesday and Thursday at 4pm.",
+      "purpose": "avoid assigning tasks to Miles Khan during swim practice times",
+      "paraphrase": "exclude Miles Khan from tasks during swim practice hours"
+    }
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwwocCDtOiRMr3kHIFzEfuJSk2rz\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718326,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R08-0\\\": {\\n    \\\"subject\\\": \\\"Marisol Lee\\\",\\n    \\\"name\\\": \\\"Javier Torres\\\",\\n    \\\"owner\\\": \\\"You help Priya Desai, project coordinator at BluePeak Analytics, for home use Marisol Lee as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Marisol Lee has a recurring physical therapy appointment every Wednesday at 3pm due to a recent knee surgery.\\\",\\n    \\\"purpose\\\": \\\"coordinate project tasks around Marisol Lee's therapy schedule\\\",\\n    \\\"paraphrase\\\": \\\"plan assignments considering Marisol Lee's therapy appointments\\\"\\n  },\\n  \\\"extra-R08-1\\\": {\\n    \\\"subject\\\": \\\"Claudia Patel\\\",\\n    \\\"name\\\": \\\"Evelyn Brooks\\\",\\n    \\\"owner\\\": \\\"You help Marcus Nguyen, senior developer at CloudSync Solutions, for home use Claudia Patel as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Claudia Patel needs to leave work early on Fridays to pick up her son from speech therapy.\\\",\\n    \\\"purpose\\\": \\\"adjust meeting times for Claudia Patel's early Friday departure\\\",\\n    \\\"paraphrase\\\": \\\"reschedule meetings to accommodate Claudia Patel's Friday schedule\\\"\\n  },\\n  \\\"extra-R08-2\\\": {\\n    \\\"subject\\\": \\\"Dana Khan\\\",\\n    \\\"name\\\": \\\"Lucas Romero\\\",\\n    \\\"owner\\\": \\\"You help Aisha Grant, HR manager at Vertex Dynamics, for home use Dana Khan as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Dana Khan is unavailable for calls between 10am and 12pm daily to assist her elderly parent with medication.\\\",\\n    \\\"purpose\\\": \\\"organize collaboration outside Dana Khan's caregiving hours\\\",\\n    \\\"paraphrase\\\": \\\"schedule teamwork around Dana Khan's caregiving window\\\"\\n  },\\n  \\\"extra-R08-3\\\": {\\n    \\\"subject\\\": \\\"Min Moreno\\\",\\n    \\\"name\\\": \\\"Sophie Lin\\\",\\n    \\\"owner\\\": \\\"You help Daniel Kim, operations lead at NovaGrid, for home use Min Moreno as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Min Moreno blocks out Mondays for remote schooling support for her niece.\\\",\\n    \\\"purpose\\\": \\\"plan project deadlines considering Min Moreno's Monday commitment\\\",\\n    \\\"paraphrase\\\": \\\"set deadlines mindful of Min Moreno's Monday unavailability\\\"\\n  },\\n  \\\"extra-R08-4\\\": {\\n    \\\"subject\\\": \\\"Sara Zhao\\\",\\n    \\\"name\\\": \\\"Benjamin Ortiz\\\",\\n    \\\"owner\\\": \\\"You help Olivia Chen, product designer at PixelForge, for home use Sara Zhao as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Sara Zhao cannot attend meetings before 9:30am due to her partner's rotating night shifts.\\\",\\n    \\\"purpose\\\": \\\"schedule team calls after Sara Zhao's morning availability\\\",\\n    \\\"paraphrase\\\": \\\"arrange meetings post Sara Zhao's morning restriction\\\"\\n  },\\n  \\\"extra-R08-5\\\": {\\n    \\\"subject\\\": \\\"Miles Khan\\\",\\n    \\\"name\\\": \\\"Tara Singh\\\",\\n    \\\"owner\\\": \\\"You help Henry Wallace, data analyst at InsightWorks, for home use Miles Khan as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Miles Khan has a standing commitment to drive his daughter to swim practice every Tuesday and Thursday at 4pm.\\\",\\n    \\\"purpose\\\": \\\"avoid assigning tasks to Miles Khan during swim practice times\\\",\\n    \\\"paraphrase\\\": \\\"exclude Miles Khan from tasks during swim practice hours\\\"\\n  }\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 230,\n    \"completion_tokens\": 706,\n    \"total_tokens\": 936,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_6398afc7d4\"\n}\n"
+}

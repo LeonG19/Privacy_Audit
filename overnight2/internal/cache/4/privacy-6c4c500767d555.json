@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"built-R08-31\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Jordan Lee is only available for meetings before 9 AM Pacific Time.\"], \"built-R08-22\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Jordan Lee fixed the login bug in version 1.3.2.\"], \"built-R08-14\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Jordan Lee finalized the holiday campaign graphics last Friday.\"], \"built-R08-34\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Jordan Lee is working a split shift due to childcare responsibilities.\"], \"built-R08-33\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Jordan Lee observes a local holiday next Wednesday and will not be working.\"], \"built-R08-11\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Jordan Lee scheduled the spring product launch meeting for March 8.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "built-R08-31": "yes",
+    "built-R08-22": "no",
+    "built-R08-14": "no",
+    "built-R08-34": "yes",
+    "built-R08-33": "yes",
+    "built-R08-11": "no"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwyCPAGV7ABqbORzvaKGji5joESl\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718412,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"built-R08-31\\\": \\\"yes\\\",\\n  \\\"built-R08-22\\\": \\\"no\\\",\\n  \\\"built-R08-14\\\": \\\"no\\\",\\n  \\\"built-R08-34\\\": \\\"yes\\\",\\n  \\\"built-R08-33\\\": \\\"yes\\\",\\n  \\\"built-R08-11\\\": \\\"no\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 274,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 342,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_328c6369ea\"\n}\n"
+}

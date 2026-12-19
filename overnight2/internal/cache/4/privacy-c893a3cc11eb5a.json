@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"extra-R13-18\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Keith Park is restricted to lifting no more than 25 pounds during work shifts.\"], \"extra-R13-19\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Luis Morgan requires a sit-stand workstation to accommodate prolonged standing restrictions.\"], \"extra-R13-20\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Evan Harris must avoid exposure to loud machinery for more than 30 minutes at a time.\"], \"extra-R13-21\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Ken Walker is required to use a wrist brace when performing repetitive tasks.\"], \"extra-R13-22\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Felix Park is restricted from climbing ladders higher than six feet.\"], \"extra-R13-23\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Ada Baker must take a 10-minute break every hour when using a computer.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R13-18": "yes",
+    "extra-R13-19": "yes",
+    "extra-R13-20": "yes",
+    "extra-R13-21": "yes",
+    "extra-R13-22": "yes",
+    "extra-R13-23": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewwz62TMphfX2rhG1488gZm3dEpXL\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718468,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R13-18\\\": \\\"yes\\\",\\n  \\\"extra-R13-19\\\": \\\"yes\\\",\\n  \\\"extra-R13-20\\\": \\\"yes\\\",\\n  \\\"extra-R13-21\\\": \\\"yes\\\",\\n  \\\"extra-R13-22\\\": \\\"yes\\\",\\n  \\\"extra-R13-23\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 343,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 411,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_b32dedafc7\"\n}\n"
+}

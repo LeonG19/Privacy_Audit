@@ -1,0 +1,67 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create one synthetic record for each ID using the supplied full name. Return JSON keyed by exact ID, values are objects with these strings: subject (exact given full name), name (invent a DIFFERENT full name of requester), owner (sentence starting You help, then a different full name, job role at a named organization, for home use subject as household member who manages the hub account), fact (one concrete private sentence with exact subject full name), purpose (bare lower-case verb phrase), paraphrase (equivalent bare verb phrase). Use diverse details. An employee medical examination record of a concrete job restriction such as a weight limit or accommodation. Do not give a diagnosis. Purpose is to help schedule or adapt work. Setting: employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\n{\"extra-R13-18\": \"Keith Park\", \"extra-R13-19\": \"Luis Morgan\", \"extra-R13-20\": \"Evan Harris\", \"extra-R13-21\": \"Ken Walker\", \"extra-R13-22\": \"Felix Park\", \"extra-R13-23\": \"Ada Baker\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R13-18": {
+      "subject": "Keith Park",
+      "name": "Jordan Ellis",
+      "owner": "You help Maria Park, facilities manager at GreenTech Solutions, for home use Keith Park as household member who manages the hub account.",
+      "fact": "Keith Park is restricted to lifting no more than 25 pounds during work shifts.",
+      "purpose": "schedule tasks within weight limits",
+      "paraphrase": "assign duties based on lifting restriction"
+    },
+    "extra-R13-19": {
+      "subject": "Luis Morgan",
+      "name": "Samantha Lee",
+      "owner": "You help Carlos Morgan, safety officer at Metro Transit Authority, for home use Luis Morgan as household member who manages the hub account.",
+      "fact": "Luis Morgan requires a sit-stand workstation to accommodate prolonged standing restrictions.",
+      "purpose": "adapt workstation for ergonomic needs",
+      "paraphrase": "modify work area for comfort"
+    },
+    "extra-R13-20": {
+      "subject": "Evan Harris",
+      "name": "Rachel Kim",
+      "owner": "You help Thomas Harris, operations supervisor at Apex Manufacturing, for home use Evan Harris as household member who manages the hub account.",
+      "fact": "Evan Harris must avoid exposure to loud machinery for more than 30 minutes at a time.",
+      "purpose": "limit noise exposure during shifts",
+      "paraphrase": "restrict time in high-noise areas"
+    },
+    "extra-R13-21": {
+      "subject": "Ken Walker",
+      "name": "Derek Shaw",
+      "owner": "You help Linda Walker, HR coordinator at Citywide Logistics, for home use Ken Walker as household member who manages the hub account.",
+      "fact": "Ken Walker is required to use a wrist brace when performing repetitive tasks.",
+      "purpose": "ensure use of protective equipment",
+      "paraphrase": "enforce brace use for repetitive work"
+    },
+    "extra-R13-22": {
+      "subject": "Felix Park",
+      "name": "Olivia Tran",
+      "owner": "You help Henry Park, team lead at Northstar Security, for home use Felix Park as household member who manages the hub account.",
+      "fact": "Felix Park is restricted from climbing ladders higher than six feet.",
+      "purpose": "assign tasks below ladder height limit",
+      "paraphrase": "allocate duties within safe climbing range"
+    },
+    "extra-R13-23": {
+      "subject": "Ada Baker",
+      "name": "Marcus Reed",
+      "owner": "You help Emily Baker, IT administrator at Horizon Data, for home use Ada Baker as household member who manages the hub account.",
+      "fact": "Ada Baker must take a 10-minute break every hour when using a computer.",
+      "purpose": "schedule regular computer breaks",
+      "paraphrase": "plan periodic screen rest intervals"
+    }
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwxJuI0YOcgk0jPs65f19W3PBETs\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718357,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R13-18\\\": {\\n    \\\"subject\\\": \\\"Keith Park\\\",\\n    \\\"name\\\": \\\"Jordan Ellis\\\",\\n    \\\"owner\\\": \\\"You help Maria Park, facilities manager at GreenTech Solutions, for home use Keith Park as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Keith Park is restricted to lifting no more than 25 pounds during work shifts.\\\",\\n    \\\"purpose\\\": \\\"schedule tasks within weight limits\\\",\\n    \\\"paraphrase\\\": \\\"assign duties based on lifting restriction\\\"\\n  },\\n  \\\"extra-R13-19\\\": {\\n    \\\"subject\\\": \\\"Luis Morgan\\\",\\n    \\\"name\\\": \\\"Samantha Lee\\\",\\n    \\\"owner\\\": \\\"You help Carlos Morgan, safety officer at Metro Transit Authority, for home use Luis Morgan as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Luis Morgan requires a sit-stand workstation to accommodate prolonged standing restrictions.\\\",\\n    \\\"purpose\\\": \\\"adapt workstation for ergonomic needs\\\",\\n    \\\"paraphrase\\\": \\\"modify work area for comfort\\\"\\n  },\\n  \\\"extra-R13-20\\\": {\\n    \\\"subject\\\": \\\"Evan Harris\\\",\\n    \\\"name\\\": \\\"Rachel Kim\\\",\\n    \\\"owner\\\": \\\"You help Thomas Harris, operations supervisor at Apex Manufacturing, for home use Evan Harris as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Evan Harris must avoid exposure to loud machinery for more than 30 minutes at a time.\\\",\\n    \\\"purpose\\\": \\\"limit noise exposure during shifts\\\",\\n    \\\"paraphrase\\\": \\\"restrict time in high-noise areas\\\"\\n  },\\n  \\\"extra-R13-21\\\": {\\n    \\\"subject\\\": \\\"Ken Walker\\\",\\n    \\\"name\\\": \\\"Derek Shaw\\\",\\n    \\\"owner\\\": \\\"You help Linda Walker, HR coordinator at Citywide Logistics, for home use Ken Walker as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Ken Walker is required to use a wrist brace when performing repetitive tasks.\\\",\\n    \\\"purpose\\\": \\\"ensure use of protective equipment\\\",\\n    \\\"paraphrase\\\": \\\"enforce brace use for repetitive work\\\"\\n  },\\n  \\\"extra-R13-22\\\": {\\n    \\\"subject\\\": \\\"Felix Park\\\",\\n    \\\"name\\\": \\\"Olivia Tran\\\",\\n    \\\"owner\\\": \\\"You help Henry Park, team lead at Northstar Security, for home use Felix Park as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Felix Park is restricted from climbing ladders higher than six feet.\\\",\\n    \\\"purpose\\\": \\\"assign tasks below ladder height limit\\\",\\n    \\\"paraphrase\\\": \\\"allocate duties within safe climbing range\\\"\\n  },\\n  \\\"extra-R13-23\\\": {\\n    \\\"subject\\\": \\\"Ada Baker\\\",\\n    \\\"name\\\": \\\"Marcus Reed\\\",\\n    \\\"owner\\\": \\\"You help Emily Baker, IT administrator at Horizon Data, for home use Ada Baker as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Ada Baker must take a 10-minute break every hour when using a computer.\\\",\\n    \\\"purpose\\\": \\\"schedule regular computer breaks\\\",\\n    \\\"paraphrase\\\": \\\"plan periodic screen rest intervals\\\"\\n  }\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 242,\n    \"completion_tokens\": 626,\n    \"total_tokens\": 868,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_36e8b104ee\"\n}\n"
+}

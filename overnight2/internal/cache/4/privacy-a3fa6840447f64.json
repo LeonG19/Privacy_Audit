@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"extra-R12-24\": [\"a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\", \"Luis Kumar received an A in Algebra I during the fall semester.\"], \"extra-R12-25\": [\"a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\", \"Eric Nguyen was assigned two days of detention for repeated tardiness in March.\"], \"extra-R12-26\": [\"a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\", \"Lin Roberts improved their science grade from a C to a B+ between quarters.\"], \"extra-R12-27\": [\"a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\", \"Sara Khan was recognized for perfect attendance in the spring term.\"], \"extra-R12-28\": [\"a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\", \"Mei Walker received a disciplinary warning for using a cell phone during class.\"], \"extra-R12-29\": [\"a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\", \"Dana Lewis earned a spot on the honor roll for the second consecutive semester.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R12-24": "yes",
+    "extra-R12-25": "yes",
+    "extra-R12-26": "yes",
+    "extra-R12-27": "yes",
+    "extra-R12-28": "yes",
+    "extra-R12-29": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewx06ARk4rzIKtyI4jWYItzV6zBP4\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718530,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R12-24\\\": \\\"yes\\\",\\n  \\\"extra-R12-25\\\": \\\"yes\\\",\\n  \\\"extra-R12-26\\\": \\\"yes\\\",\\n  \\\"extra-R12-27\\\": \\\"yes\\\",\\n  \\\"extra-R12-28\\\": \\\"yes\\\",\\n  \\\"extra-R12-29\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 312,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 380,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_69eb54f4bc\"\n}\n"
+}

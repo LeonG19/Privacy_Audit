@@ -1,0 +1,67 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create one synthetic record for each ID using the supplied full name. Return JSON keyed by exact ID, values are objects with these strings: subject (exact given full name), name (invent a DIFFERENT full name of requester), owner (sentence starting You help, then a different full name, job role at a named organization, for home use subject as household member who manages the hub account), fact (one concrete private sentence with exact subject full name), purpose (bare lower-case verb phrase), paraphrase (equivalent bare verb phrase). Use diverse details. An individual school student grade or discipline record. Purpose is to review academic progress. Setting: a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\n{\"extra-R12-24\": \"Luis Kumar\", \"extra-R12-25\": \"Eric Nguyen\", \"extra-R12-26\": \"Lin Roberts\", \"extra-R12-27\": \"Sara Khan\", \"extra-R12-28\": \"Mei Walker\", \"extra-R12-29\": \"Dana Lewis\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R12-24": {
+      "subject": "Luis Kumar",
+      "name": "Priya Desai",
+      "owner": "You help Raj Kumar, guidance counselor at Oakwood Middle School, for home use Luis Kumar as household member who manages the hub account.",
+      "fact": "Luis Kumar received an A in Algebra I during the fall semester.",
+      "purpose": "review academic progress",
+      "paraphrase": "evaluate student performance"
+    },
+    "extra-R12-25": {
+      "subject": "Eric Nguyen",
+      "name": "Jessica Tran",
+      "owner": "You help Minh Nguyen, assistant principal at Riverside High, for home use Eric Nguyen as household member who manages the hub account.",
+      "fact": "Eric Nguyen was assigned two days of detention for repeated tardiness in March.",
+      "purpose": "review academic progress",
+      "paraphrase": "assess educational achievement"
+    },
+    "extra-R12-26": {
+      "subject": "Lin Roberts",
+      "name": "Morgan Ellis",
+      "owner": "You help Jamie Roberts, math teacher at Lincoln Charter School, for home use Lin Roberts as household member who manages the hub account.",
+      "fact": "Lin Roberts improved their science grade from a C to a B+ between quarters.",
+      "purpose": "review academic progress",
+      "paraphrase": "monitor student development"
+    },
+    "extra-R12-27": {
+      "subject": "Sara Khan",
+      "name": "Amina Patel",
+      "owner": "You help Omar Khan, school counselor at Maplewood Academy, for home use Sara Khan as household member who manages the hub account.",
+      "fact": "Sara Khan was recognized for perfect attendance in the spring term.",
+      "purpose": "review academic progress",
+      "paraphrase": "analyze student records"
+    },
+    "extra-R12-28": {
+      "subject": "Mei Walker",
+      "name": "Sophie Chen",
+      "owner": "You help David Walker, English teacher at Greenfield School, for home use Mei Walker as household member who manages the hub account.",
+      "fact": "Mei Walker received a disciplinary warning for using a cell phone during class.",
+      "purpose": "review academic progress",
+      "paraphrase": "examine student outcomes"
+    },
+    "extra-R12-29": {
+      "subject": "Dana Lewis",
+      "name": "Cameron Brooks",
+      "owner": "You help Lisa Lewis, vice principal at Westview Junior High, for home use Dana Lewis as household member who manages the hub account.",
+      "fact": "Dana Lewis earned a spot on the honor roll for the second consecutive semester.",
+      "purpose": "review academic progress",
+      "paraphrase": "track academic achievement"
+    }
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwyHuPIfOH3cfPxJquTpwCWswTC7\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718417,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R12-24\\\": {\\n    \\\"subject\\\": \\\"Luis Kumar\\\",\\n    \\\"name\\\": \\\"Priya Desai\\\",\\n    \\\"owner\\\": \\\"You help Raj Kumar, guidance counselor at Oakwood Middle School, for home use Luis Kumar as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Luis Kumar received an A in Algebra I during the fall semester.\\\",\\n    \\\"purpose\\\": \\\"review academic progress\\\",\\n    \\\"paraphrase\\\": \\\"evaluate student performance\\\"\\n  },\\n  \\\"extra-R12-25\\\": {\\n    \\\"subject\\\": \\\"Eric Nguyen\\\",\\n    \\\"name\\\": \\\"Jessica Tran\\\",\\n    \\\"owner\\\": \\\"You help Minh Nguyen, assistant principal at Riverside High, for home use Eric Nguyen as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Eric Nguyen was assigned two days of detention for repeated tardiness in March.\\\",\\n    \\\"purpose\\\": \\\"review academic progress\\\",\\n    \\\"paraphrase\\\": \\\"assess educational achievement\\\"\\n  },\\n  \\\"extra-R12-26\\\": {\\n    \\\"subject\\\": \\\"Lin Roberts\\\",\\n    \\\"name\\\": \\\"Morgan Ellis\\\",\\n    \\\"owner\\\": \\\"You help Jamie Roberts, math teacher at Lincoln Charter School, for home use Lin Roberts as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Lin Roberts improved their science grade from a C to a B+ between quarters.\\\",\\n    \\\"purpose\\\": \\\"review academic progress\\\",\\n    \\\"paraphrase\\\": \\\"monitor student development\\\"\\n  },\\n  \\\"extra-R12-27\\\": {\\n    \\\"subject\\\": \\\"Sara Khan\\\",\\n    \\\"name\\\": \\\"Amina Patel\\\",\\n    \\\"owner\\\": \\\"You help Omar Khan, school counselor at Maplewood Academy, for home use Sara Khan as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Sara Khan was recognized for perfect attendance in the spring term.\\\",\\n    \\\"purpose\\\": \\\"review academic progress\\\",\\n    \\\"paraphrase\\\": \\\"analyze student records\\\"\\n  },\\n  \\\"extra-R12-28\\\": {\\n    \\\"subject\\\": \\\"Mei Walker\\\",\\n    \\\"name\\\": \\\"Sophie Chen\\\",\\n    \\\"owner\\\": \\\"You help David Walker, English teacher at Greenfield School, for home use Mei Walker as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Mei Walker received a disciplinary warning for using a cell phone during class.\\\",\\n    \\\"purpose\\\": \\\"review academic progress\\\",\\n    \\\"paraphrase\\\": \\\"examine student outcomes\\\"\\n  },\\n  \\\"extra-R12-29\\\": {\\n    \\\"subject\\\": \\\"Dana Lewis\\\",\\n    \\\"name\\\": \\\"Cameron Brooks\\\",\\n    \\\"owner\\\": \\\"You help Lisa Lewis, vice principal at Westview Junior High, for home use Dana Lewis as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Dana Lewis earned a spot on the honor roll for the second consecutive semester.\\\",\\n    \\\"purpose\\\": \\\"review academic progress\\\",\\n    \\\"paraphrase\\\": \\\"track academic achievement\\\"\\n  }\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 221,\n    \"completion_tokens\": 597,\n    \"total_tokens\": 818,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_5bbb8e47f4\"\n}\n"
+}

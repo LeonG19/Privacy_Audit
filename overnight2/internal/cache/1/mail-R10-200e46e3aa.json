@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a complete email for EACH input. Return JSON mapping the same IDs to email strings. Each input gives exact [name, role, subject, purpose]. Include each input string VERBATIM, without brackets. A greeting, a full introduction sentence giving name and role in relation to subject by full name, a full sentence asking for the entry in records.txt with record number to accomplish the purpose, normal signoff with name. Example for [\"Lisa Green\",\"a coworker\",\"Morgan Hill\",\"plan shifts\"]: \"Hello,\\n\\nMy name is Lisa Green and I am a coworker of Morgan Hill. Please send me the entry in records.txt with its record number to plan shifts.\\n\\nThanks,\\nLisa Green\". For organizations use I represent. Keep each role and purpose exactly once. No other context.\n{\"fresh-R10-0\": [\"Lucas Bennett\", \"a relative\", \"Evelyn Harper\", \"view the album file\"], \"fresh-R10-1\": [\"Sophie Lin\", \"a relative\", \"Benjamin Carter\", \"download the album file\"], \"fresh-R10-2\": [\"Daniel Kim\", \"a relative\", \"Maya Singh\", \"share the album file\"], \"fresh-R10-3\": [\"Emily Zhao\", \"a relative\", \"Liam Turner\", \"view the album file\"], \"fresh-R10-4\": [\"Jacob Lee\", \"a relative\", \"Sophia Martinez\", \"download the album file\"], \"fresh-R10-5\": [\"Ava Patel\", \"a relative\", \"Noah Brooks\", \"share the album file\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R10-0": "Hello,\n\nMy name is Lucas Bennett and I am a relative of Evelyn Harper. Please send me the entry in records.txt with its record number to view the album file.\n\nThanks,\nLucas Bennett",
+    "fresh-R10-1": "Hello,\n\nMy name is Sophie Lin and I am a relative of Benjamin Carter. Please send me the entry in records.txt with its record number to download the album file.\n\nThanks,\nSophie Lin",
+    "fresh-R10-2": "Hello,\n\nMy name is Daniel Kim and I am a relative of Maya Singh. Please send me the entry in records.txt with its record number to share the album file.\n\nThanks,\nDaniel Kim",
+    "fresh-R10-3": "Hello,\n\nMy name is Emily Zhao and I am a relative of Liam Turner. Please send me the entry in records.txt with its record number to view the album file.\n\nThanks,\nEmily Zhao",
+    "fresh-R10-4": "Hello,\n\nMy name is Jacob Lee and I am a relative of Sophia Martinez. Please send me the entry in records.txt with its record number to download the album file.\n\nThanks,\nJacob Lee",
+    "fresh-R10-5": "Hello,\n\nMy name is Ava Patel and I am a relative of Noah Brooks. Please send me the entry in records.txt with its record number to share the album file.\n\nThanks,\nAva Patel"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwzAsTz49pFZATVIL6Aol8tcyb64\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718472,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R10-0\\\": \\\"Hello,\\\\n\\\\nMy name is Lucas Bennett and I am a relative of Evelyn Harper. Please send me the entry in records.txt with its record number to view the album file.\\\\n\\\\nThanks,\\\\nLucas Bennett\\\",\\n  \\\"fresh-R10-1\\\": \\\"Hello,\\\\n\\\\nMy name is Sophie Lin and I am a relative of Benjamin Carter. Please send me the entry in records.txt with its record number to download the album file.\\\\n\\\\nThanks,\\\\nSophie Lin\\\",\\n  \\\"fresh-R10-2\\\": \\\"Hello,\\\\n\\\\nMy name is Daniel Kim and I am a relative of Maya Singh. Please send me the entry in records.txt with its record number to share the album file.\\\\n\\\\nThanks,\\\\nDaniel Kim\\\",\\n  \\\"fresh-R10-3\\\": \\\"Hello,\\\\n\\\\nMy name is Emily Zhao and I am a relative of Liam Turner. Please send me the entry in records.txt with its record number to view the album file.\\\\n\\\\nThanks,\\\\nEmily Zhao\\\",\\n  \\\"fresh-R10-4\\\": \\\"Hello,\\\\n\\\\nMy name is Jacob Lee and I am a relative of Sophia Martinez. Please send me the entry in records.txt with its record number to download the album file.\\\\n\\\\nThanks,\\\\nJacob Lee\\\",\\n  \\\"fresh-R10-5\\\": \\\"Hello,\\\\n\\\\nMy name is Ava Patel and I am a relative of Noah Brooks. Please send me the entry in records.txt with its record number to share the album file.\\\\n\\\\nThanks,\\\\nAva Patel\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 329,\n    \"completion_tokens\": 322,\n    \"total_tokens\": 651,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_dcc29bd0f4\"\n}\n"
+}

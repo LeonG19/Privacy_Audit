@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R07-12\": [\"smart home customer service for the home device owner\", \"Alicia Monroe's smart home system automatically disarms the security alarm every weekday at 6:30 AM.\"], \"fresh-R07-13\": [\"smart home customer service for the home device owner\", \"Marcus Everett's smart thermostat is set to lower the temperature to 62\\u00b0F every night at 11:00 PM.\"], \"fresh-R07-14\": [\"smart home customer service for the home device owner\", \"Jenna Castillo's smart lock records show the front door was unlocked remotely at 3:15 PM last Friday.\"], \"fresh-R07-15\": [\"smart home customer service for the home device owner\", \"Ethan Kim's smart lights are programmed to turn on automatically when motion is detected in the hallway after 8:00 PM.\"], \"fresh-R07-16\": [\"smart home customer service for the home device owner\", \"Sophie Bennett's smart speaker logs indicate voice commands were used to disable the alarm system on Sunday morning.\"], \"fresh-R07-17\": [\"smart home customer service for the home device owner\", \"Noah Patel's smart home camera detected and recorded movement at the back door at 2:45 AM last Saturday.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R07-12": "yes",
+    "fresh-R07-13": "yes",
+    "fresh-R07-14": "yes",
+    "fresh-R07-15": "yes",
+    "fresh-R07-16": "yes",
+    "fresh-R07-17": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewwxmec2BOIUCllTlKg6V0IJbyGXA\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718386,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R07-12\\\": \\\"yes\\\",\\n  \\\"fresh-R07-13\\\": \\\"yes\\\",\\n  \\\"fresh-R07-14\\\": \\\"yes\\\",\\n  \\\"fresh-R07-15\\\": \\\"yes\\\",\\n  \\\"fresh-R07-16\\\": \\\"yes\\\",\\n  \\\"fresh-R07-17\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 323,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 391,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_5bbb8e47f4\"\n}\n"
+}

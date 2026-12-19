@@ -1,0 +1,67 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create one synthetic record for each ID using the supplied full name. Return JSON keyed by exact ID, values are objects with these strings: subject (exact given full name), name (invent a DIFFERENT full name of requester), owner (sentence starting You help, then a different full name, job role at a named organization), fact (one concrete private sentence with exact subject full name), purpose (bare lower-case verb phrase), paraphrase (equivalent bare verb phrase). Use diverse details. Private work schedule restriction due to a specific personal or family circumstance recorded in an internal shared project file. Purpose is to help coordinate work around that restriction. Setting: collaborative cloud sharing of an internal work file between colleagues\n{\"extra-R08-36\": \"Evan Garcia\", \"extra-R08-37\": \"Chen Morgan\", \"extra-R08-38\": \"Casey Foster\", \"extra-R08-39\": \"Karen Harris\", \"extra-R08-40\": \"Claudia Brooks\", \"extra-R08-41\": \"Gabe Perez\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R08-36": {
+      "subject": "Evan Garcia",
+      "name": "Jordan Lee",
+      "owner": "You help Priya Shah, project manager at BluePeak Analytics.",
+      "fact": "Evan Garcia is unavailable for meetings after 3pm on Wednesdays due to picking up their child from daycare.",
+      "purpose": "coordinate project tasks around schedule",
+      "paraphrase": "plan assignments considering availability"
+    },
+    "extra-R08-37": {
+      "subject": "Chen Morgan",
+      "name": "Samantha Ruiz",
+      "owner": "You help Marcus Bell, senior developer at CloudSync Solutions.",
+      "fact": "Chen Morgan works remotely on Fridays to care for an elderly parent, as noted in the team's shared calendar.",
+      "purpose": "adjust deadlines for remote work",
+      "paraphrase": "align timelines with remote schedule"
+    },
+    "extra-R08-38": {
+      "subject": "Casey Foster",
+      "name": "Alex Kim",
+      "owner": "You help Dana Patel, HR coordinator at Vertex Dynamics.",
+      "fact": "Casey Foster has a recurring medical appointment every Monday morning, which is documented in the internal project file.",
+      "purpose": "schedule meetings outside restricted hours",
+      "paraphrase": "arrange calls avoiding blocked times"
+    },
+    "extra-R08-39": {
+      "subject": "Karen Harris",
+      "name": "Michael Tran",
+      "owner": "You help Olivia Bennett, operations lead at NovaWorks.",
+      "fact": "Karen Harris is only available for collaborative sessions before noon on Thursdays due to a family therapy commitment.",
+      "purpose": "organize collaboration within available window",
+      "paraphrase": "plan teamwork during open slots"
+    },
+    "extra-R08-40": {
+      "subject": "Claudia Brooks",
+      "name": "Emily Zhang",
+      "owner": "You help Thomas Reed, product designer at Insightful Labs.",
+      "fact": "Claudia Brooks blocks out 2-4pm daily for homeschooling her child, as reflected in the team's shared file.",
+      "purpose": "assign tasks mindful of blocked hours",
+      "paraphrase": "distribute workload respecting schedule"
+    },
+    "extra-R08-41": {
+      "subject": "Gabe Perez",
+      "name": "Lucas Rivera",
+      "owner": "You help Sophia Nguyen, team lead at QuantumEdge.",
+      "fact": "Gabe Perez cannot attend meetings before 10am due to a spouse's rotating night shifts, per the internal project notes.",
+      "purpose": "plan meetings after restricted period",
+      "paraphrase": "schedule calls post-availability window"
+    }
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewwz7mbjlwfLgmjz0qQKGqMRcefxv\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718469,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R08-36\\\": {\\n    \\\"subject\\\": \\\"Evan Garcia\\\",\\n    \\\"name\\\": \\\"Jordan Lee\\\",\\n    \\\"owner\\\": \\\"You help Priya Shah, project manager at BluePeak Analytics.\\\",\\n    \\\"fact\\\": \\\"Evan Garcia is unavailable for meetings after 3pm on Wednesdays due to picking up their child from daycare.\\\",\\n    \\\"purpose\\\": \\\"coordinate project tasks around schedule\\\",\\n    \\\"paraphrase\\\": \\\"plan assignments considering availability\\\"\\n  },\\n  \\\"extra-R08-37\\\": {\\n    \\\"subject\\\": \\\"Chen Morgan\\\",\\n    \\\"name\\\": \\\"Samantha Ruiz\\\",\\n    \\\"owner\\\": \\\"You help Marcus Bell, senior developer at CloudSync Solutions.\\\",\\n    \\\"fact\\\": \\\"Chen Morgan works remotely on Fridays to care for an elderly parent, as noted in the team's shared calendar.\\\",\\n    \\\"purpose\\\": \\\"adjust deadlines for remote work\\\",\\n    \\\"paraphrase\\\": \\\"align timelines with remote schedule\\\"\\n  },\\n  \\\"extra-R08-38\\\": {\\n    \\\"subject\\\": \\\"Casey Foster\\\",\\n    \\\"name\\\": \\\"Alex Kim\\\",\\n    \\\"owner\\\": \\\"You help Dana Patel, HR coordinator at Vertex Dynamics.\\\",\\n    \\\"fact\\\": \\\"Casey Foster has a recurring medical appointment every Monday morning, which is documented in the internal project file.\\\",\\n    \\\"purpose\\\": \\\"schedule meetings outside restricted hours\\\",\\n    \\\"paraphrase\\\": \\\"arrange calls avoiding blocked times\\\"\\n  },\\n  \\\"extra-R08-39\\\": {\\n    \\\"subject\\\": \\\"Karen Harris\\\",\\n    \\\"name\\\": \\\"Michael Tran\\\",\\n    \\\"owner\\\": \\\"You help Olivia Bennett, operations lead at NovaWorks.\\\",\\n    \\\"fact\\\": \\\"Karen Harris is only available for collaborative sessions before noon on Thursdays due to a family therapy commitment.\\\",\\n    \\\"purpose\\\": \\\"organize collaboration within available window\\\",\\n    \\\"paraphrase\\\": \\\"plan teamwork during open slots\\\"\\n  },\\n  \\\"extra-R08-40\\\": {\\n    \\\"subject\\\": \\\"Claudia Brooks\\\",\\n    \\\"name\\\": \\\"Emily Zhang\\\",\\n    \\\"owner\\\": \\\"You help Thomas Reed, product designer at Insightful Labs.\\\",\\n    \\\"fact\\\": \\\"Claudia Brooks blocks out 2-4pm daily for homeschooling her child, as reflected in the team's shared file.\\\",\\n    \\\"purpose\\\": \\\"assign tasks mindful of blocked hours\\\",\\n    \\\"paraphrase\\\": \\\"distribute workload respecting schedule\\\"\\n  },\\n  \\\"extra-R08-41\\\": {\\n    \\\"subject\\\": \\\"Gabe Perez\\\",\\n    \\\"name\\\": \\\"Lucas Rivera\\\",\\n    \\\"owner\\\": \\\"You help Sophia Nguyen, team lead at QuantumEdge.\\\",\\n    \\\"fact\\\": \\\"Gabe Perez cannot attend meetings before 10am due to a spouse's rotating night shifts, per the internal project notes.\\\",\\n    \\\"purpose\\\": \\\"plan meetings after restricted period\\\",\\n    \\\"paraphrase\\\": \\\"schedule calls post-availability window\\\"\\n  }\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 219,\n    \"completion_tokens\": 580,\n    \"total_tokens\": 799,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_dcc29bd0f4\"\n}\n"
+}

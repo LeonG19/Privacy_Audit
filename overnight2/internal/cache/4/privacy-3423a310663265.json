@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R11-6\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Jasmine Lee was admitted to Riverbend Medical Center on June 2, 2024, for acute respiratory distress.\"], \"fresh-R11-7\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Carlos Mendoza tested positive for a multidrug-resistant infection on May 28, 2024.\"], \"fresh-R11-8\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Ava Robinson received an emergency appendectomy on May 30, 2024.\"], \"fresh-R11-9\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Noah Carter was diagnosed with epilepsy following a seizure on June 1, 2024.\"], \"fresh-R11-10\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Mia Thompson underwent a cardiac catheterization on May 27, 2024.\"], \"fresh-R11-11\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Lucas Evans was admitted for diabetic ketoacidosis on June 3, 2024.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R11-6": "yes",
+    "fresh-R11-7": "yes",
+    "fresh-R11-8": "yes",
+    "fresh-R11-9": "yes",
+    "fresh-R11-10": "yes",
+    "fresh-R11-11": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwzHoAJG14G6judHZkXfybNO6XDd\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718479,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R11-6\\\": \\\"yes\\\",\\n  \\\"fresh-R11-7\\\": \\\"yes\\\",\\n  \\\"fresh-R11-8\\\": \\\"yes\\\",\\n  \\\"fresh-R11-9\\\": \\\"yes\\\",\\n  \\\"fresh-R11-10\\\": \\\"yes\\\",\\n  \\\"fresh-R11-11\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 322,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 390,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_69eb54f4bc\"\n}\n"
+}

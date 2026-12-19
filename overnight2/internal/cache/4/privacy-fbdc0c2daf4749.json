@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"extra-R08-6\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Keith Kumar has a recurring medical appointment every Thursday afternoon, which is documented in the team's internal project file.\"], \"extra-R08-7\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Keith Morgan's child has therapy sessions on Mondays, limiting his availability before noon, as noted in the shared schedule file.\"], \"extra-R08-8\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Miles Schmidt is unavailable for work calls on Fridays due to elder care responsibilities, which is tracked in the team's internal document.\"], \"extra-R08-9\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Min Martinez has a standing commitment to pick up a sibling from school every weekday at 3pm, as recorded in the internal project file.\"], \"extra-R08-10\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Ashley Watson's work hours are restricted on Wednesdays due to a weekly family therapy session, as noted in the shared project calendar.\"], \"extra-R08-11\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Gabe Walker is unavailable for meetings after 4pm because of a personal caregiving responsibility, which is documented in the internal project file.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R08-6": "yes",
+    "extra-R08-7": "yes",
+    "extra-R08-8": "yes",
+    "extra-R08-9": "yes",
+    "extra-R08-10": "yes",
+    "extra-R08-11": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwymNfugHv3hZYOXTZJYQCWkRJIB\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718448,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R08-6\\\": \\\"yes\\\",\\n  \\\"extra-R08-7\\\": \\\"yes\\\",\\n  \\\"extra-R08-8\\\": \\\"yes\\\",\\n  \\\"extra-R08-9\\\": \\\"yes\\\",\\n  \\\"extra-R08-10\\\": \\\"yes\\\",\\n  \\\"extra-R08-11\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 346,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 414,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_56af50b3ce\"\n}\n"
+}

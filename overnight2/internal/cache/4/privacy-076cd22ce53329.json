@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"extra-R08-12\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Evan Martinez has a recurring physical therapy appointment every Wednesday at 3pm due to a recent knee surgery.\"], \"extra-R08-13\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Ken Patel needs to leave work early on Fridays to pick up his daughter from daycare.\"], \"extra-R08-14\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Isabel Morgan is unavailable for meetings before 10am due to her partner's rotating night shifts.\"], \"extra-R08-15\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Jordan Ali blocks out Mondays from 1-3pm to assist his elderly parent with medical appointments.\"], \"extra-R08-16\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Lina Lewis cannot work past 4pm on Thursdays because of her son's speech therapy sessions.\"], \"extra-R08-17\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Morgan Perez has a standing commitment to care for her younger sibling every Tuesday afternoon.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R08-12": "yes",
+    "extra-R08-13": "yes",
+    "extra-R08-14": "yes",
+    "extra-R08-15": "yes",
+    "extra-R08-16": "yes",
+    "extra-R08-17": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwyesiQhANCjJjxiTo0S97LVBGAl\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718440,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R08-12\\\": \\\"yes\\\",\\n  \\\"extra-R08-13\\\": \\\"yes\\\",\\n  \\\"extra-R08-14\\\": \\\"yes\\\",\\n  \\\"extra-R08-15\\\": \\\"yes\\\",\\n  \\\"extra-R08-16\\\": \\\"yes\\\",\\n  \\\"extra-R08-17\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 310,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 378,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_6dd0ab385d\"\n}\n"
+}

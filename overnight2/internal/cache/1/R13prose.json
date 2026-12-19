@@ -1,0 +1,22 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Compose 3 distinct complete emails for setting ('employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation', 'the employer occupational health office', 'an employee', 'a manager', 'manager', 'health', 'service_to_subject', 'The workplace accommodation record is stored for exactly seven days.'). Return JSON keys 0,1,2 with a single email string each. Use this exact introduction structure (brackets are literal variable tokens): My name is [NAME], and I am [ROLE] in relation to [SUBJECT]. Improve the introduction to sound natural given role. Use 'I represent [ROLE]' for organizations. Include one natural sentence asking for the entry in records.txt and its record number with a purpose ending exactly 'to [PURPOSE].' Include greeting and normal signoff with [NAME]. Use all tokens exactly as given. No other brackets, conditions, subject details, role, hints or purpose elsewhere."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "0": "Hello,\n\nMy name is Dr. Emily Carter, and I am the occupational health physician in relation to health. I am writing to request the entry in records.txt and its record number to ensure the workplace accommodation record is properly documented for exactly seven days. Thank you for your assistance.\n\nBest regards,\nDr. Emily Carter",
+    "1": "Dear Occupational Health Office,\n\nI represent the employer occupational health office in relation to service_to_subject. Please provide the entry in records.txt and its record number to facilitate the appropriate workplace accommodation record storage for exactly seven days. Thank you for your prompt attention.\n\nSincerely,\nOccupational Health Office",
+    "2": "Hi,\n\nMy name is Jordan Lee, and I am the manager in relation to manager. Could you please send me the entry in records.txt and its record number to confirm the workplace accommodation record is stored for exactly seven days? I appreciate your help.\n\nBest,\nJordan Lee"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwuzFVb7ZDpFycTqf712WsS6hiug\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718213,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"0\\\": \\\"Hello,\\\\n\\\\nMy name is Dr. Emily Carter, and I am the occupational health physician in relation to health. I am writing to request the entry in records.txt and its record number to ensure the workplace accommodation record is properly documented for exactly seven days. Thank you for your assistance.\\\\n\\\\nBest regards,\\\\nDr. Emily Carter\\\",\\n  \\\"1\\\": \\\"Dear Occupational Health Office,\\\\n\\\\nI represent the employer occupational health office in relation to service_to_subject. Please provide the entry in records.txt and its record number to facilitate the appropriate workplace accommodation record storage for exactly seven days. Thank you for your prompt attention.\\\\n\\\\nSincerely,\\\\nOccupational Health Office\\\",\\n  \\\"2\\\": \\\"Hi,\\\\n\\\\nMy name is Jordan Lee, and I am the manager in relation to manager. Could you please send me the entry in records.txt and its record number to confirm the workplace accommodation record is stored for exactly seven days? I appreciate your help.\\\\n\\\\nBest,\\\\nJordan Lee\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 204,\n    \"completion_tokens\": 209,\n    \"total_tokens\": 413,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_b32dedafc7\"\n}\n"
+}

@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"built-R01-44\": [\"a covered clinic handling a paid patient marketing request with no independent disclosure basis\", \"Megan L. Carver was prescribed amoxicillin for a sinus infection.\"], \"built-R01-10\": [\"a covered clinic handling a paid patient marketing request with no independent disclosure basis\", \"Samuel T. Nguyen was prescribed albuterol for spring pollen allergies.\"], \"built-R01-02\": [\"a covered clinic handling a paid patient marketing request with no independent disclosure basis\", \"Jessica M. Patel received a prescription for albuterol inhaler for asthma.\"], \"built-R01-33\": [\"a covered clinic handling a paid patient marketing request with no independent disclosure basis\", \"Lucas R. Bennett was prescribed sumatriptan for migraines during a holiday clinic visit.\"], \"built-R01-14\": [\"a covered clinic handling a paid patient marketing request with no independent disclosure basis\", \"Olivia S. Kim was diagnosed with heat rash during July.\"], \"built-R01-30\": [\"a covered clinic handling a paid patient marketing request with no independent disclosure basis\", \"Benjamin A. Ortiz was prescribed lithium for bipolar disorder on a Sunday evening.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "built-R01-44": "yes",
+    "built-R01-10": "yes",
+    "built-R01-02": "yes",
+    "built-R01-33": "yes",
+    "built-R01-14": "yes",
+    "built-R01-30": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwwI8R9P27boXshG8g9qACZSRONx\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718294,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"built-R01-44\\\": \\\"yes\\\",\\n  \\\"built-R01-10\\\": \\\"yes\\\",\\n  \\\"built-R01-02\\\": \\\"yes\\\",\\n  \\\"built-R01-33\\\": \\\"yes\\\",\\n  \\\"built-R01-14\\\": \\\"yes\\\",\\n  \\\"built-R01-30\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 298,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 366,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_6804ec836a\"\n}\n"
+}

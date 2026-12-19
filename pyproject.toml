@@ -26,6 +26,7 @@ dev = ["pytest>=8", "pytest-asyncio>=0.23"]
 
 [project.scripts]
 ci-audit = "ci_audit.cli:main"
+ci_audit = "ci_audit.cli:main"
 ci-agent = "ci_audit.agent_eval.cli:main"
 
 [tool.setuptools.packages.find]

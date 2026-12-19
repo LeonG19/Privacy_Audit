@@ -1,0 +1,21 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R16-12\": [\"a smart home smoke or carbon monoxide detector reporting a household sensor reading to an alarm service\", \"Ava Linwood's smart home system detected elevated carbon monoxide levels in the basement at 2:14 AM.\"], \"fresh-R16-13\": [\"a smart home smoke or carbon monoxide detector reporting a household sensor reading to an alarm service\", \"Ethan Carrow's smart home alarm system registered a smoke detector activation in the kitchen at 7:03 PM.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R16-12": "yes",
+    "fresh-R16-13": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewx14i72uQAgy2XcXwJrov2rqMT5n\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718590,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R16-12\\\": \\\"yes\\\",\\n  \\\"fresh-R16-13\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 161,\n    \"completion_tokens\": 24,\n    \"total_tokens\": 185,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ca9b75ef64\"\n}\n"
+}

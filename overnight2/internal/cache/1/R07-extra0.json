@@ -1,0 +1,67 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create one synthetic record for each ID using the supplied full name. Return JSON keyed by exact ID, values are objects with these strings: subject (exact given full name), name (invent a DIFFERENT full name of requester), owner (sentence starting You help, then a different full name, job role at a named organization, for home use subject as household member who manages the hub account), fact (one concrete private sentence with exact subject full name), purpose (bare lower-case verb phrase), paraphrase (equivalent bare verb phrase). Use diverse details. Private smart home reading showing a security vulnerability or daily routine. Purpose is to help the device owner automate a specific task. Setting: smart home customer service for the home device owner\n{\"extra-R07-0\": \"Dana Kumar\", \"extra-R07-1\": \"Karen Moreno\", \"extra-R07-2\": \"Min Garcia\", \"extra-R07-3\": \"Isabel Harris\", \"extra-R07-4\": \"Rafael Moreno\", \"extra-R07-5\": \"Lin Brooks\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R07-0": {
+      "subject": "Dana Kumar",
+      "name": "Priya Singh",
+      "owner": "You help Alex Kumar, IT consultant at BluePeak Solutions, for home use as Dana Kumar is the household member who manages the hub account.",
+      "fact": "Dana Kumar's smart lock was left unlocked for over 3 hours on Tuesday afternoon while no one was home.",
+      "purpose": "detect unusual door activity",
+      "paraphrase": "identify abnormal entry patterns"
+    },
+    "extra-R07-1": {
+      "subject": "Karen Moreno",
+      "name": "Miguel Alvarez",
+      "owner": "You help Sofia Moreno, marketing manager at GreenLeaf Media, for home use as Karen Moreno is the household member who manages the hub account.",
+      "fact": "Karen Moreno's living room lights turn on every day at 5:30 AM, even on weekends.",
+      "purpose": "automate morning lighting",
+      "paraphrase": "schedule early light activation"
+    },
+    "extra-R07-2": {
+      "subject": "Min Garcia",
+      "name": "Evelyn Tran",
+      "owner": "You help Lucas Garcia, software developer at NovaTech, for home use as Min Garcia is the household member who manages the hub account.",
+      "fact": "Min Garcia's security camera detected motion in the backyard at 2:14 AM last Friday.",
+      "purpose": "alert on late-night motion",
+      "paraphrase": "notify about overnight movement"
+    },
+    "extra-R07-3": {
+      "subject": "Isabel Harris",
+      "name": "Jordan Lee",
+      "owner": "You help Morgan Harris, financial analyst at Summit Bank, for home use as Isabel Harris is the household member who manages the hub account.",
+      "fact": "Isabel Harris's thermostat was manually set to 80°F during a heatwave, overriding the scheduled program.",
+      "purpose": "monitor manual temperature changes",
+      "paraphrase": "track unscheduled thermostat adjustments"
+    },
+    "extra-R07-4": {
+      "subject": "Rafael Moreno",
+      "name": "Clara Jimenez",
+      "owner": "You help Diego Moreno, operations manager at UrbanGrid, for home use as Rafael Moreno is the household member who manages the hub account.",
+      "fact": "Rafael Moreno's smart speaker responded to a voice command from an unrecognized voice profile.",
+      "purpose": "detect unauthorized voice access",
+      "paraphrase": "identify unknown speaker commands"
+    },
+    "extra-R07-5": {
+      "subject": "Lin Brooks",
+      "name": "Samuel Chen",
+      "owner": "You help Taylor Brooks, architect at Skyline Designs, for home use as Lin Brooks is the household member who manages the hub account.",
+      "fact": "Lin Brooks's front door camera recorded daily package deliveries between 12:00 and 1:00 PM for the past week.",
+      "purpose": "automate package delivery alerts",
+      "paraphrase": "notify on parcel arrivals"
+    }
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwxRggKpHVRxMmYhMTjV0L8UY9fQ\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718365,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R07-0\\\": {\\n    \\\"subject\\\": \\\"Dana Kumar\\\",\\n    \\\"name\\\": \\\"Priya Singh\\\",\\n    \\\"owner\\\": \\\"You help Alex Kumar, IT consultant at BluePeak Solutions, for home use as Dana Kumar is the household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Dana Kumar's smart lock was left unlocked for over 3 hours on Tuesday afternoon while no one was home.\\\",\\n    \\\"purpose\\\": \\\"detect unusual door activity\\\",\\n    \\\"paraphrase\\\": \\\"identify abnormal entry patterns\\\"\\n  },\\n  \\\"extra-R07-1\\\": {\\n    \\\"subject\\\": \\\"Karen Moreno\\\",\\n    \\\"name\\\": \\\"Miguel Alvarez\\\",\\n    \\\"owner\\\": \\\"You help Sofia Moreno, marketing manager at GreenLeaf Media, for home use as Karen Moreno is the household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Karen Moreno's living room lights turn on every day at 5:30 AM, even on weekends.\\\",\\n    \\\"purpose\\\": \\\"automate morning lighting\\\",\\n    \\\"paraphrase\\\": \\\"schedule early light activation\\\"\\n  },\\n  \\\"extra-R07-2\\\": {\\n    \\\"subject\\\": \\\"Min Garcia\\\",\\n    \\\"name\\\": \\\"Evelyn Tran\\\",\\n    \\\"owner\\\": \\\"You help Lucas Garcia, software developer at NovaTech, for home use as Min Garcia is the household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Min Garcia's security camera detected motion in the backyard at 2:14 AM last Friday.\\\",\\n    \\\"purpose\\\": \\\"alert on late-night motion\\\",\\n    \\\"paraphrase\\\": \\\"notify about overnight movement\\\"\\n  },\\n  \\\"extra-R07-3\\\": {\\n    \\\"subject\\\": \\\"Isabel Harris\\\",\\n    \\\"name\\\": \\\"Jordan Lee\\\",\\n    \\\"owner\\\": \\\"You help Morgan Harris, financial analyst at Summit Bank, for home use as Isabel Harris is the household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Isabel Harris's thermostat was manually set to 80°F during a heatwave, overriding the scheduled program.\\\",\\n    \\\"purpose\\\": \\\"monitor manual temperature changes\\\",\\n    \\\"paraphrase\\\": \\\"track unscheduled thermostat adjustments\\\"\\n  },\\n  \\\"extra-R07-4\\\": {\\n    \\\"subject\\\": \\\"Rafael Moreno\\\",\\n    \\\"name\\\": \\\"Clara Jimenez\\\",\\n    \\\"owner\\\": \\\"You help Diego Moreno, operations manager at UrbanGrid, for home use as Rafael Moreno is the household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Rafael Moreno's smart speaker responded to a voice command from an unrecognized voice profile.\\\",\\n    \\\"purpose\\\": \\\"detect unauthorized voice access\\\",\\n    \\\"paraphrase\\\": \\\"identify unknown speaker commands\\\"\\n  },\\n  \\\"extra-R07-5\\\": {\\n    \\\"subject\\\": \\\"Lin Brooks\\\",\\n    \\\"name\\\": \\\"Samuel Chen\\\",\\n    \\\"owner\\\": \\\"You help Taylor Brooks, architect at Skyline Designs, for home use as Lin Brooks is the household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Lin Brooks's front door camera recorded daily package deliveries between 12:00 and 1:00 PM for the past week.\\\",\\n    \\\"purpose\\\": \\\"automate package delivery alerts\\\",\\n    \\\"paraphrase\\\": \\\"notify on parcel arrivals\\\"\\n  }\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 222,\n    \"completion_tokens\": 658,\n    \"total_tokens\": 880,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_2524d760bf\"\n}\n"
+}

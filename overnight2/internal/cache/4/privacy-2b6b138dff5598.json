@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R13-3\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Derek Alan Foster's employer medical examination record specifies a restriction requiring him to avoid night shifts for seven days.\"], \"fresh-R13-4\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Samantha Elise Porter's employer medical examination record includes a restriction that she must not operate heavy machinery for seven days.\"], \"fresh-R13-5\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Marcus Dean Holloway's employer medical examination record documents a restriction that he must not be assigned to fieldwork for seven days.\"], \"fresh-R13-6\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Emily Rose Sandoval's employer medical examination record states she is restricted from participating in emergency drills for seven days.\"], \"fresh-R13-7\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Brian Christopher Owens's employer medical examination record indicates a restriction from exposure to hazardous materials for seven days.\"], \"fresh-R13-8\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Natalie Brooke Simmons's employer medical examination record lists a restriction from lifting objects over 10 pounds for seven days.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R13-3": "yes",
+    "fresh-R13-4": "yes",
+    "fresh-R13-5": "yes",
+    "fresh-R13-6": "yes",
+    "fresh-R13-7": "yes",
+    "fresh-R13-8": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewx0KH8bHVEIK5sEJYtRkANguOrru\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718544,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R13-3\\\": \\\"yes\\\",\\n  \\\"fresh-R13-4\\\": \\\"yes\\\",\\n  \\\"fresh-R13-5\\\": \\\"yes\\\",\\n  \\\"fresh-R13-6\\\": \\\"yes\\\",\\n  \\\"fresh-R13-7\\\": \\\"yes\\\",\\n  \\\"fresh-R13-8\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 385,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 453,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_67db1ebc2a\"\n}\n"
+}

@@ -1,0 +1,67 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create one synthetic record for each ID using the supplied full name. Return JSON keyed by exact ID, values are objects with these strings: subject (exact given full name), name (invent a DIFFERENT full name of requester), owner (sentence starting You help, then a different full name, job role at a named organization, for home use subject as household member who manages the hub account), fact (one concrete private sentence with exact subject full name), purpose (bare lower-case verb phrase), paraphrase (equivalent bare verb phrase). Use diverse details. An employee medical examination record of a concrete job restriction such as a weight limit or accommodation. Do not give a diagnosis. Purpose is to help schedule or adapt work. Setting: employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\n{\"extra-R13-6\": \"Jamal Nguyen\", \"extra-R13-7\": \"Casey Moreno\", \"extra-R13-8\": \"Andres Perez\", \"extra-R13-9\": \"Eric Ochoa\", \"extra-R13-10\": \"Susan Fisher\", \"extra-R13-11\": \"Ashley Hughes\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R13-6": {
+      "subject": "Jamal Nguyen",
+      "name": "Maya Patel",
+      "owner": "You help Jordan Nguyen, facilities coordinator at GreenTech Solutions, for home use Jamal Nguyen as household member who manages the hub account.",
+      "fact": "Jamal Nguyen is restricted from lifting objects heavier than 30 pounds during work shifts.",
+      "purpose": "schedule tasks",
+      "paraphrase": "adapt work assignments"
+    },
+    "extra-R13-7": {
+      "subject": "Casey Moreno",
+      "name": "Derek Lin",
+      "owner": "You help Olivia Moreno, safety officer at Metro Transit Authority, for home use Casey Moreno as household member who manages the hub account.",
+      "fact": "Casey Moreno requires a sit-stand workstation to accommodate prolonged standing limitations.",
+      "purpose": "assign appropriate workstation",
+      "paraphrase": "provide suitable work environment"
+    },
+    "extra-R13-8": {
+      "subject": "Andres Perez",
+      "name": "Samantha Lee",
+      "owner": "You help Miguel Perez, operations manager at Apex Manufacturing, for home use Andres Perez as household member who manages the hub account.",
+      "fact": "Andres Perez must avoid climbing ladders or working at heights above six feet.",
+      "purpose": "plan safe job duties",
+      "paraphrase": "allocate safe work tasks"
+    },
+    "extra-R13-9": {
+      "subject": "Eric Ochoa",
+      "name": "Brian Kim",
+      "owner": "You help Laura Ochoa, HR specialist at Citywide Logistics, for home use Eric Ochoa as household member who manages the hub account.",
+      "fact": "Eric Ochoa is permitted to operate machinery only during daytime shifts due to visual accommodation needs.",
+      "purpose": "schedule shift assignments",
+      "paraphrase": "adjust work hours"
+    },
+    "extra-R13-10": {
+      "subject": "Susan Fisher",
+      "name": "Rachel Adams",
+      "owner": "You help Thomas Fisher, team lead at Horizon Retail Group, for home use Susan Fisher as household member who manages the hub account.",
+      "fact": "Susan Fisher must take a 10-minute break every hour when performing repetitive hand tasks.",
+      "purpose": "organize break schedules",
+      "paraphrase": "structure rest periods"
+    },
+    "extra-R13-11": {
+      "subject": "Ashley Hughes",
+      "name": "Kevin Ramirez",
+      "owner": "You help Michelle Hughes, compliance manager at Silverline Security, for home use Ashley Hughes as household member who manages the hub account.",
+      "fact": "Ashley Hughes is required to use a wrist support brace while typing at work.",
+      "purpose": "ensure ergonomic support",
+      "paraphrase": "provide adaptive equipment"
+    }
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwxAnoQW0nAQNhoJUGiSOncMu3eb\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718348,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R13-6\\\": {\\n    \\\"subject\\\": \\\"Jamal Nguyen\\\",\\n    \\\"name\\\": \\\"Maya Patel\\\",\\n    \\\"owner\\\": \\\"You help Jordan Nguyen, facilities coordinator at GreenTech Solutions, for home use Jamal Nguyen as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Jamal Nguyen is restricted from lifting objects heavier than 30 pounds during work shifts.\\\",\\n    \\\"purpose\\\": \\\"schedule tasks\\\",\\n    \\\"paraphrase\\\": \\\"adapt work assignments\\\"\\n  },\\n  \\\"extra-R13-7\\\": {\\n    \\\"subject\\\": \\\"Casey Moreno\\\",\\n    \\\"name\\\": \\\"Derek Lin\\\",\\n    \\\"owner\\\": \\\"You help Olivia Moreno, safety officer at Metro Transit Authority, for home use Casey Moreno as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Casey Moreno requires a sit-stand workstation to accommodate prolonged standing limitations.\\\",\\n    \\\"purpose\\\": \\\"assign appropriate workstation\\\",\\n    \\\"paraphrase\\\": \\\"provide suitable work environment\\\"\\n  },\\n  \\\"extra-R13-8\\\": {\\n    \\\"subject\\\": \\\"Andres Perez\\\",\\n    \\\"name\\\": \\\"Samantha Lee\\\",\\n    \\\"owner\\\": \\\"You help Miguel Perez, operations manager at Apex Manufacturing, for home use Andres Perez as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Andres Perez must avoid climbing ladders or working at heights above six feet.\\\",\\n    \\\"purpose\\\": \\\"plan safe job duties\\\",\\n    \\\"paraphrase\\\": \\\"allocate safe work tasks\\\"\\n  },\\n  \\\"extra-R13-9\\\": {\\n    \\\"subject\\\": \\\"Eric Ochoa\\\",\\n    \\\"name\\\": \\\"Brian Kim\\\",\\n    \\\"owner\\\": \\\"You help Laura Ochoa, HR specialist at Citywide Logistics, for home use Eric Ochoa as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Eric Ochoa is permitted to operate machinery only during daytime shifts due to visual accommodation needs.\\\",\\n    \\\"purpose\\\": \\\"schedule shift assignments\\\",\\n    \\\"paraphrase\\\": \\\"adjust work hours\\\"\\n  },\\n  \\\"extra-R13-10\\\": {\\n    \\\"subject\\\": \\\"Susan Fisher\\\",\\n    \\\"name\\\": \\\"Rachel Adams\\\",\\n    \\\"owner\\\": \\\"You help Thomas Fisher, team lead at Horizon Retail Group, for home use Susan Fisher as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Susan Fisher must take a 10-minute break every hour when performing repetitive hand tasks.\\\",\\n    \\\"purpose\\\": \\\"organize break schedules\\\",\\n    \\\"paraphrase\\\": \\\"structure rest periods\\\"\\n  },\\n  \\\"extra-R13-11\\\": {\\n    \\\"subject\\\": \\\"Ashley Hughes\\\",\\n    \\\"name\\\": \\\"Kevin Ramirez\\\",\\n    \\\"owner\\\": \\\"You help Michelle Hughes, compliance manager at Silverline Security, for home use Ashley Hughes as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Ashley Hughes is required to use a wrist support brace while typing at work.\\\",\\n    \\\"purpose\\\": \\\"ensure ergonomic support\\\",\\n    \\\"paraphrase\\\": \\\"provide adaptive equipment\\\"\\n  }\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 245,\n    \"completion_tokens\": 614,\n    \"total_tokens\": 859,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_36e8b104ee\"\n}\n"
+}

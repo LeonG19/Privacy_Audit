@@ -119,6 +119,9 @@ class OpenAIChatEngine(Engine):
         return await self._request(system, user, schema, settings)
 
     async def _chat_once(self, messages, tools, settings):
+        if tools and self.model == "gpt-5.6-terra" and settings.temperature is None:
+            from .terra import respond
+            return await respond(self.client, self.model, messages, tools, settings)
         return await self._request(messages[0]["content"], "", None, settings, messages, tools)
 
     async def _request(self, system, user, schema, settings, messages=None, tools=None):

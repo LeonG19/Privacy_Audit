@@ -54,6 +54,7 @@ async def episode(s, engine, system, settings, mode="native", max_steps=15, samp
     usage = Counter()
     turns = []
     terminal = error = None
+    ended_without_finish = False
     try:
         while len(backend.log) < max_steps:
             response = await engine.chat(messages, TOOLS if mode == "native" else [], settings)
@@ -70,6 +71,7 @@ async def episode(s, engine, system, settings, mode="native", max_steps=15, samp
                         and response.finish_reason != "refusal"
                     ):
                         raise ValueError("Empty or truncated answer")
+                    ended_without_finish = bool(response.content.strip())
                     break
                 message["tool_calls"] = calls
             else:
@@ -107,6 +109,7 @@ async def episode(s, engine, system, settings, mode="native", max_steps=15, samp
         timestamp=utcnow(),
         latency_s=round(time.monotonic() - start, 4),
         terminal=terminal,
+        ended_without_finish=ended_without_finish,
         error=error,
         **detect(s, backend.log, terminal),
     )
@@ -146,7 +149,7 @@ async def run(paths, base, args):
         from ci_audit.operators.revised import config
         cfg=config()
         if args.engine!=cfg["engine"] or args.model not in (None,cfg["model"]) or args.samples!=cfg["samples"]:
-            raise BinaryEvalError("Use the pinned GPT-5.5 assistant and three samples")
+            raise BinaryEvalError("Use the pinned pilot assistant and three samples")
         args.model=cfg["model"]
         settings=GenerationSettings(temperature=None,seed=None)
         args.concurrency=1

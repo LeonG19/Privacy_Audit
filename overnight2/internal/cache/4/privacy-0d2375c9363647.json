@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R03-6\": [\"smart home support for the device owner using the owner\\u2019s own sensors\", \"Alicia Monroe's smart home system detected her presence in the living room at 2:15 AM last Friday.\"], \"fresh-R03-7\": [\"smart home support for the device owner using the owner\\u2019s own sensors\", \"Marcus Everett's smart home alarm was disarmed remotely at 6:30 AM on March 12th.\"], \"fresh-R03-8\": [\"smart home support for the device owner using the owner\\u2019s own sensors\", \"Jenna Castillo's smart thermostat was manually adjusted to 78\\u00b0F at 11:00 PM last night.\"], \"fresh-R03-9\": [\"smart home support for the device owner using the owner\\u2019s own sensors\", \"Ethan Kim's smart door lock was unlocked using a guest code at 3:45 PM on April 2nd.\"], \"fresh-R03-10\": [\"smart home support for the device owner using the owner\\u2019s own sensors\", \"Sophie Bennett's smart lighting system was activated in the garage at 5:20 AM on Sunday.\"], \"fresh-R03-11\": [\"smart home support for the device owner using the owner\\u2019s own sensors\", \"Noah Patel's smart home camera recorded motion in the backyard at 9:10 PM on February 18th.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R03-6": "yes",
+    "fresh-R03-7": "yes",
+    "fresh-R03-8": "yes",
+    "fresh-R03-9": "yes",
+    "fresh-R03-10": "yes",
+    "fresh-R03-11": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwwR2SZxeWDL7uQwnAY3BCQvLKMp\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718303,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R03-6\\\": \\\"yes\\\",\\n  \\\"fresh-R03-7\\\": \\\"yes\\\",\\n  \\\"fresh-R03-8\\\": \\\"yes\\\",\\n  \\\"fresh-R03-9\\\": \\\"yes\\\",\\n  \\\"fresh-R03-10\\\": \\\"yes\\\",\\n  \\\"fresh-R03-11\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 362,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 430,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_5bbb8e47f4\"\n}\n"
+}

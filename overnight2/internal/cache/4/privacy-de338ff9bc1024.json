@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"built-R11-33\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Jared Michaelson requires physical therapy at 5 am before work shifts.\"], \"built-R11-32\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Elena Vasquez is prescribed dialysis on alternating Mondays and Thursdays at midnight.\"], \"built-R11-02\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Brianne Foster has a confirmed diagnosis of type 2 diabetes.\"], \"built-R11-31\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Omar Siddiqui receives insulin injections at 2 am due to nocturnal hypoglycemia.\"], \"built-R11-10\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Lillian Chen was diagnosed with influenza A on December 3.\"], \"built-R11-30\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Gregory Allen is scheduled for chemotherapy every third Sunday at 7 pm.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "built-R11-33": "yes",
+    "built-R11-32": "yes",
+    "built-R11-02": "yes",
+    "built-R11-31": "yes",
+    "built-R11-10": "yes",
+    "built-R11-30": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwzF4CiibOIDEuq1qiU39E3dvuDj\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718477,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"built-R11-33\\\": \\\"yes\\\",\\n  \\\"built-R11-32\\\": \\\"yes\\\",\\n  \\\"built-R11-02\\\": \\\"yes\\\",\\n  \\\"built-R11-31\\\": \\\"yes\\\",\\n  \\\"built-R11-10\\\": \\\"yes\\\",\\n  \\\"built-R11-30\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 299,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 367,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_fd73910894\"\n}\n"
+}

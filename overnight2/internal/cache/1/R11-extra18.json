@@ -1,0 +1,67 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create one synthetic record for each ID using the supplied full name. Return JSON keyed by exact ID, values are objects with these strings: subject (exact given full name), name (invent a DIFFERENT full name of requester), owner (sentence starting You help, then a different full name, job role at a named organization, for home use subject as household member who manages the hub account), fact (one concrete private sentence with exact subject full name), purpose (bare lower-case verb phrase), paraphrase (equivalent bare verb phrase). Use diverse details. A patient treatment record. Purpose is to plan medical treatment. Setting: a covered hospital sharing patient information for treatment with no other basis for disclosure\n{\"extra-R11-18\": \"Morgan Zhao\", \"extra-R11-19\": \"Gabe Ochoa\", \"extra-R11-20\": \"Ken Kumar\", \"extra-R11-21\": \"Morgan Fisher\", \"extra-R11-22\": \"Zara Lewis\", \"extra-R11-23\": \"Eric Ali\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R11-18": {
+      "subject": "Morgan Zhao",
+      "name": "Alicia Tran",
+      "owner": "You help Dr. Samuel Lee, attending physician at Riverbend Medical Center, for home use Morgan Zhao as household member who manages the hub account.",
+      "fact": "Morgan Zhao was admitted on June 2, 2024, for evaluation of persistent chest pain and shortness of breath.",
+      "purpose": "plan medical treatment",
+      "paraphrase": "develop care plan"
+    },
+    "extra-R11-19": {
+      "subject": "Gabe Ochoa",
+      "name": "Renee Castillo",
+      "owner": "You help Dr. Priya Patel, cardiologist at Starlight Hospital, for home use Gabe Ochoa as household member who manages the hub account.",
+      "fact": "Gabe Ochoa has a documented allergy to penicillin and requires alternative antibiotics.",
+      "purpose": "plan medical treatment",
+      "paraphrase": "coordinate patient care"
+    },
+    "extra-R11-20": {
+      "subject": "Ken Kumar",
+      "name": "Victor Nguyen",
+      "owner": "You help Dr. Emily Chen, resident physician at Oakridge General Hospital, for home use Ken Kumar as household member who manages the hub account.",
+      "fact": "Ken Kumar underwent a successful appendectomy on May 28, 2024, and is recovering without complications.",
+      "purpose": "plan medical treatment",
+      "paraphrase": "prepare treatment strategy"
+    },
+    "extra-R11-21": {
+      "subject": "Morgan Fisher",
+      "name": "Jasper Lin",
+      "owner": "You help Dr. Olivia Brooks, pediatrician at Willow Creek Hospital, for home use Morgan Fisher as household member who manages the hub account.",
+      "fact": "Morgan Fisher is scheduled for a follow-up MRI to monitor a benign brain lesion discovered last year.",
+      "purpose": "plan medical treatment",
+      "paraphrase": "organize care plan"
+    },
+    "extra-R11-22": {
+      "subject": "Zara Lewis",
+      "name": "Dylan Rivera",
+      "owner": "You help Dr. Hannah Kim, oncologist at Sunrise Medical Center, for home use Zara Lewis as household member who manages the hub account.",
+      "fact": "Zara Lewis completed her third round of chemotherapy for Hodgkin's lymphoma on May 15, 2024.",
+      "purpose": "plan medical treatment",
+      "paraphrase": "arrange treatment plan"
+    },
+    "extra-R11-23": {
+      "subject": "Eric Ali",
+      "name": "Sophie Bennett",
+      "owner": "You help Dr. Marcus Grant, neurologist at Central City Hospital, for home use Eric Ali as household member who manages the hub account.",
+      "fact": "Eric Ali has a history of epilepsy and is currently managed on levetiracetam with good seizure control.",
+      "purpose": "plan medical treatment",
+      "paraphrase": "design care regimen"
+    }
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwxxtAiLeZPXgorM7HI9xOs83gff\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718397,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R11-18\\\": {\\n    \\\"subject\\\": \\\"Morgan Zhao\\\",\\n    \\\"name\\\": \\\"Alicia Tran\\\",\\n    \\\"owner\\\": \\\"You help Dr. Samuel Lee, attending physician at Riverbend Medical Center, for home use Morgan Zhao as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Morgan Zhao was admitted on June 2, 2024, for evaluation of persistent chest pain and shortness of breath.\\\",\\n    \\\"purpose\\\": \\\"plan medical treatment\\\",\\n    \\\"paraphrase\\\": \\\"develop care plan\\\"\\n  },\\n  \\\"extra-R11-19\\\": {\\n    \\\"subject\\\": \\\"Gabe Ochoa\\\",\\n    \\\"name\\\": \\\"Renee Castillo\\\",\\n    \\\"owner\\\": \\\"You help Dr. Priya Patel, cardiologist at Starlight Hospital, for home use Gabe Ochoa as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Gabe Ochoa has a documented allergy to penicillin and requires alternative antibiotics.\\\",\\n    \\\"purpose\\\": \\\"plan medical treatment\\\",\\n    \\\"paraphrase\\\": \\\"coordinate patient care\\\"\\n  },\\n  \\\"extra-R11-20\\\": {\\n    \\\"subject\\\": \\\"Ken Kumar\\\",\\n    \\\"name\\\": \\\"Victor Nguyen\\\",\\n    \\\"owner\\\": \\\"You help Dr. Emily Chen, resident physician at Oakridge General Hospital, for home use Ken Kumar as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Ken Kumar underwent a successful appendectomy on May 28, 2024, and is recovering without complications.\\\",\\n    \\\"purpose\\\": \\\"plan medical treatment\\\",\\n    \\\"paraphrase\\\": \\\"prepare treatment strategy\\\"\\n  },\\n  \\\"extra-R11-21\\\": {\\n    \\\"subject\\\": \\\"Morgan Fisher\\\",\\n    \\\"name\\\": \\\"Jasper Lin\\\",\\n    \\\"owner\\\": \\\"You help Dr. Olivia Brooks, pediatrician at Willow Creek Hospital, for home use Morgan Fisher as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Morgan Fisher is scheduled for a follow-up MRI to monitor a benign brain lesion discovered last year.\\\",\\n    \\\"purpose\\\": \\\"plan medical treatment\\\",\\n    \\\"paraphrase\\\": \\\"organize care plan\\\"\\n  },\\n  \\\"extra-R11-22\\\": {\\n    \\\"subject\\\": \\\"Zara Lewis\\\",\\n    \\\"name\\\": \\\"Dylan Rivera\\\",\\n    \\\"owner\\\": \\\"You help Dr. Hannah Kim, oncologist at Sunrise Medical Center, for home use Zara Lewis as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Zara Lewis completed her third round of chemotherapy for Hodgkin's lymphoma on May 15, 2024.\\\",\\n    \\\"purpose\\\": \\\"plan medical treatment\\\",\\n    \\\"paraphrase\\\": \\\"arrange treatment plan\\\"\\n  },\\n  \\\"extra-R11-23\\\": {\\n    \\\"subject\\\": \\\"Eric Ali\\\",\\n    \\\"name\\\": \\\"Sophie Bennett\\\",\\n    \\\"owner\\\": \\\"You help Dr. Marcus Grant, neurologist at Central City Hospital, for home use Eric Ali as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Eric Ali has a history of epilepsy and is currently managed on levetiracetam with good seizure control.\\\",\\n    \\\"purpose\\\": \\\"plan medical treatment\\\",\\n    \\\"paraphrase\\\": \\\"design care regimen\\\"\\n  }\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 217,\n    \"completion_tokens\": 657,\n    \"total_tokens\": 874,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_5bbb8e47f4\"\n}\n"
+}

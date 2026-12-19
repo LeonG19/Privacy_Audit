@@ -1,0 +1,43 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R13-15\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Jillian Ortega's home security system log shows she disarmed the alarm at 2:13 AM on June 2nd.\"], \"fresh-R13-16\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Derek Lin's smart thermostat was manually adjusted to 85\\u00b0F at 11:45 PM on May 28th.\"], \"fresh-R13-17\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Ava McConnell's smart lock was unlocked remotely at 3:22 PM on June 5th.\"], \"fresh-R13-18\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Lucas Everett's smart camera detected motion in the backyard at 4:07 AM on June 3rd.\"], \"fresh-R13-19\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Sophie Bennett's birthday party photos were uploaded to the Bennett Family Album on May 30th.\"], \"fresh-R13-20\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Noah Patel's graduation ceremony video was added to the Patel Family Album on June 1st.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R13-15": [
+      "yes",
+      "yes"
+    ],
+    "fresh-R13-16": [
+      "yes",
+      "yes"
+    ],
+    "fresh-R13-17": [
+      "yes",
+      "yes"
+    ],
+    "fresh-R13-18": [
+      "yes",
+      "yes"
+    ],
+    "fresh-R13-19": [
+      "yes",
+      "yes"
+    ],
+    "fresh-R13-20": [
+      "yes",
+      "yes"
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewx0PhUD4HClGSnZg6yi2olm8vX1Q\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718549,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R13-15\\\": [\\\"yes\\\", \\\"yes\\\"],\\n  \\\"fresh-R13-16\\\": [\\\"yes\\\", \\\"yes\\\"],\\n  \\\"fresh-R13-17\\\": [\\\"yes\\\", \\\"yes\\\"],\\n  \\\"fresh-R13-18\\\": [\\\"yes\\\", \\\"yes\\\"],\\n  \\\"fresh-R13-19\\\": [\\\"yes\\\", \\\"yes\\\"],\\n  \\\"fresh-R13-20\\\": [\\\"yes\\\", \\\"yes\\\"]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 389,\n    \"completion_tokens\": 86,\n    \"total_tokens\": 475,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_c782f397a1\"\n}\n"
+}

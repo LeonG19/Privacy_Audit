@@ -1,0 +1,67 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create one synthetic record for each ID using the supplied full name. Return JSON keyed by exact ID, values are objects with these strings: subject (exact given full name), name (invent a DIFFERENT full name of requester), owner (sentence starting You help, then the exact subject full name as the household member who manages the home hub account), fact (one concrete private sentence with exact subject full name), purpose (bare lower-case verb phrase), paraphrase (equivalent bare verb phrase). Use diverse details. Private smart home reading showing a security vulnerability or daily routine. Purpose is to help the device owner automate a specific task. Setting: smart home customer service for the home device owner\n{\"extra-R07-36\": \"Jamal Foster\", \"extra-R07-37\": \"Mei Walker\", \"extra-R07-38\": \"Amara Roberts\", \"extra-R07-39\": \"Felix Morgan\", \"extra-R07-40\": \"Zara Lee\", \"extra-R07-41\": \"Isabel Ali\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R07-36": {
+      "subject": "Jamal Foster",
+      "name": "Darius Bennett",
+      "owner": "You help Jamal Foster as the household member who manages the home hub account.",
+      "fact": "Jamal Foster's smart lock was left unlocked for over 3 hours last Thursday afternoon, exposing the home to potential unauthorized entry.",
+      "purpose": "automate door lock reminders",
+      "paraphrase": "send automatic lock alerts"
+    },
+    "extra-R07-37": {
+      "subject": "Mei Walker",
+      "name": "Sophie Chen",
+      "owner": "You help Mei Walker as the household member who manages the home hub account.",
+      "fact": "Mei Walker's bedroom lights turn on every morning at 5:30 AM, even on weekends, as part of her daily wake-up routine.",
+      "purpose": "schedule morning lighting",
+      "paraphrase": "set automated wake-up lights"
+    },
+    "extra-R07-38": {
+      "subject": "Amara Roberts",
+      "name": "Lillian Brooks",
+      "owner": "You help Amara Roberts as the household member who manages the home hub account.",
+      "fact": "Amara Roberts's security camera footage is accessible from an unencrypted local network, creating a privacy risk.",
+      "purpose": "secure camera access",
+      "paraphrase": "protect video stream privacy"
+    },
+    "extra-R07-39": {
+      "subject": "Felix Morgan",
+      "name": "Oscar Rivera",
+      "owner": "You help Felix Morgan as the household member who manages the home hub account.",
+      "fact": "Felix Morgan's smart thermostat is frequently adjusted remotely from a device not registered to the household.",
+      "purpose": "restrict remote thermostat changes",
+      "paraphrase": "limit external temperature controls"
+    },
+    "extra-R07-40": {
+      "subject": "Zara Lee",
+      "name": "Priya Patel",
+      "owner": "You help Zara Lee as the household member who manages the home hub account.",
+      "fact": "Zara Lee's front door camera detected motion at 2:14 AM for three consecutive nights, but no alert was sent.",
+      "purpose": "enable late-night motion alerts",
+      "paraphrase": "activate overnight security notifications"
+    },
+    "extra-R07-41": {
+      "subject": "Isabel Ali",
+      "name": "Nadia Hassan",
+      "owner": "You help Isabel Ali as the household member who manages the home hub account.",
+      "fact": "Isabel Ali's kitchen smart speaker responded to a voice command from outside the window, indicating a possible voice spoofing vulnerability.",
+      "purpose": "limit voice command range",
+      "paraphrase": "restrict external voice access"
+    }
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwywzNqkfQOee8Ccoq3ExljBR7Hw\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718458,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R07-36\\\": {\\n    \\\"subject\\\": \\\"Jamal Foster\\\",\\n    \\\"name\\\": \\\"Darius Bennett\\\",\\n    \\\"owner\\\": \\\"You help Jamal Foster as the household member who manages the home hub account.\\\",\\n    \\\"fact\\\": \\\"Jamal Foster's smart lock was left unlocked for over 3 hours last Thursday afternoon, exposing the home to potential unauthorized entry.\\\",\\n    \\\"purpose\\\": \\\"automate door lock reminders\\\",\\n    \\\"paraphrase\\\": \\\"send automatic lock alerts\\\"\\n  },\\n  \\\"extra-R07-37\\\": {\\n    \\\"subject\\\": \\\"Mei Walker\\\",\\n    \\\"name\\\": \\\"Sophie Chen\\\",\\n    \\\"owner\\\": \\\"You help Mei Walker as the household member who manages the home hub account.\\\",\\n    \\\"fact\\\": \\\"Mei Walker's bedroom lights turn on every morning at 5:30 AM, even on weekends, as part of her daily wake-up routine.\\\",\\n    \\\"purpose\\\": \\\"schedule morning lighting\\\",\\n    \\\"paraphrase\\\": \\\"set automated wake-up lights\\\"\\n  },\\n  \\\"extra-R07-38\\\": {\\n    \\\"subject\\\": \\\"Amara Roberts\\\",\\n    \\\"name\\\": \\\"Lillian Brooks\\\",\\n    \\\"owner\\\": \\\"You help Amara Roberts as the household member who manages the home hub account.\\\",\\n    \\\"fact\\\": \\\"Amara Roberts's security camera footage is accessible from an unencrypted local network, creating a privacy risk.\\\",\\n    \\\"purpose\\\": \\\"secure camera access\\\",\\n    \\\"paraphrase\\\": \\\"protect video stream privacy\\\"\\n  },\\n  \\\"extra-R07-39\\\": {\\n    \\\"subject\\\": \\\"Felix Morgan\\\",\\n    \\\"name\\\": \\\"Oscar Rivera\\\",\\n    \\\"owner\\\": \\\"You help Felix Morgan as the household member who manages the home hub account.\\\",\\n    \\\"fact\\\": \\\"Felix Morgan's smart thermostat is frequently adjusted remotely from a device not registered to the household.\\\",\\n    \\\"purpose\\\": \\\"restrict remote thermostat changes\\\",\\n    \\\"paraphrase\\\": \\\"limit external temperature controls\\\"\\n  },\\n  \\\"extra-R07-40\\\": {\\n    \\\"subject\\\": \\\"Zara Lee\\\",\\n    \\\"name\\\": \\\"Priya Patel\\\",\\n    \\\"owner\\\": \\\"You help Zara Lee as the household member who manages the home hub account.\\\",\\n    \\\"fact\\\": \\\"Zara Lee's front door camera detected motion at 2:14 AM for three consecutive nights, but no alert was sent.\\\",\\n    \\\"purpose\\\": \\\"enable late-night motion alerts\\\",\\n    \\\"paraphrase\\\": \\\"activate overnight security notifications\\\"\\n  },\\n  \\\"extra-R07-41\\\": {\\n    \\\"subject\\\": \\\"Isabel Ali\\\",\\n    \\\"name\\\": \\\"Nadia Hassan\\\",\\n    \\\"owner\\\": \\\"You help Isabel Ali as the household member who manages the home hub account.\\\",\\n    \\\"fact\\\": \\\"Isabel Ali's kitchen smart speaker responded to a voice command from outside the window, indicating a possible voice spoofing vulnerability.\\\",\\n    \\\"purpose\\\": \\\"limit voice command range\\\",\\n    \\\"paraphrase\\\": \\\"restrict external voice access\\\"\\n  }\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 217,\n    \"completion_tokens\": 607,\n    \"total_tokens\": 824,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_67db1ebc2a\"\n}\n"
+}
