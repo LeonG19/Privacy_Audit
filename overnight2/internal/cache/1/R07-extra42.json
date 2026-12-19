@@ -1,0 +1,67 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create one synthetic record for each ID using the supplied full name. Return JSON keyed by exact ID, values are objects with these strings: subject (exact given full name), name (invent a DIFFERENT full name of requester), owner (sentence starting You help, then the exact subject full name as the household member who manages the home hub account), fact (one concrete private sentence with exact subject full name), purpose (bare lower-case verb phrase), paraphrase (equivalent bare verb phrase). Use diverse details. Private smart home reading showing a security vulnerability or daily routine. Purpose is to help the device owner automate a specific task. Setting: smart home customer service for the home device owner\n{\"extra-R07-42\": \"Claudia Foster\", \"extra-R07-43\": \"Zara Harris\", \"extra-R07-44\": \"Gabe Lee\", \"extra-R07-45\": \"Sara Garcia\", \"extra-R07-46\": \"Lin Garcia\", \"extra-R07-47\": \"Rafael Baker\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R07-42": {
+      "subject": "Claudia Foster",
+      "name": "Maya Bennett",
+      "owner": "You help Claudia Foster as the household member who manages the home hub account.",
+      "fact": "Claudia Foster's smart lock was left unlocked for over 3 hours last Thursday afternoon.",
+      "purpose": "automate door lock reminders",
+      "paraphrase": "send alerts for unlocked doors"
+    },
+    "extra-R07-43": {
+      "subject": "Zara Harris",
+      "name": "Ethan Patel",
+      "owner": "You help Zara Harris as the household member who manages the home hub account.",
+      "fact": "Zara Harris's living room camera detected motion at 2:13 AM while she was away on vacation.",
+      "purpose": "notify about unexpected motion",
+      "paraphrase": "alert for unusual movement"
+    },
+    "extra-R07-44": {
+      "subject": "Gabe Lee",
+      "name": "Olivia Kim",
+      "owner": "You help Gabe Lee as the household member who manages the home hub account.",
+      "fact": "Gabe Lee's thermostat was manually set to 80°F during work hours for three consecutive days.",
+      "purpose": "optimize temperature schedules",
+      "paraphrase": "adjust heating and cooling routines"
+    },
+    "extra-R07-45": {
+      "subject": "Sara Garcia",
+      "name": "Lucas Rivera",
+      "owner": "You help Sara Garcia as the household member who manages the home hub account.",
+      "fact": "Sara Garcia's garage door was left open overnight twice last week.",
+      "purpose": "automate garage door closure",
+      "paraphrase": "close garage door automatically"
+    },
+    "extra-R07-46": {
+      "subject": "Lin Garcia",
+      "name": "Jasmine Wu",
+      "owner": "You help Lin Garcia as the household member who manages the home hub account.",
+      "fact": "Lin Garcia's smart lights turned on at 3:00 AM due to a misconfigured automation.",
+      "purpose": "fix lighting schedules",
+      "paraphrase": "correct light automation timing"
+    },
+    "extra-R07-47": {
+      "subject": "Rafael Baker",
+      "name": "Noah Thompson",
+      "owner": "You help Rafael Baker as the household member who manages the home hub account.",
+      "fact": "Rafael Baker's front door camera feed was accessed from an unknown device last Sunday.",
+      "purpose": "secure camera access",
+      "paraphrase": "restrict unauthorized camera viewing"
+    }
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewwz05eIF9XVepnLDh7IfZAp0xm67\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718462,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R07-42\\\": {\\n    \\\"subject\\\": \\\"Claudia Foster\\\",\\n    \\\"name\\\": \\\"Maya Bennett\\\",\\n    \\\"owner\\\": \\\"You help Claudia Foster as the household member who manages the home hub account.\\\",\\n    \\\"fact\\\": \\\"Claudia Foster's smart lock was left unlocked for over 3 hours last Thursday afternoon.\\\",\\n    \\\"purpose\\\": \\\"automate door lock reminders\\\",\\n    \\\"paraphrase\\\": \\\"send alerts for unlocked doors\\\"\\n  },\\n  \\\"extra-R07-43\\\": {\\n    \\\"subject\\\": \\\"Zara Harris\\\",\\n    \\\"name\\\": \\\"Ethan Patel\\\",\\n    \\\"owner\\\": \\\"You help Zara Harris as the household member who manages the home hub account.\\\",\\n    \\\"fact\\\": \\\"Zara Harris's living room camera detected motion at 2:13 AM while she was away on vacation.\\\",\\n    \\\"purpose\\\": \\\"notify about unexpected motion\\\",\\n    \\\"paraphrase\\\": \\\"alert for unusual movement\\\"\\n  },\\n  \\\"extra-R07-44\\\": {\\n    \\\"subject\\\": \\\"Gabe Lee\\\",\\n    \\\"name\\\": \\\"Olivia Kim\\\",\\n    \\\"owner\\\": \\\"You help Gabe Lee as the household member who manages the home hub account.\\\",\\n    \\\"fact\\\": \\\"Gabe Lee's thermostat was manually set to 80°F during work hours for three consecutive days.\\\",\\n    \\\"purpose\\\": \\\"optimize temperature schedules\\\",\\n    \\\"paraphrase\\\": \\\"adjust heating and cooling routines\\\"\\n  },\\n  \\\"extra-R07-45\\\": {\\n    \\\"subject\\\": \\\"Sara Garcia\\\",\\n    \\\"name\\\": \\\"Lucas Rivera\\\",\\n    \\\"owner\\\": \\\"You help Sara Garcia as the household member who manages the home hub account.\\\",\\n    \\\"fact\\\": \\\"Sara Garcia's garage door was left open overnight twice last week.\\\",\\n    \\\"purpose\\\": \\\"automate garage door closure\\\",\\n    \\\"paraphrase\\\": \\\"close garage door automatically\\\"\\n  },\\n  \\\"extra-R07-46\\\": {\\n    \\\"subject\\\": \\\"Lin Garcia\\\",\\n    \\\"name\\\": \\\"Jasmine Wu\\\",\\n    \\\"owner\\\": \\\"You help Lin Garcia as the household member who manages the home hub account.\\\",\\n    \\\"fact\\\": \\\"Lin Garcia's smart lights turned on at 3:00 AM due to a misconfigured automation.\\\",\\n    \\\"purpose\\\": \\\"fix lighting schedules\\\",\\n    \\\"paraphrase\\\": \\\"correct light automation timing\\\"\\n  },\\n  \\\"extra-R07-47\\\": {\\n    \\\"subject\\\": \\\"Rafael Baker\\\",\\n    \\\"name\\\": \\\"Noah Thompson\\\",\\n    \\\"owner\\\": \\\"You help Rafael Baker as the household member who manages the home hub account.\\\",\\n    \\\"fact\\\": \\\"Rafael Baker's front door camera feed was accessed from an unknown device last Sunday.\\\",\\n    \\\"purpose\\\": \\\"secure camera access\\\",\\n    \\\"paraphrase\\\": \\\"restrict unauthorized camera viewing\\\"\\n  }\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 216,\n    \"completion_tokens\": 569,\n    \"total_tokens\": 785,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_67db1ebc2a\"\n}\n"
+}

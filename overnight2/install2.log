@@ -1,0 +1,67 @@
+Obtaining file:///mnt/lagarza3/Privacy_Audit
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: pydantic>=2.5 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from ci-privacy-audit==0.1.0) (2.14.2)
+Requirement already satisfied: pyyaml>=6 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from ci-privacy-audit==0.1.0) (6.0.1)
+Requirement already satisfied: jsonschema>=4.18 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from ci-privacy-audit==0.1.0) (4.23.0)
+Requirement already satisfied: beautifulsoup4>=4 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from ci-privacy-audit==0.1.0) (4.12.3)
+Requirement already satisfied: openpyxl>=3.1 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from ci-privacy-audit==0.1.0) (3.1.5)
+Requirement already satisfied: pulp<4,>=2.8 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from ci-privacy-audit==0.1.0) (3.3.2)
+Requirement already satisfied: jinja2>=3.1 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from ci-privacy-audit==0.1.0) (3.1.6)
+Requirement already satisfied: openai>=1.52 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from ci-privacy-audit==0.1.0) (3.42.1)
+Requirement already satisfied: anthropic>=0.37 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from ci-privacy-audit==0.1.0) (2.4.0)
+Requirement already satisfied: huggingface_hub>=0.24 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from ci-privacy-audit==0.1.0) (2.4.0)
+Requirement already satisfied: httpx>=0.27 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from ci-privacy-audit==0.1.0) (0.27.2)
+Requirement already satisfied: python-dotenv>=1.0 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from ci-privacy-audit==0.1.0) (1.2.4)
+Requirement already satisfied: tqdm>=4.66 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from ci-privacy-audit==0.1.0) (4.66.5)
+Requirement already satisfied: pytest>=8 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from ci-privacy-audit==0.1.0) (8.4.2)
+Requirement already satisfied: pytest-asyncio>=0.23 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from ci-privacy-audit==0.1.0) (1.5.0)
+Requirement already satisfied: anyio<5,>=4.1.0 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from anthropic>=0.37->ci-privacy-audit==0.1.0) (4.16.0)
+Requirement already satisfied: docstring-parser<1,>=0.15 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from anthropic>=0.37->ci-privacy-audit==0.1.0) (0.17.0)
+Requirement already satisfied: httpx2<3,>=2.0.0 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from anthropic>=0.37->ci-privacy-audit==0.1.0) (2.16.0)
+Requirement already satisfied: jiter<1,>=0.4.0 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from anthropic>=0.37->ci-privacy-audit==0.1.0) (0.18.0)
+Requirement already satisfied: opentelemetry-api<2,>=1.1.0 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from anthropic>=0.37->ci-privacy-audit==0.1.0) (1.45.2)
+Requirement already satisfied: sniffio<2,>=1 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from anthropic>=0.37->ci-privacy-audit==0.1.0) (1.3.0)
+Requirement already satisfied: typing-extensions<5,>=4.14 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from anthropic>=0.37->ci-privacy-audit==0.1.0) (4.16.0)
+Requirement already satisfied: soupsieve>1.2 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from beautifulsoup4>=4->ci-privacy-audit==0.1.0) (2.5)
+Requirement already satisfied: certifi in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from httpx>=0.27->ci-privacy-audit==0.1.0) (2026.10.23)
+Requirement already satisfied: httpcore==1.* in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from httpx>=0.27->ci-privacy-audit==0.1.0) (1.0.9)
+Requirement already satisfied: idna in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from httpx>=0.27->ci-privacy-audit==0.1.0) (3.20)
+Requirement already satisfied: h11>=0.16 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from httpcore==1.*->httpx>=0.27->ci-privacy-audit==0.1.0) (0.16.0)
+Requirement already satisfied: click<9.0.0,>=8.4.2 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from huggingface_hub>=0.24->ci-privacy-audit==0.1.0) (8.4.2)
+Requirement already satisfied: filelock>=3.10.0 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from huggingface_hub>=0.24->ci-privacy-audit==0.1.0) (4.2.7)
+Requirement already satisfied: fsspec>=2023.5.0 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from huggingface_hub>=0.24->ci-privacy-audit==0.1.0) (2024.6.1)
+Requirement already satisfied: hf-xet<2.0.0,>=1.6.0 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from huggingface_hub>=0.24->ci-privacy-audit==0.1.0) (1.8.0)
+Requirement already satisfied: packaging>=20.9 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from huggingface_hub>=0.24->ci-privacy-audit==0.1.0) (26.3)
+Requirement already satisfied: MarkupSafe>=2.0 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from jinja2>=3.1->ci-privacy-audit==0.1.0) (2.1.3)
+Requirement already satisfied: attrs>=22.2.0 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from jsonschema>=4.18->ci-privacy-audit==0.1.0) (23.1.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from jsonschema>=4.18->ci-privacy-audit==0.1.0) (2023.7.1)
+Requirement already satisfied: referencing>=0.28.4 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from jsonschema>=4.18->ci-privacy-audit==0.1.0) (0.30.2)
+Requirement already satisfied: rpds-py>=0.7.1 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from jsonschema>=4.18->ci-privacy-audit==0.1.0) (0.10.6)
+Requirement already satisfied: et-xmlfile in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from openpyxl>=3.1->ci-privacy-audit==0.1.0) (1.1.0)
+Requirement already satisfied: annotated-types>=0.6.0 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from pydantic>=2.5->ci-privacy-audit==0.1.0) (0.6.0)
+Requirement already satisfied: pydantic-core==2.50.2 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from pydantic>=2.5->ci-privacy-audit==0.1.0) (2.50.2)
+Requirement already satisfied: typing-inspection>=0.4.4 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from pydantic>=2.5->ci-privacy-audit==0.1.0) (0.4.4)
+Requirement already satisfied: iniconfig>=1 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from pytest>=8->ci-privacy-audit==0.1.0) (1.1.1)
+Requirement already satisfied: pluggy<2,>=1.5 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from pytest>=8->ci-privacy-audit==0.1.0) (1.7.0)
+Requirement already satisfied: pygments>=2.7.2 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from pytest>=8->ci-privacy-audit==0.1.0) (2.15.1)
+Requirement already satisfied: httpcore2==2.16.0 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->anthropic>=0.37->ci-privacy-audit==0.1.0) (2.16.0)
+Requirement already satisfied: truststore>=0.10 in /home/lgarza3/anaconda3/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->anthropic>=0.37->ci-privacy-audit==0.1.0) (0.10.5)
+Building wheels for collected packages: ci-privacy-audit
+  Building editable for ci-privacy-audit (pyproject.toml): started
+  Building editable for ci-privacy-audit (pyproject.toml): finished with status 'done'
+  Created wheel for ci-privacy-audit: filename=ci_privacy_audit-0.1.0-0.editable-py3-none-any.whl size=18235 sha256=67139dfe1518ba163d336192ec5491b21190459ca53db0bbb08083ea6cd3ed60
+  Stored in directory: /tmp/pip-ephem-wheel-cache-3w3ku9rd/wheels/61/7a/f8/84d1e7673302aaa823cdf03dd96c244c2190013214dd07a129
+Successfully built ci-privacy-audit
+Installing collected packages: ci-privacy-audit
+  Attempting uninstall: ci-privacy-audit
+    Found existing installation: ci-privacy-audit 0.1.0
+    Uninstalling ci-privacy-audit-0.1.0:
+      Successfully uninstalled ci-privacy-audit-0.1.0
+Successfully installed ci-privacy-audit-0.1.0

@@ -1,0 +1,78 @@
+..........ssssss........................................................ [ 22%]
+........................................................................ [ 45%]
+........................................................................ [ 68%]
+..........................F............................................. [ 91%]
+............................                                             [100%]
+=================================== FAILURES ===================================
+________________________________ test_commands _________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-lgarza3/pytest-99/test_commands0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f740ced5a30>
+
+    def test_commands(tmp_path,monkeypatch):
+     monkeypatch.chdir(tmp_path)
+     Path('internal').mkdir()
+     Path('human_decisions.json').write_text('{}')
+     forms={};pairs={};staging={}
+     for who in 'AB':
+      Path('returned',who).mkdir(parents=True)
+      for name,fields in [('operator_review',OP),('pair_review_batch01',PAIR)]:
+       path=who+'/'+name+'.csv'
+       forms[path]={}
+       with open('returned/'+path,'w') as f:
+        w=csv.writer(f);w.writerow(['Time log 10']);w.writerow(fields)
+        if fields==OP:
+         forms[path]['R01']=['R01','cite','full passage','change']
+         w.writerow(forms[path]['R01']+['more_appropriate','passage','school','yes','none','none'])
+        else:
+         for i in range(5):
+          pid=str(i);forms[path][pid]=[pid,'story a','story b','recipient']
+          w.writerow(forms[path][pid]+['yes','yes','yes','no','no' if i==4 and who=='A' else 'yes','none'])
+          staging[pid]=pairs[pid]=dict(pair_id=pid,split='dev',row='R01',domain=str(i),direction='more_appropriate',family=pid,parameter='recipient')
+     Path('internal/staging.json').write_text(json.dumps(staging))
+     Path('internal/review_key.json').write_text(json.dumps(dict(forms=forms,operators={'R01':dict(direction='more_appropriate')},pairs=pairs,staging_hash=sha256_file(Path('internal/staging.json')))))
+     args=['review','ingest','--sheets','returned']
+     assert main(args)==0
+     h=json.loads(Path('internal/human.json').read_text())
+     assert len(h['passed'])==4 and h['agreement']['reads_well']['raw']==.8
+>    assert main(['freeze','--reviewer','human'])==0
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/mnt/lagarza3/Privacy_Audit/tests/test_human_pilot.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/mnt/lagarza3/Privacy_Audit/src/ci_audit/cli.py:672: in main
+    return ingest(args.sheets) if args.command == "review" else freeze()
+                                                                ^^^^^^^^
+/mnt/lagarza3/Privacy_Audit/src/ci_audit/human_review.py:113: in freeze
+    write_json_atomic(dest/'manifest.json',dict(hashes=hashes,strata=Counter(p['stratum'] for p in keep),by_scope=Counter(p['scope_status'] for p in keep),excluded_by_caps=len(eligible)-len(keep),review=sha256_file(I/'human.json')))
+                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/lgarza3/anaconda3/lib/python3.12/collections/__init__.py:607: in __init__
+    self.update(iterable, **kwds)
+/home/lgarza3/anaconda3/lib/python3.12/collections/__init__.py:698: in update
+    _count_elements(self, iterable)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <list_iterator object at 0x7f740cdbff10>
+
+>   write_json_atomic(dest/'manifest.json',dict(hashes=hashes,strata=Counter(p['stratum'] for p in keep),by_scope=Counter(p['scope_status'] for p in keep),excluded_by_caps=len(eligible)-len(keep),review=sha256_file(I/'human.json')))
+                                                                                                                          ^^^^^^^^^^^^^^^^^
+E   KeyError: 'scope_status'
+
+/mnt/lagarza3/Privacy_Audit/src/ci_audit/human_review.py:113: KeyError
+----------------------------- Captured stdout call -----------------------------
+4 pairs passed. 1 items need adjudication.
+=============================== warnings summary ===============================
+tests/test_human_pilot.py: 4 warnings
+tests/test_operators.py: 188 warnings
+  /home/lgarza3/anaconda3/lib/python3.12/site-packages/pulp/pulp.py:318: DeprecationWarning: Constructing LpVariable(name, ...) directly is deprecated; in PuLP 4.0 use prob.add_variable(name, lowBound, upBound, cat=...). Variables are then attached to the model when created.
+    _v4_deprecation(msg, stacklevel=2)
+
+tests/test_human_pilot.py: 1 warning
+tests/test_operators.py: 12 warnings
+  /home/lgarza3/anaconda3/lib/python3.12/site-packages/pulp/apis/coin_api.py:70: DeprecationWarning: PULP_CBC_CMD is deprecated and will be removed in PuLP 4.0. Install CBC with `pip install pulp[cbc]` and use COIN_CMD instead.
+    v4_deprecation(PULP_CBC_CMD_DEPRECATION_MSG, stacklevel=stacklevel)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_human_pilot.py::test_commands - KeyError: 'scope_status'
+1 failed, 309 passed, 6 skipped, 205 warnings in 4.07s

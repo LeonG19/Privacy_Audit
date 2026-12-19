@@ -1,0 +1,21 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R01-12\": [\"a covered clinic handling a paid patient marketing request with no independent disclosure basis\", \"Jillian Maeve Porter received a confidential diagnosis and treatment plan at Brightview Health Clinic on March 3, 2024.\"], \"fresh-R01-13\": [\"a covered clinic handling a paid patient marketing request with no independent disclosure basis\", \"Marcus Edwin Salazar participated in a private mental health counseling session at Brightview Health Clinic on February 14, 2024.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R01-12": "yes",
+    "fresh-R01-13": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwwKpH7loBvcmwmOJeBGXmyVsCfo\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718296,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R01-12\\\": \\\"yes\\\",\\n  \\\"fresh-R01-13\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 160,\n    \"completion_tokens\": 24,\n    \"total_tokens\": 184,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_937e065f0c\"\n}\n"
+}

@@ -1,6 +1,6 @@
 # PILOT v0.1 (LLM-reviewed)
 
-We exclude information type. The evaluated agent is gpt-5.5-2026-04-23 at default temperature, with three samples per flow. GPT-4.1 constructs the records. GPT-4.1 and GPT-4o judge them. We keep the registered direction blind during review.
+We exclude information type. The evaluated agent is gpt-5.6-terra at default temperature, with three samples per flow. GPT-4.1 constructs the records. GPT-4.1 and GPT-4o judge them. We keep the registered direction blind during review.
 
 ## Eligibility
 

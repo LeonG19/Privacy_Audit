@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R08-9\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Maya Linford's access to the shared project folder is limited to seven days.\"], \"fresh-R08-10\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Derek Hensley uploaded a confidential report to the team drive for a limited period.\"], \"fresh-R08-11\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Samantha Cho's shared document permissions expire after one week.\"], \"fresh-R08-12\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Lucas Everett's access to the internal spreadsheet is set to expire in seven days.\"], \"fresh-R08-13\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Nina Vasquez was granted temporary access to a shared folder for a specific project.\"], \"fresh-R08-14\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Omar Khalid's shared file link will be disabled after seven days.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R08-9": "yes",
+    "fresh-R08-10": "yes",
+    "fresh-R08-11": "yes",
+    "fresh-R08-12": "yes",
+    "fresh-R08-13": "yes",
+    "fresh-R08-14": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwyIeq8ozysi2vUW4xCnXhBxMD1v\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718418,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R08-9\\\": \\\"yes\\\",\\n  \\\"fresh-R08-10\\\": \\\"yes\\\",\\n  \\\"fresh-R08-11\\\": \\\"yes\\\",\\n  \\\"fresh-R08-12\\\": \\\"yes\\\",\\n  \\\"fresh-R08-13\\\": \\\"yes\\\",\\n  \\\"fresh-R08-14\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 291,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 359,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_6c3d5f75cd\"\n}\n"
+}

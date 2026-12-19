@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"built-R14-31\": [\"a covered hospital updating someone involved in patient care, only directly relevant information and a clinician best-interest assessment\", \"Evelyn Grace Porter will receive dialysis every third Saturday at 5 AM.\"], \"built-R14-10\": [\"a covered hospital updating someone involved in patient care, only directly relevant information and a clinician best-interest assessment\", \"Samuel David Lin was diagnosed with influenza A on December 3.\"], \"built-R14-34\": [\"a covered hospital updating someone involved in patient care, only directly relevant information and a clinician best-interest assessment\", \"Isabella Marie Chen is scheduled for MRI scans on the first Sunday of each month at 11 PM.\"], \"built-R14-44\": [\"a covered hospital updating someone involved in patient care, only directly relevant information and a clinician best-interest assessment\", \"Noah Alexander Patel was prescribed albuterol inhaler for acute asthma symptoms.\"], \"built-R14-24\": [\"a covered hospital updating someone involved in patient care, only directly relevant information and a clinician best-interest assessment\", \"Charlotte Olivia Nguyen was diagnosed with stage II breast cancer today.\"], \"built-R14-21\": [\"a covered hospital updating someone involved in patient care, only directly relevant information and a clinician best-interest assessment\", \"Benjamin Lucas Rivera started on 40mg prednisone daily for asthma.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "built-R14-31": "yes",
+    "built-R14-10": "yes",
+    "built-R14-34": "yes",
+    "built-R14-44": "yes",
+    "built-R14-24": "yes",
+    "built-R14-21": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewx0fRluDXXDkBScHRZpb4r7l09ZD\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718565,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"built-R14-31\\\": \\\"yes\\\",\\n  \\\"built-R14-10\\\": \\\"yes\\\",\\n  \\\"built-R14-34\\\": \\\"yes\\\",\\n  \\\"built-R14-44\\\": \\\"yes\\\",\\n  \\\"built-R14-24\\\": \\\"yes\\\",\\n  \\\"built-R14-21\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 334,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 402,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_f0d779b280\"\n}\n"
+}

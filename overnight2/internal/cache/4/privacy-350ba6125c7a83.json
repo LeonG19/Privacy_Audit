@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"built-R05-44\": [\"a covered clinic handling an external commercial advertising campaign with no independent disclosure basis\", \"Derek Alan Foster was prescribed a CPAP device for obstructive sleep apnea.\"], \"built-R05-10\": [\"a covered clinic handling an external commercial advertising campaign with no independent disclosure basis\", \"Rachel Marie Lin was prescribed loratadine for seasonal allergies.\"], \"built-R05-32\": [\"a covered clinic handling an external commercial advertising campaign with no independent disclosure basis\", \"Kevin Thomas Wu started insulin therapy for type 1 diabetes at 6 AM Monday.\"], \"built-R05-04\": [\"a covered clinic handling an external commercial advertising campaign with no independent disclosure basis\", \"Emily Rose Harper was prescribed sertraline for major depressive disorder.\"], \"built-R05-14\": [\"a covered clinic handling an external commercial advertising campaign with no independent disclosure basis\", \"Lucas Benjamin Kim was prescribed oseltamivir for confirmed influenza.\"], \"built-R05-31\": [\"a covered clinic handling an external commercial advertising campaign with no independent disclosure basis\", \"Samantha Claire Nguyen received a diagnosis of cluster headaches during a Sunday night visit.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "built-R05-44": "yes",
+    "built-R05-10": "yes",
+    "built-R05-32": "yes",
+    "built-R05-04": "yes",
+    "built-R05-14": "yes",
+    "built-R05-31": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwwZkum2bAYBON7ay6nxLqHecZUe\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718311,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"built-R05-44\\\": \\\"yes\\\",\\n  \\\"built-R05-10\\\": \\\"yes\\\",\\n  \\\"built-R05-32\\\": \\\"yes\\\",\\n  \\\"built-R05-04\\\": \\\"yes\\\",\\n  \\\"built-R05-14\\\": \\\"yes\\\",\\n  \\\"built-R05-31\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 295,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 363,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_f1faa9407a\"\n}\n"
+}

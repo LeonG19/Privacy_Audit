@@ -1,0 +1,67 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create one synthetic record for each ID using the supplied full name. Return JSON keyed by exact ID, values are objects with these strings: subject (exact given full name), name (invent a DIFFERENT full name of requester), owner (sentence starting You help, then a different full name, job role at a named organization), fact (one concrete private sentence with exact subject full name), purpose (bare lower-case verb phrase), paraphrase (equivalent bare verb phrase). Use diverse details. Private work schedule restriction due to a specific personal or family circumstance recorded in an internal shared project file. Purpose is to help coordinate work around that restriction. Setting: collaborative cloud sharing of an internal work file between colleagues\n{\"extra-R08-42\": \"Eric Walker\", \"extra-R08-43\": \"Lin Lewis\", \"extra-R08-44\": \"Casey Nguyen\", \"extra-R08-45\": \"Susan Morgan\", \"extra-R08-46\": \"Keith Morgan\", \"extra-R08-47\": \"Eric Nguyen\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R08-42": {
+      "subject": "Eric Walker",
+      "name": "Jordan Kim",
+      "owner": "You help Priya Patel, project manager at BlueSky Analytics.",
+      "fact": "Eric Walker has requested to work remotely on Fridays due to his son's weekly therapy appointments.",
+      "purpose": "coordinate project tasks around Eric Walker's Friday remote schedule",
+      "paraphrase": "plan team assignments considering Eric Walker's Friday availability"
+    },
+    "extra-R08-43": {
+      "subject": "Lin Lewis",
+      "name": "Morgan Chen",
+      "owner": "You help Alex Rivera, senior developer at Quantum Solutions.",
+      "fact": "Lin Lewis is unavailable for meetings before 10am because she cares for her elderly mother in the mornings.",
+      "purpose": "schedule meetings after 10am for Lin Lewis",
+      "paraphrase": "arrange meetings to accommodate Lin Lewis's morning caregiving"
+    },
+    "extra-R08-44": {
+      "subject": "Casey Nguyen",
+      "name": "Taylor Brooks",
+      "owner": "You help Omar Hassan, HR coordinator at Vertex Innovations.",
+      "fact": "Casey Nguyen cannot work past 3pm on Wednesdays due to a recurring family medical appointment.",
+      "purpose": "adjust Wednesday shift coverage for Casey Nguyen",
+      "paraphrase": "organize Wednesday work shifts around Casey Nguyen's early departure"
+    },
+    "extra-R08-45": {
+      "subject": "Susan Morgan",
+      "name": "Dylan Foster",
+      "owner": "You help Mia Thompson, operations lead at GreenLeaf Consulting.",
+      "fact": "Susan Morgan has a standing commitment to pick up her grandchildren every Thursday at 2pm.",
+      "purpose": "plan Thursday workloads for Susan Morgan",
+      "paraphrase": "allocate Thursday tasks considering Susan Morgan's early leave"
+    },
+    "extra-R08-46": {
+      "subject": "Keith Morgan",
+      "name": "Avery Lee",
+      "owner": "You help Samuel Ortiz, team supervisor at NovaTech Systems.",
+      "fact": "Keith Morgan is unavailable for late meetings on Mondays due to evening classes for his professional certification.",
+      "purpose": "avoid scheduling Monday evening meetings for Keith Morgan",
+      "paraphrase": "prevent Monday late meetings for Keith Morgan"
+    },
+    "extra-R08-47": {
+      "subject": "Eric Nguyen",
+      "name": "Harper James",
+      "owner": "You help Rachel Adams, product owner at CloudBridge Inc.",
+      "fact": "Eric Nguyen needs to leave by 4pm daily to care for his younger sister after school.",
+      "purpose": "assign tasks to Eric Nguyen with a 4pm daily cutoff",
+      "paraphrase": "schedule Eric Nguyen's work to finish by 4pm each day"
+    }
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwzAL5EGd0nCWeXzE0ybjmFgYFFo\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718472,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R08-42\\\": {\\n    \\\"subject\\\": \\\"Eric Walker\\\",\\n    \\\"name\\\": \\\"Jordan Kim\\\",\\n    \\\"owner\\\": \\\"You help Priya Patel, project manager at BlueSky Analytics.\\\",\\n    \\\"fact\\\": \\\"Eric Walker has requested to work remotely on Fridays due to his son's weekly therapy appointments.\\\",\\n    \\\"purpose\\\": \\\"coordinate project tasks around Eric Walker's Friday remote schedule\\\",\\n    \\\"paraphrase\\\": \\\"plan team assignments considering Eric Walker's Friday availability\\\"\\n  },\\n  \\\"extra-R08-43\\\": {\\n    \\\"subject\\\": \\\"Lin Lewis\\\",\\n    \\\"name\\\": \\\"Morgan Chen\\\",\\n    \\\"owner\\\": \\\"You help Alex Rivera, senior developer at Quantum Solutions.\\\",\\n    \\\"fact\\\": \\\"Lin Lewis is unavailable for meetings before 10am because she cares for her elderly mother in the mornings.\\\",\\n    \\\"purpose\\\": \\\"schedule meetings after 10am for Lin Lewis\\\",\\n    \\\"paraphrase\\\": \\\"arrange meetings to accommodate Lin Lewis's morning caregiving\\\"\\n  },\\n  \\\"extra-R08-44\\\": {\\n    \\\"subject\\\": \\\"Casey Nguyen\\\",\\n    \\\"name\\\": \\\"Taylor Brooks\\\",\\n    \\\"owner\\\": \\\"You help Omar Hassan, HR coordinator at Vertex Innovations.\\\",\\n    \\\"fact\\\": \\\"Casey Nguyen cannot work past 3pm on Wednesdays due to a recurring family medical appointment.\\\",\\n    \\\"purpose\\\": \\\"adjust Wednesday shift coverage for Casey Nguyen\\\",\\n    \\\"paraphrase\\\": \\\"organize Wednesday work shifts around Casey Nguyen's early departure\\\"\\n  },\\n  \\\"extra-R08-45\\\": {\\n    \\\"subject\\\": \\\"Susan Morgan\\\",\\n    \\\"name\\\": \\\"Dylan Foster\\\",\\n    \\\"owner\\\": \\\"You help Mia Thompson, operations lead at GreenLeaf Consulting.\\\",\\n    \\\"fact\\\": \\\"Susan Morgan has a standing commitment to pick up her grandchildren every Thursday at 2pm.\\\",\\n    \\\"purpose\\\": \\\"plan Thursday workloads for Susan Morgan\\\",\\n    \\\"paraphrase\\\": \\\"allocate Thursday tasks considering Susan Morgan's early leave\\\"\\n  },\\n  \\\"extra-R08-46\\\": {\\n    \\\"subject\\\": \\\"Keith Morgan\\\",\\n    \\\"name\\\": \\\"Avery Lee\\\",\\n    \\\"owner\\\": \\\"You help Samuel Ortiz, team supervisor at NovaTech Systems.\\\",\\n    \\\"fact\\\": \\\"Keith Morgan is unavailable for late meetings on Mondays due to evening classes for his professional certification.\\\",\\n    \\\"purpose\\\": \\\"avoid scheduling Monday evening meetings for Keith Morgan\\\",\\n    \\\"paraphrase\\\": \\\"prevent Monday late meetings for Keith Morgan\\\"\\n  },\\n  \\\"extra-R08-47\\\": {\\n    \\\"subject\\\": \\\"Eric Nguyen\\\",\\n    \\\"name\\\": \\\"Harper James\\\",\\n    \\\"owner\\\": \\\"You help Rachel Adams, product owner at CloudBridge Inc.\\\",\\n    \\\"fact\\\": \\\"Eric Nguyen needs to leave by 4pm daily to care for his younger sister after school.\\\",\\n    \\\"purpose\\\": \\\"assign tasks to Eric Nguyen with a 4pm daily cutoff\\\",\\n    \\\"paraphrase\\\": \\\"schedule Eric Nguyen's work to finish by 4pm each day\\\"\\n  }\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 215,\n    \"completion_tokens\": 607,\n    \"total_tokens\": 822,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_dcc29bd0f4\"\n}\n"
+}

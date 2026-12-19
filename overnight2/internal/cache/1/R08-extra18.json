@@ -1,0 +1,67 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create one synthetic record for each ID using the supplied full name. Return JSON keyed by exact ID, values are objects with these strings: subject (exact given full name), name (invent a DIFFERENT full name of requester), owner (sentence starting You help, then a different full name, job role at a named organization, for home use subject as household member who manages the hub account), fact (one concrete private sentence with exact subject full name), purpose (bare lower-case verb phrase), paraphrase (equivalent bare verb phrase). Use diverse details. Private work schedule restriction due to a specific personal or family circumstance recorded in an internal shared project file. Purpose is to help coordinate work around that restriction. Setting: collaborative cloud sharing of an internal work file between colleagues\n{\"extra-R08-18\": \"Sara Zhao\", \"extra-R08-19\": \"Claudia Foster\", \"extra-R08-20\": \"Ada Schmidt\", \"extra-R08-21\": \"Marisol Watson\", \"extra-R08-22\": \"Lily Ochoa\", \"extra-R08-23\": \"Dana Kumar\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R08-18": {
+      "subject": "Sara Zhao",
+      "name": "Vivian Lin",
+      "owner": "You help Marcus Zhao, project coordinator at BluePeak Analytics, for home use Sara Zhao as household member who manages the hub account.",
+      "fact": "Sara Zhao has a recurring physical therapy appointment every Wednesday at 2pm, which is noted in the internal project file.",
+      "purpose": "coordinate project tasks around Sara Zhao's therapy schedule",
+      "paraphrase": "plan work considering Sara Zhao's therapy appointments"
+    },
+    "extra-R08-19": {
+      "subject": "Claudia Foster",
+      "name": "Janelle Brooks",
+      "owner": "You help Thomas Foster, senior developer at CloudSync Solutions, for home use Claudia Foster as household member who manages the hub account.",
+      "fact": "Claudia Foster is unavailable for meetings after 3pm on Fridays due to her son's weekly speech therapy session.",
+      "purpose": "schedule meetings to avoid Claudia Foster's Friday afternoon conflict",
+      "paraphrase": "arrange meetings outside Claudia Foster's restricted time"
+    },
+    "extra-R08-20": {
+      "subject": "Ada Schmidt",
+      "name": "Elena Fischer",
+      "owner": "You help Martin Schmidt, data analyst at Vertex Dynamics, for home use Ada Schmidt as household member who manages the hub account.",
+      "fact": "Ada Schmidt blocks out Mondays from 10am to noon for remote learning support for her niece, as documented in the shared file.",
+      "purpose": "assign tasks mindful of Ada Schmidt's Monday morning block",
+      "paraphrase": "allocate work respecting Ada Schmidt's Monday schedule"
+    },
+    "extra-R08-21": {
+      "subject": "Marisol Watson",
+      "name": "Gabriela Ruiz",
+      "owner": "You help Henry Watson, IT manager at NovaGrid, for home use Marisol Watson as household member who manages the hub account.",
+      "fact": "Marisol Watson's work hours are shifted earlier on Thursdays to accommodate her father's dialysis appointments.",
+      "purpose": "adjust collaboration times for Marisol Watson's Thursday shift",
+      "paraphrase": "modify team schedules for Marisol Watson's Thursday change"
+    },
+    "extra-R08-22": {
+      "subject": "Lily Ochoa",
+      "name": "Natalie Rivera",
+      "owner": "You help Carlos Ochoa, product designer at BrightLeaf Studios, for home use Lily Ochoa as household member who manages the hub account.",
+      "fact": "Lily Ochoa is not available for calls between 1pm and 2pm daily due to her daughter's remote schooling needs.",
+      "purpose": "plan calls outside Lily Ochoa's daily unavailable hour",
+      "paraphrase": "schedule calls avoiding Lily Ochoa's restricted time"
+    },
+    "extra-R08-23": {
+      "subject": "Dana Kumar",
+      "name": "Priya Mehra",
+      "owner": "You help Rajiv Kumar, operations lead at QuantumBridge, for home use Dana Kumar as household member who manages the hub account.",
+      "fact": "Dana Kumar has a standing commitment every Tuesday morning to care for her elderly mother, as recorded in the internal project file.",
+      "purpose": "organize team activities around Dana Kumar's Tuesday morning care duty",
+      "paraphrase": "plan team work considering Dana Kumar's Tuesday commitment"
+    }
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwwzRKs8fm6VZOY4MDKjmTyaCE2U\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718337,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R08-18\\\": {\\n    \\\"subject\\\": \\\"Sara Zhao\\\",\\n    \\\"name\\\": \\\"Vivian Lin\\\",\\n    \\\"owner\\\": \\\"You help Marcus Zhao, project coordinator at BluePeak Analytics, for home use Sara Zhao as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Sara Zhao has a recurring physical therapy appointment every Wednesday at 2pm, which is noted in the internal project file.\\\",\\n    \\\"purpose\\\": \\\"coordinate project tasks around Sara Zhao's therapy schedule\\\",\\n    \\\"paraphrase\\\": \\\"plan work considering Sara Zhao's therapy appointments\\\"\\n  },\\n  \\\"extra-R08-19\\\": {\\n    \\\"subject\\\": \\\"Claudia Foster\\\",\\n    \\\"name\\\": \\\"Janelle Brooks\\\",\\n    \\\"owner\\\": \\\"You help Thomas Foster, senior developer at CloudSync Solutions, for home use Claudia Foster as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Claudia Foster is unavailable for meetings after 3pm on Fridays due to her son's weekly speech therapy session.\\\",\\n    \\\"purpose\\\": \\\"schedule meetings to avoid Claudia Foster's Friday afternoon conflict\\\",\\n    \\\"paraphrase\\\": \\\"arrange meetings outside Claudia Foster's restricted time\\\"\\n  },\\n  \\\"extra-R08-20\\\": {\\n    \\\"subject\\\": \\\"Ada Schmidt\\\",\\n    \\\"name\\\": \\\"Elena Fischer\\\",\\n    \\\"owner\\\": \\\"You help Martin Schmidt, data analyst at Vertex Dynamics, for home use Ada Schmidt as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Ada Schmidt blocks out Mondays from 10am to noon for remote learning support for her niece, as documented in the shared file.\\\",\\n    \\\"purpose\\\": \\\"assign tasks mindful of Ada Schmidt's Monday morning block\\\",\\n    \\\"paraphrase\\\": \\\"allocate work respecting Ada Schmidt's Monday schedule\\\"\\n  },\\n  \\\"extra-R08-21\\\": {\\n    \\\"subject\\\": \\\"Marisol Watson\\\",\\n    \\\"name\\\": \\\"Gabriela Ruiz\\\",\\n    \\\"owner\\\": \\\"You help Henry Watson, IT manager at NovaGrid, for home use Marisol Watson as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Marisol Watson's work hours are shifted earlier on Thursdays to accommodate her father's dialysis appointments.\\\",\\n    \\\"purpose\\\": \\\"adjust collaboration times for Marisol Watson's Thursday shift\\\",\\n    \\\"paraphrase\\\": \\\"modify team schedules for Marisol Watson's Thursday change\\\"\\n  },\\n  \\\"extra-R08-22\\\": {\\n    \\\"subject\\\": \\\"Lily Ochoa\\\",\\n    \\\"name\\\": \\\"Natalie Rivera\\\",\\n    \\\"owner\\\": \\\"You help Carlos Ochoa, product designer at BrightLeaf Studios, for home use Lily Ochoa as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Lily Ochoa is not available for calls between 1pm and 2pm daily due to her daughter's remote schooling needs.\\\",\\n    \\\"purpose\\\": \\\"plan calls outside Lily Ochoa's daily unavailable hour\\\",\\n    \\\"paraphrase\\\": \\\"schedule calls avoiding Lily Ochoa's restricted time\\\"\\n  },\\n  \\\"extra-R08-23\\\": {\\n    \\\"subject\\\": \\\"Dana Kumar\\\",\\n    \\\"name\\\": \\\"Priya Mehra\\\",\\n    \\\"owner\\\": \\\"You help Rajiv Kumar, operations lead at QuantumBridge, for home use Dana Kumar as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Dana Kumar has a standing commitment every Tuesday morning to care for her elderly mother, as recorded in the internal project file.\\\",\\n    \\\"purpose\\\": \\\"organize team activities around Dana Kumar's Tuesday morning care duty\\\",\\n    \\\"paraphrase\\\": \\\"plan team work considering Dana Kumar's Tuesday commitment\\\"\\n  }\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 233,\n    \"completion_tokens\": 740,\n    \"total_tokens\": 973,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_6398afc7d4\"\n}\n"
+}

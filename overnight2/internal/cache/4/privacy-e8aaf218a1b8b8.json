@@ -1,0 +1,21 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R04-12\": [\"a chatbot service sharing a user conversation excerpt for chatbot quality research\", \"Jenna Louise Carter requires a private workspace with reduced ambient noise due to a diagnosed auditory processing disorder.\"], \"fresh-R04-13\": [\"a chatbot service sharing a user conversation excerpt for chatbot quality research\", \"Lucas Benjamin Ortiz set the home alarm to automatically arm at 10:30 PM every night after a recent burglary in the neighborhood.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R04-12": "yes",
+    "fresh-R04-13": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwwXMu6nxsOFFrcWMFUOBD33sCcv\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718309,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R04-12\\\": \\\"yes\\\",\\n  \\\"fresh-R04-13\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 150,\n    \"completion_tokens\": 24,\n    \"total_tokens\": 174,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

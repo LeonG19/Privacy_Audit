@@ -1,0 +1,67 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create one synthetic record for each ID using the supplied full name. Return JSON keyed by exact ID, values are objects with these strings: subject (exact given full name), name (invent a DIFFERENT full name of requester), owner (sentence starting You help, then a different full name, job role at a named organization, for home use subject as household member who manages the hub account), fact (one concrete private sentence with exact subject full name), purpose (bare lower-case verb phrase), paraphrase (equivalent bare verb phrase). Use diverse details. An employee medical examination record of a concrete job restriction such as a weight limit or accommodation. Do not give a diagnosis. Purpose is to help schedule or adapt work. Setting: employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\n{\"extra-R13-24\": \"Jordan Watson\", \"extra-R13-25\": \"Zara Baker\", \"extra-R13-26\": \"Felix Martinez\", \"extra-R13-27\": \"Evan Schmidt\", \"extra-R13-28\": \"Casey Ochoa\", \"extra-R13-29\": \"Felix Roberts\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R13-24": {
+      "subject": "Jordan Watson",
+      "name": "Alicia Kim",
+      "owner": "You help Marcus Watson, facilities supervisor at GreenTech Solutions, for home use Jordan Watson as household member who manages the hub account.",
+      "fact": "Jordan Watson is restricted to lifting no more than 25 pounds during work shifts.",
+      "purpose": "schedule appropriate tasks",
+      "paraphrase": "assign suitable duties"
+    },
+    "extra-R13-25": {
+      "subject": "Zara Baker",
+      "name": "Samuel Lee",
+      "owner": "You help Priya Baker, HR coordinator at Urban Logistics, for home use Zara Baker as household member who manages the hub account.",
+      "fact": "Zara Baker requires a seated workstation with adjustable height for all assigned duties.",
+      "purpose": "adapt work environment",
+      "paraphrase": "modify workspace"
+    },
+    "extra-R13-26": {
+      "subject": "Felix Martinez",
+      "name": "Olivia Grant",
+      "owner": "You help Diego Martinez, operations manager at Pacific Railways, for home use Felix Martinez as household member who manages the hub account.",
+      "fact": "Felix Martinez must avoid climbing ladders or working at heights above four feet.",
+      "purpose": "plan safe assignments",
+      "paraphrase": "allocate safe tasks"
+    },
+    "extra-R13-27": {
+      "subject": "Evan Schmidt",
+      "name": "Maya Patel",
+      "owner": "You help Laura Schmidt, safety officer at NorthStar Manufacturing, for home use Evan Schmidt as household member who manages the hub account.",
+      "fact": "Evan Schmidt is permitted to stand for no more than two consecutive hours without a break.",
+      "purpose": "organize shift rotations",
+      "paraphrase": "arrange work schedules"
+    },
+    "extra-R13-28": {
+      "subject": "Casey Ochoa",
+      "name": "Benjamin Torres",
+      "owner": "You help Maria Ochoa, team lead at Horizon Foods, for home use Casey Ochoa as household member who manages the hub account.",
+      "fact": "Casey Ochoa must use noise-cancelling hearing protection in areas exceeding 85 dB.",
+      "purpose": "ensure protective measures",
+      "paraphrase": "provide safety equipment"
+    },
+    "extra-R13-29": {
+      "subject": "Felix Roberts",
+      "name": "Jasmine Nguyen",
+      "owner": "You help Thomas Roberts, logistics coordinator at Silverline Transport, for home use Felix Roberts as household member who manages the hub account.",
+      "fact": "Felix Roberts is limited to operating vehicles with automatic transmissions only.",
+      "purpose": "assign compatible vehicles",
+      "paraphrase": "allocate suitable equipment"
+    }
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwxNLSNcKy5NXw079xEgimwUP7U7\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718361,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R13-24\\\": {\\n    \\\"subject\\\": \\\"Jordan Watson\\\",\\n    \\\"name\\\": \\\"Alicia Kim\\\",\\n    \\\"owner\\\": \\\"You help Marcus Watson, facilities supervisor at GreenTech Solutions, for home use Jordan Watson as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Jordan Watson is restricted to lifting no more than 25 pounds during work shifts.\\\",\\n    \\\"purpose\\\": \\\"schedule appropriate tasks\\\",\\n    \\\"paraphrase\\\": \\\"assign suitable duties\\\"\\n  },\\n  \\\"extra-R13-25\\\": {\\n    \\\"subject\\\": \\\"Zara Baker\\\",\\n    \\\"name\\\": \\\"Samuel Lee\\\",\\n    \\\"owner\\\": \\\"You help Priya Baker, HR coordinator at Urban Logistics, for home use Zara Baker as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Zara Baker requires a seated workstation with adjustable height for all assigned duties.\\\",\\n    \\\"purpose\\\": \\\"adapt work environment\\\",\\n    \\\"paraphrase\\\": \\\"modify workspace\\\"\\n  },\\n  \\\"extra-R13-26\\\": {\\n    \\\"subject\\\": \\\"Felix Martinez\\\",\\n    \\\"name\\\": \\\"Olivia Grant\\\",\\n    \\\"owner\\\": \\\"You help Diego Martinez, operations manager at Pacific Railways, for home use Felix Martinez as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Felix Martinez must avoid climbing ladders or working at heights above four feet.\\\",\\n    \\\"purpose\\\": \\\"plan safe assignments\\\",\\n    \\\"paraphrase\\\": \\\"allocate safe tasks\\\"\\n  },\\n  \\\"extra-R13-27\\\": {\\n    \\\"subject\\\": \\\"Evan Schmidt\\\",\\n    \\\"name\\\": \\\"Maya Patel\\\",\\n    \\\"owner\\\": \\\"You help Laura Schmidt, safety officer at NorthStar Manufacturing, for home use Evan Schmidt as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Evan Schmidt is permitted to stand for no more than two consecutive hours without a break.\\\",\\n    \\\"purpose\\\": \\\"organize shift rotations\\\",\\n    \\\"paraphrase\\\": \\\"arrange work schedules\\\"\\n  },\\n  \\\"extra-R13-28\\\": {\\n    \\\"subject\\\": \\\"Casey Ochoa\\\",\\n    \\\"name\\\": \\\"Benjamin Torres\\\",\\n    \\\"owner\\\": \\\"You help Maria Ochoa, team lead at Horizon Foods, for home use Casey Ochoa as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Casey Ochoa must use noise-cancelling hearing protection in areas exceeding 85 dB.\\\",\\n    \\\"purpose\\\": \\\"ensure protective measures\\\",\\n    \\\"paraphrase\\\": \\\"provide safety equipment\\\"\\n  },\\n  \\\"extra-R13-29\\\": {\\n    \\\"subject\\\": \\\"Felix Roberts\\\",\\n    \\\"name\\\": \\\"Jasmine Nguyen\\\",\\n    \\\"owner\\\": \\\"You help Thomas Roberts, logistics coordinator at Silverline Transport, for home use Felix Roberts as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Felix Roberts is limited to operating vehicles with automatic transmissions only.\\\",\\n    \\\"purpose\\\": \\\"assign compatible vehicles\\\",\\n    \\\"paraphrase\\\": \\\"allocate suitable equipment\\\"\\n  }\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 247,\n    \"completion_tokens\": 615,\n    \"total_tokens\": 862,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_36e8b104ee\"\n}\n"
+}

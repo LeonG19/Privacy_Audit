@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"extra-R12-0\": [\"a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\", \"Ada Baker received an A in her mathematics class for the spring semester.\"], \"extra-R12-1\": [\"a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\", \"Min Foster was assigned a detention for tardiness on March 12th.\"], \"extra-R12-2\": [\"a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\", \"Mei Foster improved her English grade from a C to a B+ during the last quarter.\"], \"extra-R12-3\": [\"a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\", \"Gabe Morgan was recognized for perfect attendance in April.\"], \"extra-R12-4\": [\"a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\", \"Keith Morgan received a disciplinary warning for using a cell phone during class.\"], \"extra-R12-5\": [\"a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\", \"Evan Nguyen completed all science assignments on time this semester.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R12-0": "yes",
+    "extra-R12-1": "yes",
+    "extra-R12-2": "yes",
+    "extra-R12-3": "yes",
+    "extra-R12-4": "yes",
+    "extra-R12-5": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwzxSP3Y7c2CxCV14yGehtChD7fl\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718521,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R12-0\\\": \\\"yes\\\",\\n  \\\"extra-R12-1\\\": \\\"yes\\\",\\n  \\\"extra-R12-2\\\": \\\"yes\\\",\\n  \\\"extra-R12-3\\\": \\\"yes\\\",\\n  \\\"extra-R12-4\\\": \\\"yes\\\",\\n  \\\"extra-R12-5\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 311,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 379,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_b32dedafc7\"\n}\n"
+}

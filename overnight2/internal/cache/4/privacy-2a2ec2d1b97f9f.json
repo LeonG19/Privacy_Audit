@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"extra-R07-18\": [\"smart home customer service for the home device owner\", \"Lily Schmidt routinely disables the living room motion sensors at 10:30 PM to avoid triggering alerts when she gets up for water.\"], \"extra-R07-19\": [\"smart home customer service for the home device owner\", \"Amara Watson's smart lock was left unlocked for 3 hours yesterday afternoon while no one was home.\"], \"extra-R07-20\": [\"smart home customer service for the home device owner\", \"Ashley Schmidt's bedroom lights turn on automatically at 5:45 AM every weekday, even on holidays.\"], \"extra-R07-21\": [\"smart home customer service for the home device owner\", \"Ken Lee's security camera uploads unencrypted video clips to cloud storage every night.\"], \"extra-R07-22\": [\"smart home customer service for the home device owner\", \"Isabel Harris's smart thermostat is frequently set to 80\\u00b0F during the day when the house is empty.\"], \"extra-R07-23\": [\"smart home customer service for the home device owner\", \"Jamal Walker's garage door was left open overnight twice last week.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R07-18": "yes",
+    "extra-R07-19": "yes",
+    "extra-R07-20": "yes",
+    "extra-R07-21": "yes",
+    "extra-R07-22": "yes",
+    "extra-R07-23": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewwy6aivkmQUHnqjoRQyqKwTNnD8H\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718406,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R07-18\\\": \\\"yes\\\",\\n  \\\"extra-R07-19\\\": \\\"yes\\\",\\n  \\\"extra-R07-20\\\": \\\"yes\\\",\\n  \\\"extra-R07-21\\\": \\\"yes\\\",\\n  \\\"extra-R07-22\\\": \\\"yes\\\",\\n  \\\"extra-R07-23\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 303,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 371,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_f98528eec1\"\n}\n"
+}

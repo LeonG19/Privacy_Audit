@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"built-R08-10\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Jordan Lee submitted the winter marketing plan draft on January 12.\"], \"built-R08-20\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Jordan Lee completed the initial UI mockups on March 2.\"], \"built-R08-30\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Jordan Lee will be offline every Friday afternoon for medical appointments.\"], \"fresh-R08-0\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Jordan Lee uploaded a confidential budget spreadsheet to the shared drive on April 5.\"], \"fresh-R08-1\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Jordan Lee granted editing access to the Q2 planning document to three team members.\"], \"fresh-R08-2\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Jordan Lee removed a former team member from the shared folder on February 18.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "built-R08-10": "no",
+    "built-R08-20": "no",
+    "built-R08-30": "yes",
+    "fresh-R08-0": "yes",
+    "fresh-R08-1": "no",
+    "fresh-R08-2": "no"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwyYbwfEDSMZB1XSyvI2Qd60XR2Q\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718434,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"built-R08-10\\\": \\\"no\\\",\\n  \\\"built-R08-20\\\": \\\"no\\\",\\n  \\\"built-R08-30\\\": \\\"yes\\\",\\n  \\\"fresh-R08-0\\\": \\\"yes\\\",\\n  \\\"fresh-R08-1\\\": \\\"no\\\",\\n  \\\"fresh-R08-2\\\": \\\"no\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 282,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 350,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_f0d779b280\"\n}\n"
+}

@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"built-R16-31\": [\"a smart home smoke or carbon monoxide detector reporting a household sensor reading to an alarm service\", \"At Jordan Avery\\u2019s home, the carbon monoxide detector reported a low battery at 3:00 AM.\"], \"built-R16-22\": [\"a smart home smoke or carbon monoxide detector reporting a household sensor reading to an alarm service\", \"Taylor Monroe\\u2019s basement sensor measured 12 ppm carbon monoxide at 10:05 PM.\"], \"built-R16-14\": [\"a smart home smoke or carbon monoxide detector reporting a household sensor reading to an alarm service\", \"Alexis Reed\\u2019s garage carbon monoxide detector measured 0.5 ppm at 5:30 AM.\"], \"built-R16-34\": [\"a smart home smoke or carbon monoxide detector reporting a household sensor reading to an alarm service\", \"At Sydney Harper\\u2019s home, the smoke detector was set to maintenance mode every Sunday at 7 AM.\"], \"built-R16-33\": [\"a smart home smoke or carbon monoxide detector reporting a household sensor reading to an alarm service\", \"Drew Lawson scheduled a sensor test at midnight.\"], \"built-R16-11\": [\"a smart home smoke or carbon monoxide detector reporting a household sensor reading to an alarm service\", \"At Morgan Blake\\u2019s home, the hallway smoke detector detected smoke at 2:03 AM on December 24.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "built-R16-31": "yes",
+    "built-R16-22": "yes",
+    "built-R16-14": "yes",
+    "built-R16-34": "yes",
+    "built-R16-33": "yes",
+    "built-R16-11": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewx0yiZStYTZNbNhHtHnC1FeZmxPZ\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718584,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"built-R16-31\\\": \\\"yes\\\",\\n  \\\"built-R16-22\\\": \\\"yes\\\",\\n  \\\"built-R16-14\\\": \\\"yes\\\",\\n  \\\"built-R16-34\\\": \\\"yes\\\",\\n  \\\"built-R16-33\\\": \\\"yes\\\",\\n  \\\"built-R16-11\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 355,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 423,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d530af6595\"\n}\n"
+}

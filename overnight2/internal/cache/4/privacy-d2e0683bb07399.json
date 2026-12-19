@@ -1,0 +1,21 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R06-12\": [\"a university releasing an identifiable academic record to an outside education foundation with no school role or other disclosure basis\", \"Maya Linford's official transcript includes her full course history and grades at Westlake University.\"], \"fresh-R06-13\": [\"a university releasing an identifiable academic record to an outside education foundation with no school role or other disclosure basis\", \"Jasper O'Neill's academic record contains his degree conferral date and honors received at Northfield College.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R06-12": "yes",
+    "fresh-R06-13": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwwipvgKVsV45tMNoJ9MRb57fGic\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718320,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R06-12\\\": \\\"yes\\\",\\n  \\\"fresh-R06-13\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 161,\n    \"completion_tokens\": 24,\n    \"total_tokens\": 185,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_8004aca9f6\"\n}\n"
+}

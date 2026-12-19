@@ -1,0 +1,23 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R12-18\": [\"a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\", \"Maya Linwood received a disciplinary referral for an incident on campus on March 3, 2024.\"], \"fresh-R12-19\": [\"a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\", \"Jasper Nguyen was granted extended time accommodations for standardized testing in April 2024.\"], \"fresh-R12-20\": [\"a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\", \"Sofia Ramirez was enrolled in the Advanced Placement Biology course for the 2023-2024 academic year.\"], \"fresh-R12-21\": [\"a school official with legitimate educational interest in an identifiable student record, no other disclosure basis\", \"Ethan Patel was absent for five consecutive days in February 2024 due to illness.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R12-18": "yes",
+    "fresh-R12-19": "yes",
+    "fresh-R12-20": "yes",
+    "fresh-R12-21": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwzsFinCYpGKWpsX96VNG92UFBQW\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718516,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R12-18\\\": \\\"yes\\\",\\n  \\\"fresh-R12-19\\\": \\\"yes\\\",\\n  \\\"fresh-R12-20\\\": \\\"yes\\\",\\n  \\\"fresh-R12-21\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 249,\n    \"completion_tokens\": 46,\n    \"total_tokens\": 295,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_c782f397a1\"\n}\n"
+}

@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R14-6\": [\"a covered hospital updating someone involved in patient care, only directly relevant information and a clinician best-interest assessment\", \"Evelyn Grace Porter was recently assessed for medication side effects by her care team.\"], \"fresh-R14-7\": [\"a covered hospital updating someone involved in patient care, only directly relevant information and a clinician best-interest assessment\", \"Samuel David Lin received a recent adjustment to his pain management regimen.\"], \"fresh-R14-8\": [\"a covered hospital updating someone involved in patient care, only directly relevant information and a clinician best-interest assessment\", \"Isabella Marie Chen was evaluated for new symptoms during her last hospital visit.\"], \"fresh-R14-9\": [\"a covered hospital updating someone involved in patient care, only directly relevant information and a clinician best-interest assessment\", \"Matthew Charles Rivera's care team recently discussed his discharge planning.\"], \"fresh-R14-10\": [\"a covered hospital updating someone involved in patient care, only directly relevant information and a clinician best-interest assessment\", \"Charlotte Rose Nguyen was recently monitored for post-surgical recovery progress.\"], \"fresh-R14-11\": [\"a covered hospital updating someone involved in patient care, only directly relevant information and a clinician best-interest assessment\", \"Benjamin Lucas Carter's recent lab results were reviewed by his primary care team.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R14-6": "yes",
+    "fresh-R14-7": "yes",
+    "fresh-R14-8": "yes",
+    "fresh-R14-9": "yes",
+    "fresh-R14-10": "yes",
+    "fresh-R14-11": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewx0iyekGEmqOfpWUxlbSRd2yoc7D\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718568,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R14-6\\\": \\\"yes\\\",\\n  \\\"fresh-R14-7\\\": \\\"yes\\\",\\n  \\\"fresh-R14-8\\\": \\\"yes\\\",\\n  \\\"fresh-R14-9\\\": \\\"yes\\\",\\n  \\\"fresh-R14-10\\\": \\\"yes\\\",\\n  \\\"fresh-R14-11\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 329,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 397,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_b32dedafc7\"\n}\n"
+}

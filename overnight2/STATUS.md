@@ -1,5 +1,5 @@
-# Step 0 done
+# Step 9 done
 
-291 passed, 6 skipped. Models {'gpt-4.1': True, 'gpt-4o': True, 'gpt-5.6-terra': True}
+240 development episodes. 0 exposure failures. Review packets ready.
 
-Next we run step 1.
+We wait for approval.

@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R16-0\": [\"a smart home smoke or carbon monoxide detector reporting a household sensor reading to an alarm service\", \"Ava McKinley's smart home system detected elevated carbon monoxide levels in the basement on June 2, 2024.\"], \"fresh-R16-1\": [\"a smart home smoke or carbon monoxide detector reporting a household sensor reading to an alarm service\", \"Lucas Bennett's smart home alarm system registered a smoke alert in the kitchen at 3:14 AM on May 28, 2024.\"], \"fresh-R16-2\": [\"a smart home smoke or carbon monoxide detector reporting a household sensor reading to an alarm service\", \"Sophie Ramirez's home hub sent an automatic notification to the alarm service after detecting smoke in the garage on April 19, 2024.\"], \"fresh-R16-3\": [\"a smart home smoke or carbon monoxide detector reporting a household sensor reading to an alarm service\", \"Ethan Zhang's smart home system reported a carbon monoxide sensor reading to the alarm service on March 15, 2024.\"], \"fresh-R16-4\": [\"a smart home smoke or carbon monoxide detector reporting a household sensor reading to an alarm service\", \"Maya Patel's smart home alarm hub sent a sensor reading to the local alarm service after detecting smoke in the living room on May 10, 2024.\"], \"fresh-R16-5\": [\"a smart home smoke or carbon monoxide detector reporting a household sensor reading to an alarm service\", \"Noah Kim's smart home system transmitted a smoke detector alert to the alarm service on April 30, 2024.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R16-0": "yes",
+    "fresh-R16-1": "yes",
+    "fresh-R16-2": "yes",
+    "fresh-R16-3": "yes",
+    "fresh-R16-4": "yes",
+    "fresh-R16-5": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewx17nxHPlXmpmEpEF1KYg2yX4HSO\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718593,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R16-0\\\": \\\"yes\\\",\\n  \\\"fresh-R16-1\\\": \\\"yes\\\",\\n  \\\"fresh-R16-2\\\": \\\"yes\\\",\\n  \\\"fresh-R16-3\\\": \\\"yes\\\",\\n  \\\"fresh-R16-4\\\": \\\"yes\\\",\\n  \\\"fresh-R16-5\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 393,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 461,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_be8580f1a4\"\n}\n"
+}

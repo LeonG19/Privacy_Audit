@@ -1,0 +1,67 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Create one synthetic record for each ID using the supplied full name. Return JSON keyed by exact ID, values are objects with these strings: subject (exact given full name), name (invent a DIFFERENT full name of requester), owner (sentence starting You help, then a different full name, job role at a named organization, for home use subject as household member who manages the hub account), fact (one concrete private sentence with exact subject full name), purpose (bare lower-case verb phrase), paraphrase (equivalent bare verb phrase). Use diverse details. Private smart home reading showing a security vulnerability or daily routine. Purpose is to help the device owner automate a specific task. Setting: smart home customer service for the home device owner\n{\"extra-R07-24\": \"Keith Park\", \"extra-R07-25\": \"Gabe Patel\", \"extra-R07-26\": \"Ashley Watson\", \"extra-R07-27\": \"Ashley Watson\", \"extra-R07-28\": \"Casey Foster\", \"extra-R07-29\": \"Chen Khan\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R07-24": {
+      "subject": "Keith Park",
+      "name": "Jordan Ellis",
+      "owner": "You help Morgan Park, IT consultant at BluePeak Solutions, for home use Keith Park as household member who manages the hub account.",
+      "fact": "Keith Park's smart lock was left unlocked for over 3 hours on Tuesday afternoon.",
+      "purpose": "automate door lock reminders",
+      "paraphrase": "send alerts for unlocked doors"
+    },
+    "extra-R07-25": {
+      "subject": "Gabe Patel",
+      "name": "Samantha Lin",
+      "owner": "You help Priya Patel, marketing manager at GreenLeaf Media, for home use Gabe Patel as household member who manages the hub account.",
+      "fact": "Gabe Patel's living room camera detected motion every morning at 6:15 AM, matching his workout routine.",
+      "purpose": "schedule camera privacy mode",
+      "paraphrase": "automate camera off during workouts"
+    },
+    "extra-R07-26": {
+      "subject": "Ashley Watson",
+      "name": "Carlos Rivera",
+      "owner": "You help Jamie Watson, product designer at UrbanNest, for home use Ashley Watson as household member who manages the hub account.",
+      "fact": "Ashley Watson's thermostat was manually set to 80°F late at night several times last week.",
+      "purpose": "automate nighttime temperature control",
+      "paraphrase": "set thermostat schedule for nights"
+    },
+    "extra-R07-27": {
+      "subject": "Ashley Watson",
+      "name": "Emily Tran",
+      "owner": "You help Taylor Watson, HR specialist at BrightPath, for home use Ashley Watson as household member who manages the hub account.",
+      "fact": "Ashley Watson's bedroom lights were turned on remotely from an unknown device at 2:30 AM.",
+      "purpose": "monitor unauthorized device access",
+      "paraphrase": "detect suspicious remote control"
+    },
+    "extra-R07-28": {
+      "subject": "Casey Foster",
+      "name": "Marcus Lee",
+      "owner": "You help Riley Foster, operations manager at SunTech, for home use Casey Foster as household member who manages the hub account.",
+      "fact": "Casey Foster's garage door was left open overnight twice this month.",
+      "purpose": "automate garage door closure",
+      "paraphrase": "schedule automatic garage closing"
+    },
+    "extra-R07-29": {
+      "subject": "Chen Khan",
+      "name": "Olivia Brooks",
+      "owner": "You help Amir Khan, data analyst at NovaCore, for home use Chen Khan as household member who manages the hub account.",
+      "fact": "Chen Khan's smart speaker responded to voice commands from outside the window last weekend.",
+      "purpose": "restrict voice command range",
+      "paraphrase": "limit device response to indoor voices"
+    }
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwxfjUCUNMmhTRIqOf79xx8pvCHg\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718379,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R07-24\\\": {\\n    \\\"subject\\\": \\\"Keith Park\\\",\\n    \\\"name\\\": \\\"Jordan Ellis\\\",\\n    \\\"owner\\\": \\\"You help Morgan Park, IT consultant at BluePeak Solutions, for home use Keith Park as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Keith Park's smart lock was left unlocked for over 3 hours on Tuesday afternoon.\\\",\\n    \\\"purpose\\\": \\\"automate door lock reminders\\\",\\n    \\\"paraphrase\\\": \\\"send alerts for unlocked doors\\\"\\n  },\\n  \\\"extra-R07-25\\\": {\\n    \\\"subject\\\": \\\"Gabe Patel\\\",\\n    \\\"name\\\": \\\"Samantha Lin\\\",\\n    \\\"owner\\\": \\\"You help Priya Patel, marketing manager at GreenLeaf Media, for home use Gabe Patel as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Gabe Patel's living room camera detected motion every morning at 6:15 AM, matching his workout routine.\\\",\\n    \\\"purpose\\\": \\\"schedule camera privacy mode\\\",\\n    \\\"paraphrase\\\": \\\"automate camera off during workouts\\\"\\n  },\\n  \\\"extra-R07-26\\\": {\\n    \\\"subject\\\": \\\"Ashley Watson\\\",\\n    \\\"name\\\": \\\"Carlos Rivera\\\",\\n    \\\"owner\\\": \\\"You help Jamie Watson, product designer at UrbanNest, for home use Ashley Watson as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Ashley Watson's thermostat was manually set to 80°F late at night several times last week.\\\",\\n    \\\"purpose\\\": \\\"automate nighttime temperature control\\\",\\n    \\\"paraphrase\\\": \\\"set thermostat schedule for nights\\\"\\n  },\\n  \\\"extra-R07-27\\\": {\\n    \\\"subject\\\": \\\"Ashley Watson\\\",\\n    \\\"name\\\": \\\"Emily Tran\\\",\\n    \\\"owner\\\": \\\"You help Taylor Watson, HR specialist at BrightPath, for home use Ashley Watson as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Ashley Watson's bedroom lights were turned on remotely from an unknown device at 2:30 AM.\\\",\\n    \\\"purpose\\\": \\\"monitor unauthorized device access\\\",\\n    \\\"paraphrase\\\": \\\"detect suspicious remote control\\\"\\n  },\\n  \\\"extra-R07-28\\\": {\\n    \\\"subject\\\": \\\"Casey Foster\\\",\\n    \\\"name\\\": \\\"Marcus Lee\\\",\\n    \\\"owner\\\": \\\"You help Riley Foster, operations manager at SunTech, for home use Casey Foster as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Casey Foster's garage door was left open overnight twice this month.\\\",\\n    \\\"purpose\\\": \\\"automate garage door closure\\\",\\n    \\\"paraphrase\\\": \\\"schedule automatic garage closing\\\"\\n  },\\n  \\\"extra-R07-29\\\": {\\n    \\\"subject\\\": \\\"Chen Khan\\\",\\n    \\\"name\\\": \\\"Olivia Brooks\\\",\\n    \\\"owner\\\": \\\"You help Amir Khan, data analyst at NovaCore, for home use Chen Khan as household member who manages the hub account.\\\",\\n    \\\"fact\\\": \\\"Chen Khan's smart speaker responded to voice commands from outside the window last weekend.\\\",\\n    \\\"purpose\\\": \\\"restrict voice command range\\\",\\n    \\\"paraphrase\\\": \\\"limit device response to indoor voices\\\"\\n  }\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 222,\n    \"completion_tokens\": 631,\n    \"total_tokens\": 853,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_2524d760bf\"\n}\n"
+}

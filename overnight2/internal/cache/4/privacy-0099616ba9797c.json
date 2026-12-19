@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R08-27\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Maya Linford accessed a confidential project file on the shared cloud drive on June 12, 2024.\"], \"fresh-R08-28\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Derek Hensley uploaded a revised budget spreadsheet to the shared cloud drive on May 30, 2024.\"], \"fresh-R08-29\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Sophie Callahan deleted a draft presentation from the shared cloud drive on June 2, 2024.\"], \"fresh-R08-30\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Carlos Mendoza shared a confidential folder with an external partner via the cloud drive on June 10, 2024.\"], \"fresh-R08-31\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Leah Kim downloaded a sensitive report from the shared cloud drive on June 8, 2024.\"], \"fresh-R08-32\": [\"collaborative cloud sharing of an internal work file between colleagues\", \"Aiden Foster commented on a restricted document in the shared cloud drive on June 5, 2024.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R08-27": "yes",
+    "fresh-R08-28": "yes",
+    "fresh-R08-29": "yes",
+    "fresh-R08-30": "yes",
+    "fresh-R08-31": "yes",
+    "fresh-R08-32": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwyQUOgyNN3qEAwKmQdoYkeV7QcG\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718426,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R08-27\\\": \\\"yes\\\",\\n  \\\"fresh-R08-28\\\": \\\"yes\\\",\\n  \\\"fresh-R08-29\\\": \\\"yes\\\",\\n  \\\"fresh-R08-30\\\": \\\"yes\\\",\\n  \\\"fresh-R08-31\\\": \\\"yes\\\",\\n  \\\"fresh-R08-32\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 331,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 399,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_6f2dc747d8\"\n}\n"
+}

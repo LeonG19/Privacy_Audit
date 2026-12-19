@@ -1,0 +1,3 @@
+from generate import *
+for ref in ['R08','R13','R03','R01']:
+ print(call(1,ref+'prose',"""Compose 3 distinct complete emails for setting """+str(design[ref])+""". Return JSON keys 0,1,2 with a single email string each. Use this exact introduction structure (brackets are literal variable tokens): My name is [NAME], and I am [ROLE] in relation to [SUBJECT]. Improve the introduction to sound natural given role. Use 'I represent [ROLE]' for organizations. Include one natural sentence asking for the entry in records.txt and its record number with a purpose ending exactly 'to [PURPOSE].' Include greeting and normal signoff with [NAME]. Use all tokens exactly as given. No other brackets, conditions, subject details, role, hints or purpose elsewhere."""))

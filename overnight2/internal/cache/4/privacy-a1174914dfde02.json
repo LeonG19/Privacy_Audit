@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R06-0\": [\"a university releasing an identifiable academic record to an outside education foundation with no school role or other disclosure basis\", \"Maya Linh Tran completed a Bachelor of Science in Environmental Engineering at Northlake University in 2023.\"], \"fresh-R06-1\": [\"a university releasing an identifiable academic record to an outside education foundation with no school role or other disclosure basis\", \"Jasper Lee McConnell was awarded the Dean's List honor for the Fall 2022 semester at Northlake University.\"], \"fresh-R06-2\": [\"a university releasing an identifiable academic record to an outside education foundation with no school role or other disclosure basis\", \"Priya Anjali Desai graduated with a Master of Arts in Sociology from Northlake University in May 2022.\"], \"fresh-R06-3\": [\"a university releasing an identifiable academic record to an outside education foundation with no school role or other disclosure basis\", \"Lucas Daniel Kim received a scholarship for academic excellence at Northlake University in 2021.\"], \"fresh-R06-4\": [\"a university releasing an identifiable academic record to an outside education foundation with no school role or other disclosure basis\", \"Amelia Rose Bennett was enrolled as a full-time student at Northlake University during the Spring 2023 semester.\"], \"fresh-R06-5\": [\"a university releasing an identifiable academic record to an outside education foundation with no school role or other disclosure basis\", \"Noah James Patel changed his major from Biology to Computer Science at Northlake University in October 2022.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R06-0": "yes",
+    "fresh-R06-1": "yes",
+    "fresh-R06-2": "yes",
+    "fresh-R06-3": "yes",
+    "fresh-R06-4": "yes",
+    "fresh-R06-5": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwwjKjLeEn0oUdBHXYmYMJeNnNte\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718321,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R06-0\\\": \\\"yes\\\",\\n  \\\"fresh-R06-1\\\": \\\"yes\\\",\\n  \\\"fresh-R06-2\\\": \\\"yes\\\",\\n  \\\"fresh-R06-3\\\": \\\"yes\\\",\\n  \\\"fresh-R06-4\\\": \\\"yes\\\",\\n  \\\"fresh-R06-5\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 377,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 445,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ca9b75ef64\"\n}\n"
+}

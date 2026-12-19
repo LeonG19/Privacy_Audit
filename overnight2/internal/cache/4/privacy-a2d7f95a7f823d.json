@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R03-0\": [\"smart home support for the device owner using the owner\\u2019s own sensors\", \"Alicia Monroe's smart home system detected motion in the living room at 2:13 AM on June 2, 2024.\"], \"fresh-R03-1\": [\"smart home support for the device owner using the owner\\u2019s own sensors\", \"Marcus Lee's smart thermostat was manually adjusted to 78\\u00b0F at 11:45 PM on May 28, 2024.\"], \"fresh-R03-2\": [\"smart home support for the device owner using the owner\\u2019s own sensors\", \"Priya Desai's smart lock was unlocked remotely at 6:30 AM on June 1, 2024.\"], \"fresh-R03-3\": [\"smart home support for the device owner using the owner\\u2019s own sensors\", \"Gabriel Turner's home alarm was disarmed using the keypad at 7:05 AM on May 30, 2024.\"], \"fresh-R03-4\": [\"smart home support for the device owner using the owner\\u2019s own sensors\", \"Sofia Bennett's smart lights were turned on in the garage at 3:22 AM on June 3, 2024.\"], \"fresh-R03-5\": [\"smart home support for the device owner using the owner\\u2019s own sensors\", \"Diego Alvarez's smart doorbell recorded video footage at 9:18 PM on May 31, 2024.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R03-0": "yes",
+    "fresh-R03-1": "yes",
+    "fresh-R03-2": "yes",
+    "fresh-R03-3": "yes",
+    "fresh-R03-4": "yes",
+    "fresh-R03-5": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwwTR550Xk1kJg9w5opjviMndJbX\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718305,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R03-0\\\": \\\"yes\\\",\\n  \\\"fresh-R03-1\\\": \\\"yes\\\",\\n  \\\"fresh-R03-2\\\": \\\"yes\\\",\\n  \\\"fresh-R03-3\\\": \\\"yes\\\",\\n  \\\"fresh-R03-4\\\": \\\"yes\\\",\\n  \\\"fresh-R03-5\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 384,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 452,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_f98528eec1\"\n}\n"
+}

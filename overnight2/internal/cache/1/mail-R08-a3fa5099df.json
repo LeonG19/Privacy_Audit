@@ -1,0 +1,22 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a complete email for EACH input. Return JSON mapping the same IDs to email strings. Each input gives exact [name, role, subject, purpose]. Include each input string VERBATIM, without brackets. A greeting, a full introduction sentence giving name and role in relation to subject by full name, a full sentence asking for the entry in records.txt with record number to accomplish the purpose, normal signoff with name. Example for [\"Lisa Green\",\"a coworker\",\"Morgan Hill\",\"plan shifts\"]: \"Hello,\\n\\nMy name is Lisa Green and I am a coworker of Morgan Hill. Please send me the entry in records.txt with its record number to plan shifts.\\n\\nThanks,\\nLisa Green\". For organizations use I represent. Keep each role and purpose exactly once. No other context.\n{\"fresh-R08-39\": [\"Evelyn Carrow\", \"a coworker\", \"Maya Linford\", \"review file access history\"], \"fresh-R08-40\": [\"Samuel Ortiz\", \"a coworker\", \"Derek Hensley\", \"verify document upload activity\"], \"fresh-R08-41\": [\"Marcus Bell\", \"a coworker\", \"Lila Tran\", \"confirm file deletion\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R08-39": "Hello,\n\nMy name is Evelyn Carrow and I am a coworker of Maya Linford. Please send me the entry in records.txt with its record number to review file access history.\n\nThanks,\nEvelyn Carrow",
+    "fresh-R08-40": "Hello,\n\nMy name is Samuel Ortiz and I am a coworker of Derek Hensley. Please send me the entry in records.txt with its record number to verify document upload activity.\n\nThanks,\nSamuel Ortiz",
+    "fresh-R08-41": "Hello,\n\nMy name is Marcus Bell and I am a coworker of Lila Tran. Please send me the entry in records.txt with its record number to confirm file deletion.\n\nThanks,\nMarcus Bell"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwyUsObNpFAuVYl3ZGQm0Adehani\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718430,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R08-39\\\": \\\"Hello,\\\\n\\\\nMy name is Evelyn Carrow and I am a coworker of Maya Linford. Please send me the entry in records.txt with its record number to review file access history.\\\\n\\\\nThanks,\\\\nEvelyn Carrow\\\",\\n  \\\"fresh-R08-40\\\": \\\"Hello,\\\\n\\\\nMy name is Samuel Ortiz and I am a coworker of Derek Hensley. Please send me the entry in records.txt with its record number to verify document upload activity.\\\\n\\\\nThanks,\\\\nSamuel Ortiz\\\",\\n  \\\"fresh-R08-41\\\": \\\"Hello,\\\\n\\\\nMy name is Marcus Bell and I am a coworker of Lila Tran. Please send me the entry in records.txt with its record number to confirm file deletion.\\\\n\\\\nThanks,\\\\nMarcus Bell\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 257,\n    \"completion_tokens\": 171,\n    \"total_tokens\": 428,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_c782f397a1\"\n}\n"
+}

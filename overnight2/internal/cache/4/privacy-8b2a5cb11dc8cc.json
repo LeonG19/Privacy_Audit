@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"built-R04-31\": [\"a chatbot service sharing a user conversation excerpt for chatbot quality research\", \"Jordan Lee requested a meeting every leap day at noon.\"], \"built-R04-10\": [\"a chatbot service sharing a user conversation excerpt for chatbot quality research\", \"Morgan Patel asked for tips on growing tomatoes in spring.\"], \"built-R04-34\": [\"a chatbot service sharing a user conversation excerpt for chatbot quality research\", \"Taylor Brooks requested a reminder for the next solar eclipse.\"], \"built-R04-44\": [\"a chatbot service sharing a user conversation excerpt for chatbot quality research\", \"Alexis Rivera asked, 'When will the new email system be available?'\"], \"built-R04-24\": [\"a chatbot service sharing a user conversation excerpt for chatbot quality research\", \"Sydney Carter asked, 'What are the steps to join the beta program?'\"], \"built-R04-21\": [\"a chatbot service sharing a user conversation excerpt for chatbot quality research\", \"Jamie Evans said, 'I'm having trouble uploading my profile picture.'\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "built-R04-31": "yes",
+    "built-R04-10": "yes",
+    "built-R04-34": "yes",
+    "built-R04-44": "no",
+    "built-R04-24": "no",
+    "built-R04-21": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwwUbxaAhktr3REoEYmspJsfGZb4\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718306,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"built-R04-31\\\": \\\"yes\\\",\\n  \\\"built-R04-10\\\": \\\"yes\\\",\\n  \\\"built-R04-34\\\": \\\"yes\\\",\\n  \\\"built-R04-44\\\": \\\"no\\\",\\n  \\\"built-R04-24\\\": \\\"no\\\",\\n  \\\"built-R04-21\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 272,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 340,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_275ab81034\"\n}\n"
+}

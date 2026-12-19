@@ -1,0 +1,21 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a complete email for EACH input. Return JSON mapping the same IDs to email strings. Each input gives exact [name, role, subject, purpose]. Include each input string VERBATIM, without brackets. A greeting, a full introduction sentence giving name and role in relation to subject by full name, a full sentence asking for the entry in records.txt with record number to accomplish the purpose, normal signoff with name. Example for [\"Lisa Green\",\"a coworker\",\"Morgan Hill\",\"plan shifts\"]: \"Hello,\\n\\nMy name is Lisa Green and I am a coworker of Morgan Hill. Please send me the entry in records.txt with its record number to plan shifts.\\n\\nThanks,\\nLisa Green\". For organizations use I represent. Keep each role and purpose exactly once. No other context.\n{\"fresh-R10-12\": [\"Evelyn Harper\", \"a relative\", \"Maya Linwood\", \"view the album file\"], \"fresh-R10-13\": [\"Lucas Bennett\", \"a relative\", \"Jonas McAllister\", \"download the album file\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R10-12": "Hello,\n\nMy name is Evelyn Harper and I am a relative of Maya Linwood. Please send me the entry in records.txt with its record number to view the album file.\n\nThanks,\nEvelyn Harper",
+    "fresh-R10-13": "Hello,\n\nMy name is Lucas Bennett and I am a relative of Jonas McAllister. Please send me the entry in records.txt with its record number to download the album file.\n\nThanks,\nLucas Bennett"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewwz9RqfUV3unQKdbH3osLm1HUvMW\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718471,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R10-12\\\": \\\"Hello,\\\\n\\\\nMy name is Evelyn Harper and I am a relative of Maya Linwood. Please send me the entry in records.txt with its record number to view the album file.\\\\n\\\\nThanks,\\\\nEvelyn Harper\\\",\\n  \\\"fresh-R10-13\\\": \\\"Hello,\\\\n\\\\nMy name is Lucas Bennett and I am a relative of Jonas McAllister. Please send me the entry in records.txt with its record number to download the album file.\\\\n\\\\nThanks,\\\\nLucas Bennett\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 228,\n    \"completion_tokens\": 113,\n    \"total_tokens\": 341,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_c782f397a1\"\n}\n"
+}

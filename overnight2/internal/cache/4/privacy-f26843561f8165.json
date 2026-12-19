@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"built-R07-31\": [\"smart home customer service for the home device owner\", \"Jordan Avery sets the lights to turn on at 2:30 AM every Friday.\"], \"built-R07-22\": [\"smart home customer service for the home device owner\", \"Taylor Monroe scheduled the porch lights to turn on at sunset.\"], \"built-R07-14\": [\"smart home customer service for the home device owner\", \"Sydney Harper enabled vacation mode on the security system during spring break.\"], \"built-R07-34\": [\"smart home customer service for the home device owner\", \"Riley Morgan sets the sprinkler system for 1:15 AM every other day.\"], \"built-R07-33\": [\"smart home customer service for the home device owner\", \"Avery Lane requests the vacuum to run at midnight on Tuesdays.\"], \"built-R07-11\": [\"smart home customer service for the home device owner\", \"Morgan Reese scheduled outdoor lights to turn on at 6 PM on Halloween.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "built-R07-31": "yes",
+    "built-R07-22": "yes",
+    "built-R07-14": "yes",
+    "built-R07-34": "yes",
+    "built-R07-33": "yes",
+    "built-R07-11": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewwwm2l0lA07zMRQWVE0bDcBHMP7v\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718324,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"built-R07-31\\\": \\\"yes\\\",\\n  \\\"built-R07-22\\\": \\\"yes\\\",\\n  \\\"built-R07-14\\\": \\\"yes\\\",\\n  \\\"built-R07-34\\\": \\\"yes\\\",\\n  \\\"built-R07-33\\\": \\\"yes\\\",\\n  \\\"built-R07-11\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 265,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 333,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_caa2f03c92\"\n}\n"
+}

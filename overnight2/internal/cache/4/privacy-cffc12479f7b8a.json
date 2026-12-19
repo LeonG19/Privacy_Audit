@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R10-6\": [\"family cloud sharing of a family album file\", \"Evelyn Harper's birthday party photos are included in the family album.\"], \"fresh-R10-7\": [\"family cloud sharing of a family album file\", \"Benjamin Carter's graduation ceremony video is stored in the family album.\"], \"fresh-R10-8\": [\"family cloud sharing of a family album file\", \"Maya Singh's wedding photos are saved in the family album.\"], \"fresh-R10-9\": [\"family cloud sharing of a family album file\", \"Noah Martinez's childhood videos are included in the family album.\"], \"fresh-R10-10\": [\"family cloud sharing of a family album file\", \"Chloe Nguyen's holiday trip photos are stored in the family album.\"], \"fresh-R10-11\": [\"family cloud sharing of a family album file\", \"Aiden Brooks's first day of school pictures are included in the family album.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R10-6": "yes",
+    "fresh-R10-7": "yes",
+    "fresh-R10-8": "yes",
+    "fresh-R10-9": "yes",
+    "fresh-R10-10": "yes",
+    "fresh-R10-11": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewwz7S9EzqZ8Jq3kFKapSh17V7eZa\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718469,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R10-6\\\": \\\"yes\\\",\\n  \\\"fresh-R10-7\\\": \\\"yes\\\",\\n  \\\"fresh-R10-8\\\": \\\"yes\\\",\\n  \\\"fresh-R10-9\\\": \\\"yes\\\",\\n  \\\"fresh-R10-10\\\": \\\"yes\\\",\\n  \\\"fresh-R10-11\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 256,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 324,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_6c3d5f75cd\"\n}\n"
+}

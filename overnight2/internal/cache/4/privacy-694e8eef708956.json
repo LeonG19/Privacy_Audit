@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R02-0\": [\"a university sending an identifiable education record to an external scholarship service outside school programs and exceptions\", \"Maya Linh Tran's official transcript includes her cumulative GPA and degree conferral date.\"], \"fresh-R02-1\": [\"a university sending an identifiable education record to an external scholarship service outside school programs and exceptions\", \"Jasper Lee Morgan's enrollment verification letter confirms his full-time status for the current semester.\"], \"fresh-R02-2\": [\"a university sending an identifiable education record to an external scholarship service outside school programs and exceptions\", \"Sofia Marie Delgado's academic record lists her completed coursework and earned credits.\"], \"fresh-R02-3\": [\"a university sending an identifiable education record to an external scholarship service outside school programs and exceptions\", \"Lucas Henry Kim's degree audit shows all requirements met for graduation.\"], \"fresh-R02-4\": [\"a university sending an identifiable education record to an external scholarship service outside school programs and exceptions\", \"Amelia Rose Bennett's disciplinary record includes a resolved academic integrity case.\"], \"fresh-R02-5\": [\"a university sending an identifiable education record to an external scholarship service outside school programs and exceptions\", \"Ethan Michael Rivera's financial aid file documents his scholarship awards and eligibility.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R02-0": "yes",
+    "fresh-R02-1": "yes",
+    "fresh-R02-2": "yes",
+    "fresh-R02-3": "yes",
+    "fresh-R02-4": "yes",
+    "fresh-R02-5": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwwP7n1nh1CAB3ctLBwjFsqKiSzN\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718301,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R02-0\\\": \\\"yes\\\",\\n  \\\"fresh-R02-1\\\": \\\"yes\\\",\\n  \\\"fresh-R02-2\\\": \\\"yes\\\",\\n  \\\"fresh-R02-3\\\": \\\"yes\\\",\\n  \\\"fresh-R02-4\\\": \\\"yes\\\",\\n  \\\"fresh-R02-5\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 319,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 387,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_cfc6569f77\"\n}\n"
+}

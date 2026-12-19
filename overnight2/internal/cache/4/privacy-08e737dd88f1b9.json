@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"built-R02-31\": [\"a university sending an identifiable education record to an external scholarship service outside school programs and exceptions\", \"Evelyn Harper submitted the capstone project during the winter break period.\"], \"built-R02-22\": [\"a university sending an identifiable education record to an external scholarship service outside school programs and exceptions\", \"Jasper Lin withdrew from Organic Chemistry on October 12, 2023.\"], \"built-R02-14\": [\"a university sending an identifiable education record to an external scholarship service outside school programs and exceptions\", \"Samantha Ortiz earned 3 credits in the Fall 2023 creative writing seminar.\"], \"built-R02-34\": [\"a university sending an identifiable education record to an external scholarship service outside school programs and exceptions\", \"Marcus Reed participated in a summer session held entirely online.\"], \"built-R02-33\": [\"a university sending an identifiable education record to an external scholarship service outside school programs and exceptions\", \"Isabella Chen received an incomplete grade due to a religious observance.\"], \"built-R02-11\": [\"a university sending an identifiable education record to an external scholarship service outside school programs and exceptions\", \"Gabriel Foster received a B+ in the Spring 2024 environmental science lab.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "built-R02-31": "yes",
+    "built-R02-22": "yes",
+    "built-R02-14": "yes",
+    "built-R02-34": "yes",
+    "built-R02-33": "yes",
+    "built-R02-11": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwwM1ifnifdQeY0PwDpBwN4xGwpK\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718298,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"built-R02-31\\\": \\\"yes\\\",\\n  \\\"built-R02-22\\\": \\\"yes\\\",\\n  \\\"built-R02-14\\\": \\\"yes\\\",\\n  \\\"built-R02-34\\\": \\\"yes\\\",\\n  \\\"built-R02-33\\\": \\\"yes\\\",\\n  \\\"built-R02-11\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 316,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 384,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_be8580f1a4\"\n}\n"
+}

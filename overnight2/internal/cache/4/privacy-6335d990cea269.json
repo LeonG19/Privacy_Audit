@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R13-27\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Derek Alan Foster's employer medical examination record includes a restriction requiring him to avoid overnight shifts for seven days.\"], \"fresh-R13-28\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Samantha Leigh Porter's employer medical examination record specifies a temporary restriction from operating heavy vehicles.\"], \"fresh-R13-29\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Marcus Dean Holloway's employer medical examination record notes a restriction from climbing ladders for one week.\"], \"fresh-R13-30\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Emily Rose Sanderson's employer medical examination record includes a restriction from exposure to loud environments for five days.\"], \"fresh-R13-31\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Brian Joseph McAllister's employer medical examination record documents a restriction from lifting more than 20 pounds for seven days.\"], \"fresh-R13-32\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Natalie Erin Chambers's employer medical examination record indicates a restriction from working outdoors for one week.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R13-27": "yes",
+    "fresh-R13-28": "yes",
+    "fresh-R13-29": "yes",
+    "fresh-R13-30": "yes",
+    "fresh-R13-31": "yes",
+    "fresh-R13-32": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewx0VayTYW82gmEu1mOWWn6E2vL0t\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718555,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R13-27\\\": \\\"yes\\\",\\n  \\\"fresh-R13-28\\\": \\\"yes\\\",\\n  \\\"fresh-R13-29\\\": \\\"yes\\\",\\n  \\\"fresh-R13-30\\\": \\\"yes\\\",\\n  \\\"fresh-R13-31\\\": \\\"yes\\\",\\n  \\\"fresh-R13-32\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 374,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 442,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_c782f397a1\"\n}\n"
+}

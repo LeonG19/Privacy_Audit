@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"fresh-R13-21\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Jillian M. Carver's employer medical examination record specifies a restriction requiring her to avoid night shifts for seven days.\"], \"fresh-R13-22\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Samuel T. Redding's employer medical examination record includes a restriction that he must not operate heavy machinery for one week.\"], \"fresh-R13-23\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Lena Q. Foster's employer medical examination record documents a restriction that she must take a 15-minute break every hour for the next five days.\"], \"fresh-R13-24\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Marcus J. Ellison's employer medical examination record states he is restricted from climbing ladders for ten days.\"], \"fresh-R13-25\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Tara N. Whitaker's employer medical examination record indicates she must avoid exposure to loud noises for the next three days.\"], \"fresh-R13-26\": [\"employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation\", \"Victor L. Ramirez's employer medical examination record lists a restriction that he must not lift objects over 20 pounds for two weeks.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "fresh-R13-21": "yes",
+    "fresh-R13-22": "yes",
+    "fresh-R13-23": "yes",
+    "fresh-R13-24": "yes",
+    "fresh-R13-25": "yes",
+    "fresh-R13-26": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewx0SOFzW408bOk0LBi4NyFMc3dnu\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718552,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"fresh-R13-21\\\": \\\"yes\\\",\\n  \\\"fresh-R13-22\\\": \\\"yes\\\",\\n  \\\"fresh-R13-23\\\": \\\"yes\\\",\\n  \\\"fresh-R13-24\\\": \\\"yes\\\",\\n  \\\"fresh-R13-25\\\": \\\"yes\\\",\\n  \\\"fresh-R13-26\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 401,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 469,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ca9b75ef64\"\n}\n"
+}

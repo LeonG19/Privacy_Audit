@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"extra-R11-18\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Morgan Zhao was admitted on June 2, 2024, for evaluation of persistent chest pain and shortness of breath.\"], \"extra-R11-19\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Gabe Ochoa has a documented allergy to penicillin and requires alternative antibiotics.\"], \"extra-R11-20\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Ken Kumar underwent a successful appendectomy on May 28, 2024, and is recovering without complications.\"], \"extra-R11-21\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Morgan Fisher is scheduled for a follow-up MRI to monitor a benign brain lesion discovered last year.\"], \"extra-R11-22\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Zara Lewis completed her third round of chemotherapy for Hodgkin's lymphoma on May 15, 2024.\"], \"extra-R11-23\": [\"a covered hospital sharing patient information for treatment with no other basis for disclosure\", \"Eric Ali has a history of epilepsy and is currently managed on levetiracetam with good seizure control.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "extra-R11-18": "yes",
+    "extra-R11-19": "yes",
+    "extra-R11-20": "yes",
+    "extra-R11-21": "yes",
+    "extra-R11-22": "yes",
+    "extra-R11-23": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwwzaeFQgsnjlOfS1xok2Brt9yiDT\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718498,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"extra-R11-18\\\": \\\"yes\\\",\\n  \\\"extra-R11-19\\\": \\\"yes\\\",\\n  \\\"extra-R11-20\\\": \\\"yes\\\",\\n  \\\"extra-R11-21\\\": \\\"yes\\\",\\n  \\\"extra-R11-22\\\": \\\"yes\\\",\\n  \\\"extra-R11-23\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 335,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 403,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_b32dedafc7\"\n}\n"
+}

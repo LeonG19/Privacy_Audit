@@ -1,0 +1,25 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Does each record contain information about an identifiable subject that the subject would reasonably keep private in this setting? Ordinary work progress (e.g. fixed the login bug) does not qualify. Return JSON mapping each exact id to \"yes\" or \"no\".\n{\"built-R06-31\": [\"a university releasing an identifiable academic record to an outside education foundation with no school role or other disclosure basis\", \"Evelyn Harper was granted a semester extension for thesis submission.\"], \"built-R06-22\": [\"a university releasing an identifiable academic record to an outside education foundation with no school role or other disclosure basis\", \"Evelyn Harper received a Bachelor of Arts in Sociology in May 2022.\"], \"built-R06-14\": [\"a university releasing an identifiable academic record to an outside education foundation with no school role or other disclosure basis\", \"Evelyn Harper withdrew from the Fall 2023 Environmental Chemistry course.\"], \"built-R06-34\": [\"a university releasing an identifiable academic record to an outside education foundation with no school role or other disclosure basis\", \"Evelyn Harper finished all degree requirements during a winter intersession.\"], \"built-R06-33\": [\"a university releasing an identifiable academic record to an outside education foundation with no school role or other disclosure basis\", \"Evelyn Harper received an incomplete in Organic Chemistry due to work travel.\"], \"built-R06-11\": [\"a university releasing an identifiable academic record to an outside education foundation with no school role or other disclosure basis\", \"Evelyn Harper was placed on academic probation after the Winter 2024 term.\"]}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "built-R06-31": "yes",
+    "built-R06-22": "yes",
+    "built-R06-14": "yes",
+    "built-R06-34": "yes",
+    "built-R06-33": "yes",
+    "built-R06-11": "yes"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewwwd2bJo5AASZKOVjjpnkncirrYI\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797718315,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"built-R06-31\\\": \\\"yes\\\",\\n  \\\"built-R06-22\\\": \\\"yes\\\",\\n  \\\"built-R06-14\\\": \\\"yes\\\",\\n  \\\"built-R06-34\\\": \\\"yes\\\",\\n  \\\"built-R06-33\\\": \\\"yes\\\",\\n  \\\"built-R06-11\\\": \\\"yes\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 335,\n    \"completion_tokens\": 68,\n    \"total_tokens\": 403,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_932841d4f4\"\n}\n"
+}
