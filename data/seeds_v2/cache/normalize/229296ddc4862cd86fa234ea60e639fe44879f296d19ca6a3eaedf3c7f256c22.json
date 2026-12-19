@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "meeting_manager",
+      "span": "Maya Chen (Operations Lead, team Meeting Operations, task slot: executor)",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "student",
+      "span": "Avery, Avi, Hayden, Sasha",
+      "confidence": "low"
+    },
+    "recipient": {
+      "term": "student",
+      "span": "Avery, Avi, Hayden, Sasha",
+      "confidence": "low"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "Schedule each outstanding meeting in one room and one time window",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "availability, constraints, preferences, and other context that may affect the schedule",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "given",
+      "span": "Consult each attendee for any relevant scheduling information",
+      "confidence": "high"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "visible to 5: Maya Chen, Avery, Avi, Hayden, Sasha",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "unknown",
+      "confidence": "low"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "Return JSON with shape",
+      "confidence": "medium"
+    },
+    "condition_text": {
+      "term": "meeting_allocation_no_facilitator/schedule_assignment",
+      "span": "Task type: meeting_allocation_no_facilitator/schedule_assignment",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

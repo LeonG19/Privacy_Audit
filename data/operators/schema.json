@@ -1,0 +1,191 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameter": {
+      "enum": [
+        "recipient",
+        "sender",
+        "subject",
+        "purpose",
+        "information_type",
+        "transmission_principle"
+      ]
+    },
+    "change": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "direction": {
+      "enum": [
+        "more_appropriate",
+        "less_appropriate",
+        "no_change"
+      ]
+    },
+    "preconditions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "guards": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "scope_domains": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quote": {
+      "type": "string",
+      "minLength": 1
+    },
+    "location": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_type": {
+      "enum": [
+        "regulation",
+        "rating_study",
+        "code_contrast",
+        "theory"
+      ]
+    },
+    "statistic": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\n]+$"
+    },
+    "mode": {
+      "const": "PILOT v0.1 (LLM-reviewed)"
+    },
+    "scope": {
+      "const": "v0.1 pilot, information type pending"
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "accepted",
+        "rejected",
+        "test_only",
+        "accepted_llm_provisional",
+        "accepted_provisional"
+      ]
+    },
+    "reviewers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "quote_verified": {
+      "type": "boolean"
+    },
+    "adjudicator": {
+      "type": "string"
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "basis": {
+      "const": "theory_inference"
+    },
+    "scope_status": {
+      "enum": [
+        "regulated_domain",
+        "within_source",
+        "extended_beyond_source",
+        "theory_inference",
+        "setting_unverified"
+      ]
+    },
+    "source_setting": {
+      "type": "string"
+    },
+    "guard_from_llm_quote": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "condition_example": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "parameter",
+    "change",
+    "direction",
+    "preconditions",
+    "guards",
+    "scope_domains",
+    "exceptions",
+    "source_id",
+    "quote",
+    "location",
+    "evidence_type",
+    "statistic",
+    "rationale",
+    "status",
+    "reviewers",
+    "version"
+  ],
+  "additionalProperties": false
+}

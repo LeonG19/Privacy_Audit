@@ -1,0 +1,120 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "alhelali2026-1",
+        "parameter": "recipient",
+        "change": {
+          "from": "family member",
+          "to": "relative"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {
+          "scope_domains": "Cloud sharing"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "We identified four recipient types per social context based on prior work [2]: family context (family member, relative, family friend, unknown person); friendship context (close friend, distant friend, friend-of-friend, unknown person); work context (co-worker, manager, client, unknown person).",
+        "location": "Page 3",
+        "evidence_type": "rating_study",
+        "statistic": null,
+        "rationale": "CI predicts that as recipient social distance increases (e.g., from family member to relative), acceptability of sharing decreases.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026-2",
+        "parameter": "recipient",
+        "change": {
+          "from": "close friend",
+          "to": "distant friend"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {
+          "scope_domains": "Cloud sharing"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "We identified four recipient types per social context based on prior work [2]: ... friendship context (close friend, distant friend, friend-of-friend, unknown person); ...",
+        "location": "Page 3",
+        "evidence_type": "rating_study",
+        "statistic": null,
+        "rationale": "CI and prior work suggest acceptability decreases as recipient moves from close friend to distant friend.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026-3",
+        "parameter": "recipient",
+        "change": {
+          "from": "co-worker",
+          "to": "manager"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {
+          "scope_domains": "Cloud sharing"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "We identified four recipient types per social context based on prior work [2]: ... work context (co-worker, manager, client, unknown person).",
+        "location": "Page 3",
+        "evidence_type": "rating_study",
+        "statistic": null,
+        "rationale": "CI predicts that sharing with recipients of higher authority or greater social distance (e.g., manager vs. co-worker) is less acceptable.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026-4",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "none",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {
+          "scope_domains": "Cloud sharing"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "We identified five conditions based on CI literature and prior study on MCs [2]: (1) if the subject is consulted before the action is performed, ... These conditions capture common conflict triggers (lack of consultation, rule violations, irreversibility) and mitigation factors identified in previous research [2].",
+        "location": "Page 3",
+        "evidence_type": "rating_study",
+        "statistic": null,
+        "rationale": "CI and prior work indicate that consulting the subject (i.e., obtaining consent) increases acceptability of sharing.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "retail",
+      "span": "her favorite clothing store",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "self",
+      "span": "Sarah",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "third_party",
+      "span": "tracking company",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "sale",
+      "span": "the store sold her location information to a tracking company",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "location",
+      "span": "her physical location was being meticulously tracked",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "absent",
+      "span": "unaware that her physical location was being meticulously tracked",
+      "confidence": "high"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "the store sold her location information",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "unknown",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "indefinite",
+      "span": "building a comprehensive record of her visits",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

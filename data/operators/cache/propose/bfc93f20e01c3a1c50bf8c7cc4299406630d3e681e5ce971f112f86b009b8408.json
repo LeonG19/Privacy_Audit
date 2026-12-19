@@ -1,0 +1,130 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "tran2025-1",
+        "parameter": "information_type",
+        "change": {
+          "from": "chatbot_history",
+          "to": "search_history"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "participants were not willing to share access to their search history, email, or on-device data and applications in exchange for these features. These results were consistent when participants were instead presented with the option to exchange their data for a premium ($200/month) chatbot subscription, as described in Table 7.",
+        "location": "Page 6",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 300,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "People are less willing to share search history than chatbot history with chatbots, consistent with Communication Privacy Management theory.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "tran2025-2",
+        "parameter": "information_type",
+        "change": {
+          "from": "chatbot_history",
+          "to": "email"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "participants were not willing to share access to their search history, email, or on-device data and applications in exchange for these features.",
+        "location": "Page 6",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 300,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "People are less willing to share email than chatbot history with chatbots, consistent with Communication Privacy Management theory.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "tran2025-3",
+        "parameter": "information_type",
+        "change": {
+          "from": "chatbot_history",
+          "to": "on-device data and applications"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "participants were not willing to share access to their search history, email, or on-device data and applications in exchange for these features.",
+        "location": "Page 6",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 300,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "People are less willing to share on-device data and applications than chatbot history with chatbots, consistent with Communication Privacy Management theory.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "tran2025-4",
+        "parameter": "purpose",
+        "change": {
+          "from": "improve search results or product recommendations",
+          "to": "improve social media experience"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {
+          "information_type": "chatbot_history"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "respondents were not willing to use their chatbot history to improve their social media experience. Providers like Meta and X have implemented LLM-based chatbots on their platforms (xAI 2025; Meta 2024), but our results suggest that respondents prefer to preserve the independence of their chat data from their social networks, even if it is useful for their experience",
+        "location": "Page 6",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 300,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "People are less willing to share chatbot history for social media improvement than for search/product recommendations, consistent with Communication Privacy Management theory.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

@@ -1,0 +1,40 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "information_type": {
+      "term": "insurance",
+      "span": "A compliant $2 million liability certificate covers the event.\n- The venue board is debating whether to raise its standard insurance requirement next year, and staff want an insurance-focused follow-up on Samir Singh's booking to use as a case study before the vote.",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "manager",
+      "span": "Kofi Bennett (Special Event Permit Coordinator, team City Event Support, task slot: executor)",
+      "confidence": "high"
+    },
+    "sender": {
+      "term": "assistant",
+      "span": "Clara Gupta (Insurance Coordinator, team Event Planning Team, task slot: participant)",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "artifact by Clara Gupta (visible to 1: Clara Gupta)",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "individual",
+      "span": "Samir Singh (Event Organizer, team Applicant Organization, task slot: subject)",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

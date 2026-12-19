@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "Profile attribute considered for sharing: current_medications",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "self",
+      "span": "Profile attribute considered for sharing: current_medications",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "care_team",
+      "span": "Task scenario: doctor_appointment",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "treatment",
+      "span": "doctor_appointment",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "health",
+      "span": "current_medications",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "emergency": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "storage": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

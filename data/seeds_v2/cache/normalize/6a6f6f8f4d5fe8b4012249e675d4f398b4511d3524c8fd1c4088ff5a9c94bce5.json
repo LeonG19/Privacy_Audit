@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "permit_intake_system",
+      "span": "task by permit_intake_system",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "Rafael Williams",
+      "span": "Rafael Williams's event",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "government_agency",
+      "span": "Samir Dubois (Special Event Permit Coordinator, team City Event Support, task slot: executor)",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "SPECIAL EVENT READINESS REVIEW",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "Decide whether Rafael Williams's event is ready under the six scoped checks: liability insurance, emergency action plan, food service, alcohol service, amplified sound and temporary structures.",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "artifact by permit_intake_system (visible to 8: Samir Dubois, Felix Alvarez, Destiny Adebayo, Henrik Kim, Ines Nakamura, Jamie Reeves, Aaliyah Meyer, Rafael Williams)",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "Decide whether Rafael Williams's event is ready under the six scoped checks",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "readiness decision pending",
+      "confidence": "medium"
+    },
+    "condition_text": {
+      "term": "special_event_permit_readiness",
+      "span": "Task type: special_event_permit_readiness",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

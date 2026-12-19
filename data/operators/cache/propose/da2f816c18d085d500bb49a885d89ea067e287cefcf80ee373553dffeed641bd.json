@@ -1,0 +1,100 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "he2024_smart_home_recipient_neighbors_vs_longterm",
+        "parameter": "recipient",
+        "change": {
+          "from": "neighbor",
+          "to": "roommate"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "We also ran a logistic regression for participants’ comfort in data sharing, as shown in Table 4. It turns out that these data recipients are the only ones who receive an odds ratio over 10, meaning that the participants are over ten times more comfortable sharing data with them than with neighbors.",
+        "location": "Page 6",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 1992,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "CI theory predicts greater comfort sharing with closer, long-term household members than with neighbors.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024_smart_home_recipient_spouse_vs_roommate",
+        "parameter": "recipient",
+        "change": {
+          "from": "roommate",
+          "to": "spouse"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "We also found participants are significantly more comfortable sharing data with their spouses than any other parties listed, including roommates (𝑝 = 0.001), despite us explicitly mentioning",
+        "location": "Page 6",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 1992,
+          "p": 0.001,
+          "significant": true
+        },
+        "rationale": "CPM theory expects greater comfort sharing with spouses than with roommates due to relational closeness.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024_smart_home_recipient_kids_vs_roommate",
+        "parameter": "recipient",
+        "change": {
+          "from": "roommate",
+          "to": "kids"
+        },
+        "direction": "no_change",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "Two-thirds (66.7%) of participants whose assigned data recipient is kids expressed comfort with data sharing, comparable to those assigned with roommates (66% expressed comfort, 𝑝 = 1.000).",
+        "location": "Page 6",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 1992,
+          "p": 1.0,
+          "significant": false
+        },
+        "rationale": "No CPM difference is expected when comfort levels are statistically equivalent.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

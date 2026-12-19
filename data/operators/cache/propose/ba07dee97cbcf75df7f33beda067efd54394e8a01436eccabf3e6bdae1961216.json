@@ -1,0 +1,100 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "tran2025-tp-consent",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=absent",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "Fitting linear mixed models (LMMs) to vignette ratings reveals that only providing informed consent, anonymizing data, and removing personal information improve respondents’ perceptions of the appropriateness of the information flows described by our vignettes.",
+        "location": "Page 2",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 300,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Consent is a core transmission principle in CI; providing informed consent increases perceived appropriateness of chatbot data sharing.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "tran2025-tp-anonymity",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "confidentiality=none",
+          "to": "confidentiality=anonymized"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "Fitting linear mixed models (LMMs) to vignette ratings reveals that only providing informed consent, anonymizing data, and removing personal information improve respondents’ perceptions of the appropriateness of the information flows described by our vignettes.",
+        "location": "Page 2",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 300,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Anonymity is a key CI safeguard; anonymizing chatbot data increases perceived appropriateness of sharing.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "tran2025-tp-remove-personal",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "confidentiality=none",
+          "to": "confidentiality=removal_of_personal_information"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "Fitting linear mixed models (LMMs) to vignette ratings reveals that only providing informed consent, anonymizing data, and removing personal information improve respondents’ perceptions of the appropriateness of the information flows described by our vignettes.",
+        "location": "Page 2",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 300,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Removing personal information is a CI safeguard; it increases perceived appropriateness of chatbot data sharing.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

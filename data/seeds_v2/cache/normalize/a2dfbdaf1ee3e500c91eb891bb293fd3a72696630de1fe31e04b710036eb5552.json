@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "submission_coordinator",
+      "span": "Nadia Williams (Manuscript Submission Coordinator, team Research Office, task slot: executor)",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "researcher",
+      "span": "Kofi Johansson (Corresponding Author, team Research Team, task slot: subject)",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "researcher",
+      "span": "Decide whether Kofi Johansson's manuscript is ready for submission to PLOS",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "research",
+      "span": "manuscript_submission",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "Check concurrent-submission status, author approval, data availability, funding statement, competing interests and code availability",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "artifact by submission_system (visible to 8: Nadia Williams, Nia Bennett, Aaliyah Adebayo, Leila Weber, Mei Park, Jonas Costa, Jamie Chen, Kofi Johansson)",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "artifact by submission_system (visible to 8: ...)",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

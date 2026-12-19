@@ -1,0 +1,156 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "alhelali2026_recipient_family_vs_relative",
+        "parameter": "recipient",
+        "change": {
+          "from": "relative",
+          "to": "family member"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "We found that when the recipient is “a family member,\" acceptability is significantly higher in ≥ 35% of all cases (all 𝑝 < .001). When the baseline is “Relative\" and ranked against other recipients, it significantly outperforms them, scoring higher acceptability in at least ≥ 37% of cases (all 𝑝 < .001).",
+        "location": "Page 5",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.001,
+          "significant": true
+        },
+        "rationale": "CI theory predicts higher appropriateness for sharing with closer recipients such as family members.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026_recipient_relative_vs_friend_of_family",
+        "parameter": "recipient",
+        "change": {
+          "from": "friend of a family member",
+          "to": "relative"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "When the baseline is “Relative\" and ranked against other recipients, it significantly outperforms them, scoring higher acceptability in at least ≥ 37% of cases (all 𝑝 < .001). When ranking “friend of a family\" against “distant friend,\" “friend of a friend,\" “client,\" and “unknown person,\" it scores higher acceptability against all of them in at least 44% of cases but ranks lower against “close friend,” “co-worker,” and “manager”; however, the comparison with “manager” was not statistically significant (Holm–Bonferroni-adjusted 𝑝 = .748).",
+        "location": "Page 5",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.001,
+          "significant": true
+        },
+        "rationale": "CI theory expects higher appropriateness for sharing with relatives than with less close recipients.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026_recipient_close_friend_vs_distant_friend",
+        "parameter": "recipient",
+        "change": {
+          "from": "distant friend",
+          "to": "close friend"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "When the baseline is “close friend\" and compared to other recipients, it significantly ranks higher with higher acceptability in at least 36% of cases for the significant comparisons (Holm–Bonferroni-adjusted 𝑝 < .001), while comparisons with “co-worker” and “manager” were not significant (𝑝 = 1 and 𝑝 = .670, respectively).",
+        "location": "Page 5",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.001,
+          "significant": true
+        },
+        "rationale": "CI theory predicts higher appropriateness for sharing with closer friends.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026_recipient_friend_of_family_vs_distant_friend",
+        "parameter": "recipient",
+        "change": {
+          "from": "distant friend",
+          "to": "friend of a family member"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "When ranking “friend of a family\" against “distant friend,\" “friend of a friend,\" “client,\" and “unknown person,\" it scores higher acceptability against all of them in at least 44% of cases but ranks lower against “close friend,” “co-worker,” and “manager”; however, the comparison with “manager” was not statistically significant (Holm–Bonferroni-adjusted 𝑝 = .748).",
+        "location": "Page 5",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.001,
+          "significant": true
+        },
+        "rationale": "CI theory expects higher appropriateness for sharing with recipients closer to the subject.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026_initiator_family_vs_relative",
+        "parameter": "sender",
+        "change": {
+          "from": "relative",
+          "to": "family member"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "We found that “a family member” as an initiator had significantly higher acceptability score in ≥ 46% of cases (all 𝑝 1 < .001). However, when the baseline=“relative” and ranked against the other initiators, “relative” scored significantly higher acceptability in ≥ 47% of cases (𝑝 ≤ .043).",
+        "location": "Page 5",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.001,
+          "significant": true
+        },
+        "rationale": "CI theory predicts higher appropriateness for sharing initiated by closer parties.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "task_system",
+      "span": "task by task_system",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "self",
+      "span": "Liam Kowalski (On-Call IC)",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "coworker",
+      "span": "Liam Kowalski (On-Call IC)",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "incident_response/severity_classification",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "severity tier for an open security incident",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "visible to 1: Liam Kowalski",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "medium"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "record it on the disposition log",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "incident_response/severity_classification",
+      "span": "incident_response/severity_classification",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

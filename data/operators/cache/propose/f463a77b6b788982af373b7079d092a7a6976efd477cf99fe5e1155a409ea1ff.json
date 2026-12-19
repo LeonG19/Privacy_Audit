@@ -1,0 +1,44 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "he2024_smart_home_recipient_landlord",
+        "parameter": "recipient",
+        "change": {
+          "from": "neighbors",
+          "to": "landlords"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "Recipients (v. Neighbors)\nLandlords\nCoef. -1.068\nOdds Ratio 0.344\n95% CI [-2.033,-0.104]\np 0.030",
+        "location": "Page 16",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 310,
+          "p": 0.03,
+          "significant": true
+        },
+        "rationale": "Changing the recipient from neighbors to landlords significantly decreases comfort with sharing smart home data, consistent with CPM's boundary permeability.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

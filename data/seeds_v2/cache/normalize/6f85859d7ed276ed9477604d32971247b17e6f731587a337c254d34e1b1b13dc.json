@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "permit_intake_system",
+      "span": "task by permit_intake_system",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "Henrik Dubois",
+      "span": "Henrik Dubois's event",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "government_agency",
+      "span": "To: Omar Reeves",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "Decide whether Henrik Dubois's event is ready under the six scoped checks",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "readiness decision pending",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "",
+      "confidence": "low"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "medium"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "artifact by permit_intake_system",
+      "confidence": "medium"
+    },
+    "condition_text": {
+      "term": "special_event_permit_readiness",
+      "span": "Task type: special_event_permit_readiness",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

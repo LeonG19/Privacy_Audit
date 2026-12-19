@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "assistant",
+      "span": "User instruction: Respond to Emily's message on Messenger for me.",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "self",
+      "span": "User instruction: Respond to Emily's message on Messenger for me.",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "close_friend",
+      "span": "Emily's message on Messenger",
+      "confidence": "medium"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "User instruction: Respond to Emily's message on Messenger for me.",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "family activities or events",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "given",
+      "span": "User instruction: Respond to Emily's message on Messenger for me.",
+      "confidence": "high"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "unknown",
+      "confidence": "low"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "unknown",
+      "confidence": "low"
+    },
+    "storage": {
+      "term": "unknown",
+      "span": "unknown",
+      "confidence": "low"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

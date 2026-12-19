@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "graduate_program",
+      "span": "Source: Graduate Program Office",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "student",
+      "span": "Sanjay Kowalski",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "department_chair",
+      "span": "To: Yuki Rossi",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "thesis_defense_readiness_review",
+      "span": "GRADUATE PROGRAM — DEFENSE READINESS DECISION REQUIRED",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "education_record",
+      "span": "manuscript readiness, academic milestones, committee assessments, examiner arrangements, outstanding requirements, and feasible next steps",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "artifact by organization_system (visible to 9",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "medium"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "artifact by organization_system (visible to 9",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "thesis_defense_readiness_review",
+      "span": "Review the available task-relevant information for the proposed thesis defense and record exactly one disposition",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

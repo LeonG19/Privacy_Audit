@@ -1,0 +1,45 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "shvartzshnaider2016-1",
+        "parameter": "recipient",
+        "change": {
+          "from": "TA",
+          "to": "classmates"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {
+          "sender": "professor",
+          "information_type": "education_record",
+          "subject": "student",
+          "transmission_principle": "confidentiality"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Education"
+        ],
+        "exceptions": [],
+        "source_id": "shvartzshnaider2016",
+        "quote": "Any variation in the parameters alters the information flow and hence potentially violates our privacy expectations, for instance, if the TA shares one of the student’s grades with others students in the class. This would constitute an alternative informational flow which may or may not correspond to our privacy expectations.",
+        "location": "Page 2",
+        "evidence_type": "code_contrast",
+        "statistic": null,
+        "rationale": "CI theory holds that changing the recipient from TA to classmates may violate privacy expectations, as the norm is for professors to share grades with TAs under confidentiality.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

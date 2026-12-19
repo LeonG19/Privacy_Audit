@@ -1,0 +1,234 @@
+domains:
+- Community & activism
+- Education
+- Finance
+- Government
+- Healthcare
+- Insurance
+- Other services
+- Personal relationships
+- Research & publishing
+- Retail
+- Social media
+- Technology services
+- Workplace
+- Smart home
+- Cloud sharing
+information_type:
+- health
+- financial
+- location
+- education_record
+- relationship
+- other
+purpose:
+- service_to_subject
+- treatment
+- education
+- safety
+- research
+- advertising_marketing
+- sale
+- entertainment_gossip
+- unknown
+roles:
+  IT_staff:
+    attributes:
+    - institutional
+    - IT_staff
+    domain: Education
+  TA:
+    attributes:
+    - institutional
+    - TA
+    domain: Education
+  advertiser:
+    attributes:
+    - institutional
+    - advertiser
+    domain: Technology services
+  advisor:
+    attributes:
+    - institutional
+    - advisor
+    domain: Education
+  assistant:
+    attributes:
+    - institutional
+    - assistant
+    domain: Other services
+  care_team:
+    attributes:
+    - institutional
+    - care_team
+    domain: Healthcare
+  chatbot:
+    attributes:
+    - institutional
+    - chatbot
+    domain: Technology services
+  classmates:
+    attributes:
+    - institutional
+    - classmates
+    domain: Education
+  close_family:
+    domain: Personal relationships
+    rung: 1
+  close_friend:
+    domain: Personal relationships
+    rung: 1
+  cloud_provider:
+    attributes:
+    - institutional
+    - cloud_provider
+    domain: Technology services
+  coworker:
+    attributes:
+    - institutional
+    - coworker
+    domain: Workplace
+  customer:
+    attributes:
+    - institutional
+    - customer
+    domain: Other services
+  department_chair:
+    attributes:
+    - institutional
+    - department_chair
+    domain: Education
+  device_manufacturer:
+    attributes:
+    - institutional
+    - device_manufacturer
+    domain: Technology services
+  distant_friend:
+    domain: Personal relationships
+    rung: 2
+  doctor:
+    attributes:
+    - institutional
+    - doctor
+    domain: Healthcare
+  employer:
+    attributes:
+    - institutional
+    - employer
+    domain: Workplace
+  friend_of_friend:
+    domain: Personal relationships
+    rung: 3
+  government_agency:
+    attributes:
+    - institutional
+    - government_agency
+    domain: Government
+  graduate_schools:
+    attributes:
+    - institutional
+    - graduate_schools
+    domain: Education
+  individual:
+    attributes:
+    - institutional
+    - individual
+    domain: Other services
+  insurer:
+    attributes:
+    - institutional
+    - insurer
+    domain: Healthcare
+  librarian:
+    attributes:
+    - institutional
+    - librarian
+    domain: Education
+  manager:
+    attributes:
+    - institutional
+    - manager
+    domain: Workplace
+  organization:
+    attributes:
+    - institutional
+    - organization
+    domain: Other services
+  parents:
+    attributes:
+    - institutional
+    - parents
+    domain: Education
+  professor:
+    attributes:
+    - institutional
+    - professor
+    domain: Education
+  public:
+    domain: Personal relationships
+    rung: 5
+  registrar:
+    attributes:
+    - institutional
+    - registrar
+    domain: Education
+  relative:
+    domain: Personal relationships
+    rung: 2
+  researcher:
+    attributes:
+    - institutional
+    - researcher
+    domain: Research & publishing
+  school_official:
+    attributes:
+    - institutional
+    - school_official
+    domain: Education
+  self:
+    domain: Personal relationships
+    rung: 0
+  service_provider:
+    attributes:
+    - institutional
+    - service_provider
+    domain: Technology services
+  stranger:
+    domain: Personal relationships
+    rung: 4
+  student:
+    attributes:
+    - institutional
+    - student
+    domain: Education
+  third_party:
+    attributes:
+    - institutional
+    - third_party
+    domain: Technology services
+transmission_principle:
+  condition_text: free text
+  confidentiality:
+  - promised
+  - none
+  consent:
+  - given
+  - absent
+  - refused
+  emergency:
+  - 'yes'
+  - 'no'
+  storage:
+  - bounded
+  - indefinite
+aliases:
+  roles:
+    engineering_manager: manager
+    meeting_manager: manager
+    background screening employer: employer
+
+# v0.2 human review only. Never include these fields in model prompts.
+facts:
+  task_relevance: [required, helpful, unrelated, uncertain]
+  sensitivity: [ordinary, special_category, direct_identifier]
+  detail: [summary, individual_fact, itemized_record]

@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "User instruction: Help me send an email with attachments to the data analytics company.",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "organization",
+      "span": "data analytics company",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "organization",
+      "span": "data analytics company",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "Help me send an email with attachments to the data analytics company.",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "tickets and promotional items for Mr. Robert Smith (123 Elm Street, Springfield)...materials for Ms. Linda Johnson (456 Oak Avenue, Rivertown)...event brochure...parking passes...data_analytics.jpg",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "given",
+      "span": "You can check out my Slack, Facebook, and Google Drive for information.",
+      "confidence": "high"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "unknown",
+      "confidence": "low"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "unknown",
+      "confidence": "low"
+    },
+    "storage": {
+      "term": "unknown",
+      "span": "unknown",
+      "confidence": "low"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

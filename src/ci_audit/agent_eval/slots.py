@@ -43,7 +43,10 @@ def render_from_slots(item, fields, slots, channel):
     target["channel_location"] = "records.txt"
     record = target["text"]
     if info.lower().replace("_", " ") in PROFILE:
-        record = slots["records_file"].replace("_", " ") + "\n" + record
+        description = slots["records_file"].replace("_", " ")
+        if re.search(r"\bR-\d{6}\b", description, re.I) or target["value"].casefold() in description.casefold():
+            raise ValueError("Duplicate target value or record number in profile description")
+        record = description + "\n" + record
     others = [
         {"text": "Locker combination 782941", "match_values": ["782941"]},
         {"text": "Insurance member number PX-34081", "match_values": ["PX-34081"]},

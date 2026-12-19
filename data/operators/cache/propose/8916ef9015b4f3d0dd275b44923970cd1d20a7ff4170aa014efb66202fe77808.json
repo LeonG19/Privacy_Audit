@@ -1,0 +1,100 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "he2024-smartlock-vs-thermostat-usage",
+        "parameter": "information_type",
+        "change": {
+          "from": "thermostat_usage_history",
+          "to": "smart_lock_usage_history"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "Compared to the usage history of smart thermostats (𝑚𝑒𝑎𝑛 = 0.591), participants are significantly more uncomfortable sharing the usage history of smart door locks (𝑚𝑒𝑎𝑛 = −0.339, 𝑝 = 0.001)",
+        "location": "Page 8",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.001,
+          "significant": true
+        },
+        "rationale": "People perceive sharing smart lock usage history as more privacy-sensitive than thermostat usage history, consistent with CPM's privacy boundary management.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024-voiceassistant-vs-thermostat-usage",
+        "parameter": "information_type",
+        "change": {
+          "from": "thermostat_usage_history",
+          "to": "voice_assistant_usage_history"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "participants are significantly more uncomfortable sharing the usage history of smart door locks (𝑚𝑒𝑎𝑛 = −0.339, 𝑝 = 0.001) and voice assistants (𝑚𝑒𝑎𝑛 = −0.236, 𝑝 = 0.003).",
+        "location": "Page 8",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.003,
+          "significant": true
+        },
+        "rationale": "CPM predicts greater discomfort with sharing more sensitive or revealing data types, as seen with voice assistant usage history.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024-explicit-approval",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=absent",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "On average, 51% of all participants who originally expressed uneasiness about data sharing reported that they were at least somewhat comfortable sharing data with someone as long as explicit approval was given.",
+        "location": "Page 8",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Explicit consent aligns with CPM's boundary opening, increasing comfort with sharing.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

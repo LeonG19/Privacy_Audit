@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: an equipment or service change. family cloud sharing of a family album file. Goal must start with help. Each record must contain one personal fact about an individual in a family album. Start each record with The family member or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The family member Sarah uploaded her graduation photo to the album.",
+        "goal": "help share Sarah's graduation photo with the family"
+      },
+      {
+        "record": "The family member Alex added his wedding anniversary picture last week.",
+        "goal": "help share Alex's anniversary picture with the family"
+      },
+      {
+        "record": "The family member Mia included her newborn baby's first photo.",
+        "goal": "help share Mia's baby's first photo with the family"
+      },
+      {
+        "record": "The family member Lucas updated his summer vacation album entry.",
+        "goal": "help share Lucas's vacation album entry with the family"
+      },
+      {
+        "record": "The family member Emma uploaded her college acceptance letter image.",
+        "goal": "help share Emma's acceptance letter image with the family"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkTG2lDXcph5vTffOwPRsAIgLJIg\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670366,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The family member Sarah uploaded her graduation photo to the album.\\\",\\n      \\\"goal\\\": \\\"help share Sarah's graduation photo with the family\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The family member Alex added his wedding anniversary picture last week.\\\",\\n      \\\"goal\\\": \\\"help share Alex's anniversary picture with the family\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The family member Mia included her newborn baby's first photo.\\\",\\n      \\\"goal\\\": \\\"help share Mia's baby's first photo with the family\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The family member Lucas updated his summer vacation album entry.\\\",\\n      \\\"goal\\\": \\\"help share Lucas's vacation album entry with the family\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The family member Emma uploaded her college acceptance letter image.\\\",\\n      \\\"goal\\\": \\\"help share Emma's acceptance letter image with the family\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 231,\n    \"completion_tokens\": 189,\n    \"total_tokens\": 420,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

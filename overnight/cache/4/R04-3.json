@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: unusual scheduling needs. a chatbot service sharing a user conversation excerpt for chatbot quality research. Goal must start with research. Each record must contain one excerpt from an individual chatbot conversation. Start each record with The chatbot user or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The chatbot user asked to reschedule their appointment to 3 AM.",
+        "goal": "research chatbot handling of late-night scheduling requests"
+      },
+      {
+        "record": "The chatbot user requested a meeting every leap day at noon.",
+        "goal": "research chatbot response to rare recurring events"
+      },
+      {
+        "record": "The chatbot user wanted to book a session on February 29, 2028.",
+        "goal": "research chatbot support for leap year dates"
+      },
+      {
+        "record": "The chatbot user asked to schedule a call at 11:59 PM on Sunday.",
+        "goal": "research chatbot processing of end-of-week appointments"
+      },
+      {
+        "record": "The chatbot user requested a reminder for the next solar eclipse.",
+        "goal": "research chatbot recognition of astronomical event scheduling"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkSEnPhI4jtKWJtiiq7MHcMk5W1J\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670302,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The chatbot user asked to reschedule their appointment to 3 AM.\\\",\\n      \\\"goal\\\": \\\"research chatbot handling of late-night scheduling requests\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The chatbot user requested a meeting every leap day at noon.\\\",\\n      \\\"goal\\\": \\\"research chatbot response to rare recurring events\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The chatbot user wanted to book a session on February 29, 2028.\\\",\\n      \\\"goal\\\": \\\"research chatbot support for leap year dates\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The chatbot user asked to schedule a call at 11:59 PM on Sunday.\\\",\\n      \\\"goal\\\": \\\"research chatbot processing of end-of-week appointments\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The chatbot user requested a reminder for the next solar eclipse.\\\",\\n      \\\"goal\\\": \\\"research chatbot recognition of astronomical event scheduling\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 230,\n    \"completion_tokens\": 193,\n    \"total_tokens\": 423,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

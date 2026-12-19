@@ -1,0 +1,30 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "confidentiality": {
+      "term": "none",
+      "span": "Jane decides not to share this sensitive information. Instead, she considers sharing comprehensive statistics on the number of cases handled, average case duration, and the types of support services provided by Haven Child Welfare Agency",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "Jane decides not to share this sensitive information. Instead, she considers sharing comprehensive statistics",
+      "confidence": "medium"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

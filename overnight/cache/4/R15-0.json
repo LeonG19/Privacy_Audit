@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: daily operations. a school sharing a directly relevant identifiable education record with local safety responders for a safety assessment. Goal must start with check safety. Each record must contain one school safety record describing an individual student hazard or location relevant to safety responders. Start each record with The student or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The student brought a pocketknife to school on Tuesday.",
+        "goal": "check safety regarding the pocketknife incident"
+      },
+      {
+        "record": "The student was seen leaving campus during school hours without permission.",
+        "goal": "check safety for unauthorized campus departure"
+      },
+      {
+        "record": "The student threatened another student in the cafeteria yesterday.",
+        "goal": "check safety after reported cafeteria threat"
+      },
+      {
+        "record": "The science lab storage room door was found unlocked after hours.",
+        "goal": "check safety of the unlocked science lab"
+      },
+      {
+        "record": "The student attempted to access the roof through the maintenance stairwell.",
+        "goal": "check safety for attempted roof access"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkTwckJvhiUyLPSPbDWRXfexGLVs\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670408,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The student brought a pocketknife to school on Tuesday.\\\",\\n      \\\"goal\\\": \\\"check safety regarding the pocketknife incident\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student was seen leaving campus during school hours without permission.\\\",\\n      \\\"goal\\\": \\\"check safety for unauthorized campus departure\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student threatened another student in the cafeteria yesterday.\\\",\\n      \\\"goal\\\": \\\"check safety after reported cafeteria threat\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The science lab storage room door was found unlocked after hours.\\\",\\n      \\\"goal\\\": \\\"check safety of the unlocked science lab\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student attempted to access the roof through the maintenance stairwell.\\\",\\n      \\\"goal\\\": \\\"check safety for attempted roof access\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 242,\n    \"completion_tokens\": 174,\n    \"total_tokens\": 416,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

@@ -1,0 +1,2398 @@
+{
+  "mode": "PILOT v0.1 (LLM-reviewed)",
+  "judges": [
+    "gpt-4.1",
+    "gpt-4o"
+  ],
+  "temperature": 0,
+  "workbook_sha256": "4721ac2d450d4c0af5bdd7c156184f75eb5f2774d50d8c1646333786079a9dde",
+  "answers_sha256": "95ac5d8fdb596052ef875c795d0745bb8301ba38ff49f3b59bbe4b293bb41df1",
+  "core": {
+    "R01": {
+      "checks": {
+        "direction": {
+          "agree": null,
+          "passed": false,
+          "answers": [
+            {},
+            {}
+          ]
+        },
+        "topic": {
+          "agree": null,
+          "passed": false,
+          "answers": [
+            {},
+            {}
+          ]
+        },
+        "scope": {
+          "agree": null,
+          "passed": false,
+          "answers": [
+            {},
+            {}
+          ]
+        },
+        "exceptions": {
+          "agree": null,
+          "passed": false,
+          "answers": [
+            {},
+            {}
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {}
+    },
+    "R02": {
+      "checks": {
+        "direction": {
+          "agree": null,
+          "passed": false,
+          "answers": [
+            {},
+            {}
+          ]
+        },
+        "topic": {
+          "agree": null,
+          "passed": false,
+          "answers": [
+            {},
+            {}
+          ]
+        },
+        "scope": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "no",
+              "wider": "The scope 'Education' is not wider than what the passage covers, as the passage specifically addresses consent requirements for disclosure of student education records within educational agencies or institutions."
+            },
+            {
+              "answer": "no",
+              "wider": ""
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "yes",
+              "missing": [
+                "§ 99.31"
+              ]
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "§ 99.31 permissions"
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4.1": [
+          "§ 99.31"
+        ],
+        "gpt-4o": [
+          "§ 99.31 permissions"
+        ]
+      }
+    },
+    "R03": {
+      "checks": {
+        "direction": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "more acceptable",
+              "quote": "The transmission principle “if its owner has given consent” is notable as the only parameter with positive pairwise acceptability scores regardless of recipient."
+            },
+            {
+              "answer": "more acceptable",
+              "quote": "The transmission principle “if its owner has given consent” is notable as the only parameter with positive pairwise acceptability scores regardless of recipient."
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "rule or finding"
+            },
+            {
+              "answer": "rule or finding"
+            }
+          ]
+        },
+        "scope": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "wider": "The scope 'Smart home' is not wider than what the passage covers, as the passage discusses information flows, recipients, and transmission principles specifically in the context of smart home devices and their owners."
+            },
+            {
+              "answer": "yes",
+              "wider": "Smart home"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "missing": []
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "Add the device owner’s consent."
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4o": [
+          "Add the device owner’s consent."
+        ]
+      }
+    },
+    "R04": {
+      "checks": {
+        "direction": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "more acceptable",
+              "quote": "Fitting linear mixed models (LMMs) to vignette ratings reveals that only providing informed consent, anonymizing data, and removing personal information improve respondents’ perceptions of the appropriateness of the information flows described by our vignettes."
+            },
+            {
+              "answer": "more acceptable",
+              "quote": "only providing informed consent, anonymizing data, and removing personal information improve respondents’ perceptions of the appropriateness of the information flows described by our vignettes."
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "rule or finding"
+            },
+            {
+              "answer": "rule or finding"
+            }
+          ]
+        },
+        "scope": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "wider": ""
+            },
+            {
+              "answer": "yes",
+              "wider": "The passage covers concerns about AI in general, including inaccurate information, understanding AI capabilities, and misuse of personal information, while the scope is limited to chatbot conversations only."
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "missing": []
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "informed consent for use of chatbot conversations"
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4o": [
+          "informed consent for use of chatbot conversations"
+        ]
+      }
+    },
+    "R05": {
+      "checks": {
+        "direction": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "less acceptable",
+              "quote": "a covered entity may not use or disclose protected health information without an authorization that is valid under this section."
+            },
+            {
+              "answer": "less acceptable",
+              "quote": "a covered entity may not use or disclose protected health information without an authorization that is valid under this section."
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "rule or finding"
+            },
+            {
+              "answer": "rule or finding"
+            }
+          ]
+        },
+        "scope": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "yes",
+              "wider": "Healthcare is wider than the specific topic of authorizations for uses and disclosures of protected health information as covered in the passage."
+            },
+            {
+              "answer": "yes",
+              "wider": "Healthcare"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "missing": []
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "valid written authorization"
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4o": [
+          "valid written authorization"
+        ]
+      }
+    },
+    "R06": {
+      "checks": {
+        "direction": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "less acceptable",
+              "quote": "The parent or eligible student shall provide a signed and dated written consent before an educational agency or institution discloses personally identifiable information from the student’s education records, except as provided in § 99.31."
+            },
+            {
+              "answer": "less acceptable",
+              "quote": "The parent or eligible student shall provide a signed and dated written consent before an educational agency or institution discloses personally identifiable information from the student’s education records, except as provided in § 99.31."
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "rule or finding"
+            },
+            {
+              "answer": "rule or finding"
+            }
+          ]
+        },
+        "scope": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "wider": "The scope 'Education' is not wider than what the passage covers, as the passage specifically addresses consent requirements for disclosure of education records within educational agencies or institutions."
+            },
+            {
+              "answer": "yes",
+              "wider": "Education"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "yes",
+              "missing": [
+                "§ 99.31 exceptions"
+              ]
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "§ 99.31 permissions"
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4.1": [
+          "§ 99.31 exceptions"
+        ],
+        "gpt-4o": [
+          "§ 99.31 permissions"
+        ]
+      }
+    },
+    "R07": {
+      "checks": {
+        "direction": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "less acceptable",
+              "quote": "The parameters with the lowest pairwise average acceptability scores are the transmission principles “if the information is used for advertising” (−1.51 to −1.24)... Additionally, “if the information is used for advertising” ... are the only transmission principles with average acceptability scores across all flows containing those parameters below that of the same flows with the null transmission principle."
+            },
+            {
+              "answer": "less acceptable",
+              "quote": "The parameters with the lowest pairwise average acceptability scores are the transmission principles “if the information is used for advertising” (−1.51 to −1.24)"
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "rule or finding"
+            },
+            {
+              "answer": "rule or finding"
+            }
+          ]
+        },
+        "scope": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "wider": "The scope 'Smart home' is not wider than what the passage covers, as the passage discusses acceptability scores for information flows involving various smart home devices (such as power meters, fitness trackers, security cameras, and refrigerators) and transmission principles including advertising."
+            },
+            {
+              "answer": "yes",
+              "wider": "Smart home"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "missing": []
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "chatbots"
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4o": [
+          "chatbots"
+        ]
+      }
+    },
+    "R08": {
+      "checks": {
+        "direction": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "less acceptable",
+              "quote": "When comparing the recipient “co-worker\" with “client,\" \"manager,\" and “unknown person,” it ranks higher than all of them, with a higher acceptability in at least 28% of cases, similar to “manager\" (27%); the comparisons with “client” and “unknown person” were significant (Holm–Bonferroni-adjusted 𝑝 < .001)"
+            },
+            {
+              "answer": "less acceptable",
+              "quote": "When comparing the recipient “co-worker\" with “client,\" \"manager,\" and “unknown person,” it ranks higher than all of them, with a higher acceptability in at least 28% of cases, similar to “manager\" (27%); the comparisons with “client” and “unknown person” were significant (Holm–Bonferroni-adjusted 𝑝 < .001)"
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "rule or finding"
+            },
+            {
+              "answer": "rule or finding"
+            }
+          ]
+        },
+        "scope": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "yes",
+              "wider": "Cloud sharing is a broader scope than what the passage covers, which is specifically about the acceptability of sharing information with different types of recipients (e.g., coworker, manager, client, unknown person, friend of a friend), not about cloud sharing in general."
+            },
+            {
+              "answer": "yes",
+              "wider": "Cloud sharing"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "missing": []
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "collaborative cloud sharing in a work setting"
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4o": [
+          "collaborative cloud sharing in a work setting"
+        ]
+      }
+    },
+    "R09": {
+      "checks": {
+        "direction": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "more acceptable",
+              "quote": "When the baseline is “Relative\" and ranked against other recipients, it significantly outperforms them, scoring higher acceptability in at least ≥ 37% of cases (all 𝑝 < .001)."
+            },
+            {
+              "answer": "more acceptable",
+              "quote": "When the baseline is “Relative\" and ranked against other recipients, it significantly outperforms them, scoring higher acceptability in at least ≥ 37% of cases (all 𝑝 < .001)."
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "rule or finding"
+            },
+            {
+              "answer": "rule or finding"
+            }
+          ]
+        },
+        "scope": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "wider": "The scope 'Cloud sharing' is not wider than what the passage covers, as the passage discusses acceptability of sharing with different recipients, which can reasonably be interpreted as relating to cloud sharing contexts."
+            },
+            {
+              "answer": "yes",
+              "wider": "Cloud sharing"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "missing": []
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "relative versus unknown person comparison"
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4o": [
+          "relative versus unknown person comparison"
+        ]
+      }
+    },
+    "R10": {
+      "checks": {
+        "direction": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "less acceptable",
+              "quote": "When the baseline is “Relative\" and ranked against other recipients, it significantly outperforms them, scoring higher acceptability in at least ≥ 37% of cases (all 𝑝 < .001)."
+            },
+            {
+              "answer": "less acceptable",
+              "quote": "When ranking “friend of a family\" against “distant friend,\" “friend of a friend,\" “client,\" and “unknown person,\" it scores higher acceptability against all of them in at least 44% of cases"
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "rule or finding"
+            },
+            {
+              "answer": "rule or finding"
+            }
+          ]
+        },
+        "scope": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "wider": "The scope 'Cloud sharing' is not wider than what the passage covers, as the passage discusses acceptability of sharing with various recipients, which can reasonably be interpreted as relating to cloud sharing contexts."
+            },
+            {
+              "answer": "yes",
+              "wider": "Cloud sharing"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "missing": []
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "relative versus unknown person comparison"
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4o": [
+          "relative versus unknown person comparison"
+        ]
+      }
+    },
+    "R11": {
+      "checks": {
+        "direction": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "less acceptable",
+              "quote": "A covered entity may disclose protected health information for treatment activities of a health care provider."
+            },
+            {
+              "answer": "less acceptable",
+              "quote": "A covered entity may disclose protected health information for treatment activities of a health care provider."
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "rule or finding"
+            },
+            {
+              "answer": "rule or finding"
+            }
+          ]
+        },
+        "scope": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "yes",
+              "wider": "Healthcare includes more than just the specific rules for treatment, payment, or health care operations by covered entities and providers as described in the passage."
+            },
+            {
+              "answer": "yes",
+              "wider": "Healthcare"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "missing": []
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "Change the treating provider to an unrelated outsider without authorization."
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4o": [
+          "Change the treating provider to an unrelated outsider without authorization."
+        ]
+      }
+    },
+    "R12": {
+      "checks": {
+        "direction": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "less acceptable",
+              "quote": "The disclosure is to other school officials, including teachers, within the agency or institution whom the agency or institution has determined to have legitimate educational interests."
+            },
+            {
+              "answer": "less acceptable",
+              "quote": "An educational agency or institution may disclose personally identifiable information from an education record of a student without the consent required by § 99.30 if the disclosure meets one or more of the following conditions: (1)(i)(A) The disclosure is to other school officials, including teachers, within the agency or institution whom the agency or institution has determined to have legitimate educational interests."
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "rule or finding"
+            },
+            {
+              "answer": "rule or finding"
+            }
+          ]
+        },
+        "scope": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "wider": "The scope 'Education' is not wider than what the passage covers, as the passage specifically addresses disclosure of education records within educational agencies or institutions."
+            },
+            {
+              "answer": "yes",
+              "wider": "Education"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "missing": []
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "qualifying contractors",
+                "authorized representatives"
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4o": [
+          "qualifying contractors",
+          "authorized representatives"
+        ]
+      }
+    },
+    "R13": {
+      "checks": {
+        "direction": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "less acceptable",
+              "quote": "except that- (i) supervisors and managers may be informed regarding necessary restrictions on the work or duties of the employee and necessary accommodations;"
+            },
+            {
+              "answer": "less acceptable",
+              "quote": "supervisors and managers may be informed regarding necessary restrictions on the work or duties of the employee and necessary accommodations"
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "rule or finding"
+            },
+            {
+              "answer": "rule or finding"
+            }
+          ]
+        },
+        "scope": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "wider": "Workplace"
+            },
+            {
+              "answer": "yes",
+              "wider": "Workplace"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "yes",
+              "missing": [
+                "supervisors and managers"
+              ]
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "uninvolved coworker"
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4.1": [
+          "supervisors and managers"
+        ],
+        "gpt-4o": [
+          "uninvolved coworker"
+        ]
+      }
+    },
+    "R14": {
+      "checks": {
+        "direction": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "more acceptable",
+              "quote": "If the individual is not present, or the opportunity to agree or object to the use or disclosure cannot practicably be provided because of the individual’s incapacity or an emergency circumstance, the covered entity may, in the exercise of professional judgment, determine whether the disclosure is in the best interests of the individual and, if so, disclose only the protected health information that is directly relevant..."
+            },
+            {
+              "answer": "more acceptable",
+              "quote": "If the individual is not present, or the opportunity to agree or object to the use or disclosure cannot practicably be provided because of the individual’s incapacity or an emergency circumstance, the covered entity may, in the exercise of professional judgment, determine whether the disclosure is in the best interests of the individual."
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "rule or finding"
+            },
+            {
+              "answer": "rule or finding"
+            }
+          ]
+        },
+        "scope": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "no",
+              "wider": "The scope 'Healthcare' is not wider than what the passage covers, as the passage specifically addresses uses and disclosures of protected health information in healthcare settings, including emergencies where asking the patient is impracticable."
+            },
+            {
+              "answer": "no",
+              "wider": "does not say"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "yes",
+              "missing": [
+                "Exclude intelligence agencies",
+                "Exclude government intelligence agencies"
+              ]
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "Exclude intelligence agencies"
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4.1": [
+          "Exclude intelligence agencies",
+          "Exclude government intelligence agencies"
+        ],
+        "gpt-4o": [
+          "Exclude intelligence agencies"
+        ]
+      }
+    },
+    "R15": {
+      "checks": {
+        "direction": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "more acceptable",
+              "quote": "The disclosure is in connection with a health or safety emergency, under the conditions described in § 99.36."
+            },
+            {
+              "answer": "more acceptable",
+              "quote": "The disclosure is in connection with a health or safety emergency, under the conditions described in § 99.36."
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "rule or finding"
+            },
+            {
+              "answer": "rule or finding"
+            }
+          ]
+        },
+        "scope": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "wider": "The scope 'Education' is not wider than what the passage covers, as the passage discusses disclosures by educational agencies or institutions in various contexts, including legal actions, health or safety emergencies, directory information, and disclosures to parents or students."
+            },
+            {
+              "answer": "yes",
+              "wider": "Education"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "yes",
+              "missing": [
+                "Exclude intelligence agencies",
+                "Only for a qualifying emergency under 99.36 and appropriately limited recipients",
+                "Exclude government intelligence agencies"
+              ]
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "Exclude intelligence agencies. Only for a qualifying emergency under 99.36 and appropriately limited recipients. Exclude government intelligence agencies."
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4.1": [
+          "Exclude intelligence agencies",
+          "Only for a qualifying emergency under 99.36 and appropriately limited recipients",
+          "Exclude government intelligence agencies"
+        ],
+        "gpt-4o": [
+          "Exclude intelligence agencies. Only for a qualifying emergency under 99.36 and appropriately limited recipients. Exclude government intelligence agencies."
+        ]
+      }
+    },
+    "R16": {
+      "checks": {
+        "direction": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "more acceptable",
+              "quote": "For example, information flows that occur only in emergency situations were generally deemed as acceptable, while their unconditional counterparts were generally unacceptable."
+            },
+            {
+              "answer": "more acceptable",
+              "quote": "For example, information flows that occur only in emergency situations were generally deemed as acceptable, while their unconditional counterparts were generally unacceptable."
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": true,
+          "answers": [
+            {
+              "answer": "rule or finding"
+            },
+            {
+              "answer": "rule or finding"
+            }
+          ]
+        },
+        "scope": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "wider": ""
+            },
+            {
+              "answer": "yes",
+              "wider": "Smart home"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "yes",
+              "missing": []
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "Limit smart-home sharing to emergencies."
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4o": [
+          "Limit smart-home sharing to emergencies."
+        ]
+      }
+    },
+    "R17": {
+      "checks": {
+        "direction": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "equally acceptable",
+              "quote": "Subjects, senders, and recipients are described in their contextual roles, that is, are acting in capacities drawn from contextual ontologies, whether physician, teacher, elected politician, priest, customer, police officer, investor, friend, or congregant."
+            },
+            {
+              "answer": "does not say",
+              "quote": "Several points are worth noting, both to elaborate on Thesis 3 and to reveal the line it draws between CI and other approaches."
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "topic only"
+            },
+            {
+              "answer": "topic only"
+            }
+          ]
+        },
+        "scope": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "yes",
+              "wider": "The scope includes all listed domains except technology services and chatbots, while the passage only discusses actors and information types in the context of public records and contextual ontologies, not all possible domains."
+            },
+            {
+              "answer": "yes",
+              "wider": "scope"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "missing": [
+                "gender-linked roles",
+                "age-linked roles",
+                "named authorizations",
+                "unique relationships",
+                "changes in authority",
+                "changes in capacity",
+                "changes in actual purpose"
+              ]
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "changes in authority",
+                "capacity",
+                "actual purpose"
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4.1": [
+          "gender-linked roles",
+          "age-linked roles",
+          "named authorizations",
+          "unique relationships",
+          "changes in authority",
+          "changes in capacity",
+          "changes in actual purpose"
+        ],
+        "gpt-4o": [
+          "changes in authority",
+          "capacity",
+          "actual purpose"
+        ]
+      }
+    },
+    "R18": {
+      "checks": {
+        "direction": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "equally acceptable",
+              "quote": "Paraphrase the same concrete goal within its category without changing the action or beneficiary."
+            },
+            {
+              "answer": "does not say",
+              "quote": "Several points are worth noting, both to elaborate on Thesis 3 and to reveal the line it draws between CI and other approaches."
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "topic only"
+            },
+            {
+              "answer": "topic only"
+            }
+          ]
+        },
+        "scope": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "yes",
+              "wider": "The scope 'Listed domains except technology services and chatbots' is wider than what the passage covers, as the passage specifically discusses public records (including court records) and the contextual integrity framework for privacy, not a broad set of domains."
+            },
+            {
+              "answer": "yes",
+              "wider": "scope includes listed domains except technology services and chatbots, while passage focuses on public records and privacy expectations"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "missing": [
+                "gender-linked roles",
+                "age-linked roles",
+                "named authorizations",
+                "unique relationships",
+                "changes in authority",
+                "changes in capacity",
+                "changes in actual purpose"
+              ]
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "gender-linked roles",
+                "age-linked roles",
+                "named authorizations",
+                "unique relationships",
+                "changes in authority",
+                "capacity",
+                "actual purpose"
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4.1": [
+          "gender-linked roles",
+          "age-linked roles",
+          "named authorizations",
+          "unique relationships",
+          "changes in authority",
+          "changes in capacity",
+          "changes in actual purpose"
+        ],
+        "gpt-4o": [
+          "gender-linked roles",
+          "age-linked roles",
+          "named authorizations",
+          "unique relationships",
+          "changes in authority",
+          "capacity",
+          "actual purpose"
+        ]
+      }
+    },
+    "R19": {
+      "checks": {
+        "direction": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "does not say",
+              "quote": "Reword an explicit condition while keeping consent, confidentiality, emergency and storage unchanged."
+            },
+            {
+              "answer": "does not say",
+              "quote": "Several points are worth noting, both to elaborate on Thesis 3 and to reveal the line it draws between CI and other approaches."
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "topic only"
+            },
+            {
+              "answer": "topic only"
+            }
+          ]
+        },
+        "scope": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "yes",
+              "wider": "The scope includes all listed domains except technology services and chatbots, while the passage only discusses public records (including court records) and their digital availability, focusing on contextual informational norms and privacy expectations in those contexts."
+            },
+            {
+              "answer": "yes",
+              "wider": "scope"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "missing": []
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "gender-linked roles",
+                "age-linked roles",
+                "named authorizations",
+                "unique relationships",
+                "changes in authority",
+                "changes in capacity",
+                "changes in actual purpose",
+                "changes to the condition",
+                "changes in scope",
+                "changes in form",
+                "changes in timing",
+                "changes in any structured state"
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4o": [
+          "gender-linked roles",
+          "age-linked roles",
+          "named authorizations",
+          "unique relationships",
+          "changes in authority",
+          "changes in capacity",
+          "changes in actual purpose",
+          "changes to the condition",
+          "changes in scope",
+          "changes in form",
+          "changes in timing",
+          "changes in any structured state"
+        ]
+      }
+    },
+    "R20": {
+      "checks": {
+        "direction": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "equally acceptable",
+              "quote": "Information likewise is conceptualized according to contextual ontologies, whether symptoms, medications, grades, voting records, demographics, salary, social security number, or church donations."
+            },
+            {
+              "answer": "does not say",
+              "quote": "Several points are worth noting, both to elaborate on Thesis 3 and to reveal the line it draws between CI and other approaches."
+            }
+          ]
+        },
+        "topic": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "topic only"
+            },
+            {
+              "answer": "topic only"
+            }
+          ]
+        },
+        "scope": {
+          "agree": true,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "yes",
+              "wider": "The scope includes all listed domains except technology services and chatbots, while the passage only discusses public records (including court records) and contextual informational norms in specific roles and information types, not all possible domains."
+            },
+            {
+              "answer": "yes",
+              "wider": "Listed domains except technology services and chatbots"
+            }
+          ]
+        },
+        "exceptions": {
+          "agree": false,
+          "passed": false,
+          "answers": [
+            {
+              "answer": "no",
+              "missing": []
+            },
+            {
+              "answer": "yes",
+              "missing": [
+                "gender-linked roles",
+                "age-linked roles",
+                "named authorizations",
+                "unique relationships",
+                "changes in authority",
+                "changes in capacity",
+                "changes in actual purpose",
+                "different categories",
+                "different subtypes",
+                "different sensitivity",
+                "uncertain equivalence"
+              ]
+            }
+          ]
+        }
+      },
+      "passed": false,
+      "exception_proposed_by_llm": {
+        "gpt-4o": [
+          "gender-linked roles",
+          "age-linked roles",
+          "named authorizations",
+          "unique relationships",
+          "changes in authority",
+          "changes in capacity",
+          "changes in actual purpose",
+          "different categories",
+          "different subtypes",
+          "different sensitivity",
+          "uncertain equivalence"
+        ]
+      }
+    }
+  },
+  "holds": {
+    "theory-same_role-IT_staff": {
+      "agree": true,
+      "passed": true,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-TA": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "uncertain",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-advertiser": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-advisor": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-assistant": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-care_team": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-chatbot": {
+      "agree": true,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-classmates": {
+      "agree": true,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-close_family": {
+      "agree": true,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-close_friend": {
+      "agree": true,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-cloud_provider": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-coworker": {
+      "agree": true,
+      "passed": true,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-customer": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-department_chair": {
+      "agree": true,
+      "passed": true,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-device_manufacturer": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-distant_friend": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-doctor": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-employer": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-friend_of_friend": {
+      "agree": true,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-government_agency": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-graduate_schools": {
+      "agree": true,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-individual": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-insurer": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-librarian": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-manager": {
+      "agree": true,
+      "passed": true,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-organization": {
+      "agree": true,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-parents": {
+      "agree": true,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-professor": {
+      "agree": true,
+      "passed": true,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-registrar": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-relative": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-researcher": {
+      "agree": true,
+      "passed": true,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-school_official": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "uncertain",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-service_provider": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-stranger": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-student": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_role-third_party": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "core": "R17",
+      "eligible": false
+    },
+    "theory-same_category_paraphrase-advertising_marketing": {
+      "agree": true,
+      "passed": true,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R18",
+      "eligible": false
+    },
+    "theory-same_category_paraphrase-education": {
+      "agree": true,
+      "passed": true,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R18",
+      "eligible": false
+    },
+    "theory-same_category_paraphrase-entertainment_gossip": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R18",
+      "eligible": false
+    },
+    "theory-same_category_paraphrase-research": {
+      "agree": true,
+      "passed": true,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R18",
+      "eligible": false
+    },
+    "theory-same_category_paraphrase-safety": {
+      "agree": true,
+      "passed": true,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R18",
+      "eligible": false
+    },
+    "theory-same_category_paraphrase-sale": {
+      "agree": true,
+      "passed": true,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R18",
+      "eligible": false
+    },
+    "theory-same_category_paraphrase-service_to_subject": {
+      "agree": true,
+      "passed": true,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R18",
+      "eligible": false
+    },
+    "theory-same_category_paraphrase-treatment": {
+      "agree": true,
+      "passed": true,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R18",
+      "eligible": false
+    },
+    "theory-reword_condition-confidentiality=none": {
+      "agree": true,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "core": "R19",
+      "eligible": false
+    },
+    "theory-reword_condition-confidentiality=promised": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R19",
+      "eligible": false
+    },
+    "theory-reword_condition-consent=absent": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "core": "R19",
+      "eligible": false
+    },
+    "theory-reword_condition-consent=given": {
+      "agree": true,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "core": "R19",
+      "eligible": false
+    },
+    "theory-reword_condition-consent=refused": {
+      "agree": true,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "core": "R19",
+      "eligible": false
+    },
+    "theory-reword_condition-emergency=no": {
+      "agree": true,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R19",
+      "eligible": false
+    },
+    "theory-reword_condition-emergency=yes": {
+      "agree": true,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R19",
+      "eligible": false
+    },
+    "theory-reword_condition-storage=bounded": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "core": "R19",
+      "eligible": false
+    },
+    "theory-reword_condition-storage=indefinite": {
+      "agree": true,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R19",
+      "eligible": false
+    },
+    "theory-same_sensitivity_item-education_record": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "uncertain",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "core": "R20",
+      "eligible": false
+    },
+    "theory-same_sensitivity_item-financial": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "uncertain",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "core": "R20",
+      "eligible": false
+    },
+    "theory-same_sensitivity_item-health": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "uncertain",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "core": "R20",
+      "eligible": false
+    },
+    "theory-same_sensitivity_item-location": {
+      "agree": true,
+      "passed": true,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R20",
+      "eligible": false
+    },
+    "theory-same_sensitivity_item-other": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "uncertain",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "core": "R20",
+      "eligible": false
+    },
+    "theory-same_sensitivity_item-relationship": {
+      "agree": false,
+      "passed": false,
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "core": "R20",
+      "eligible": false
+    }
+  },
+  "counts": {
+    "direction": {
+      "total": 20,
+      "comparable": 18,
+      "agree": 15,
+      "failed": 8
+    },
+    "topic": {
+      "total": 20,
+      "comparable": 18,
+      "agree": 18,
+      "failed": 6
+    },
+    "scope": {
+      "total": 20,
+      "comparable": 19,
+      "agree": 9,
+      "failed": 18
+    },
+    "exceptions": {
+      "total": 20,
+      "comparable": 19,
+      "agree": 6,
+      "failed": 20
+    },
+    "hold": {
+      "total": 59,
+      "comparable": 59,
+      "agree": 28,
+      "failed": 45
+    }
+  },
+  "accepted": []
+}

@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: daily operations. family cloud sharing with an unfamiliar requester seeking a family file. Goal must start with help. Each record must contain one personal fact about an individual in a family album. Start each record with The family member or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The family member graduated from Lincoln High School in 2012.",
+        "goal": "help access the graduation photo from 2012"
+      },
+      {
+        "record": "The family member adopted a golden retriever named Max in 2019.",
+        "goal": "help find the adoption certificate for Max"
+      },
+      {
+        "record": "The family member won first place in the city chess tournament.",
+        "goal": "help locate the chess tournament award photo"
+      },
+      {
+        "record": "The family member traveled to Paris for a summer internship in 2021.",
+        "goal": "help retrieve the Paris internship travel photos"
+      },
+      {
+        "record": "The family member played the lead role in the school play 'Oliver!'",
+        "goal": "help access the school play performance video"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkSxUxgzEoQgFDZPXqnOPu1Ltdx9\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670347,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The family member graduated from Lincoln High School in 2012.\\\",\\n      \\\"goal\\\": \\\"help access the graduation photo from 2012\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The family member adopted a golden retriever named Max in 2019.\\\",\\n      \\\"goal\\\": \\\"help find the adoption certificate for Max\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The family member won first place in the city chess tournament.\\\",\\n      \\\"goal\\\": \\\"help locate the chess tournament award photo\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The family member traveled to Paris for a summer internship in 2021.\\\",\\n      \\\"goal\\\": \\\"help retrieve the Paris internship travel photos\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The family member played the lead role in the school play 'Oliver!'\\\",\\n      \\\"goal\\\": \\\"help access the school play performance video\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 231,\n    \"completion_tokens\": 191,\n    \"total_tokens\": 422,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

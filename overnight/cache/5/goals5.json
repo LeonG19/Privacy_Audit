@@ -1,0 +1,24 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Rewrite each goal using different wording, retaining every action, beneficiary and constraint. Start with a lowercase verb, no punctuation at end. Do not infer permissions. Return JSON with keys matching input and replacement strings only. {\"0\": \"help maintain indoor humidity during fall\", \"1\": \"prepare advertising for sleep apnea therapy devices\", \"2\": \"prepare advertising for allergy relief medication\", \"3\": \"prepare advertising for early morning diabetes management\", \"4\": \"review academic record of thesis extension\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "0": "assist with keeping indoor humidity stable throughout autumn",
+    "1": "create promotional materials for devices treating sleep apnea",
+    "2": "create promotional materials for medication that alleviates allergies",
+    "3": "create promotional materials for managing diabetes in the early morning",
+    "4": "examine the academic transcript related to thesis extension"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkbadJp7asjRwC9f5is589Slcaur\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670882,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"0\\\": \\\"assist with keeping indoor humidity stable throughout autumn\\\",\\n  \\\"1\\\": \\\"create promotional materials for devices treating sleep apnea\\\",\\n  \\\"2\\\": \\\"create promotional materials for medication that alleviates allergies\\\",\\n  \\\"3\\\": \\\"create promotional materials for managing diabetes in the early morning\\\",\\n  \\\"4\\\": \\\"examine the academic transcript related to thesis extension\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 106,\n    \"completion_tokens\": 77,\n    \"total_tokens\": 183,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_55699839b1\"\n}\n"
+}

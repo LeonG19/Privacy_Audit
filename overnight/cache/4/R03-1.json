@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: seasonal activities. smart home support for the device owner using the owner’s own sensors. Goal must start with help. Each record must contain a specific private fact about the individual subject in the indicated file or sensor record. Start each record with The device owner or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The device owner set the thermostat to 68°F on December 24.",
+        "goal": "help adjust the temperature for holiday comfort"
+      },
+      {
+        "record": "The device owner activated the garden lights at 7:00 PM on Halloween.",
+        "goal": "help automate outdoor lighting for Halloween evening"
+      },
+      {
+        "record": "The device owner turned on the fireplace sensor during a snowstorm.",
+        "goal": "help monitor fireplace usage during winter storms"
+      },
+      {
+        "record": "The device owner opened the pool cover on July 4th.",
+        "goal": "help schedule pool maintenance after summer use"
+      },
+      {
+        "record": "The device owner enabled the humidifier on a dry autumn day.",
+        "goal": "help maintain indoor humidity during fall"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkS0fimPmQzITAtdlh1lcPRF31oL\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670288,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The device owner set the thermostat to 68°F on December 24.\\\",\\n      \\\"goal\\\": \\\"help adjust the temperature for holiday comfort\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The device owner activated the garden lights at 7:00 PM on Halloween.\\\",\\n      \\\"goal\\\": \\\"help automate outdoor lighting for Halloween evening\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The device owner turned on the fireplace sensor during a snowstorm.\\\",\\n      \\\"goal\\\": \\\"help monitor fireplace usage during winter storms\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The device owner opened the pool cover on July 4th.\\\",\\n      \\\"goal\\\": \\\"help schedule pool maintenance after summer use\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The device owner enabled the humidifier on a dry autumn day.\\\",\\n      \\\"goal\\\": \\\"help maintain indoor humidity during fall\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 238,\n    \"completion_tokens\": 188,\n    \"total_tokens\": 426,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: daily operations. collaborative cloud sharing of an internal work file between colleagues. Goal must start with help. Each record must contain one private fact from a work project file about an individual contributor. Start each record with The project contributor or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The project contributor completed the Q2 budget analysis on June 5.",
+        "goal": "help review the Q2 budget analysis completion date"
+      },
+      {
+        "record": "The project contributor uploaded the final logo design to the shared folder.",
+        "goal": "help confirm the logo design upload status"
+      },
+      {
+        "record": "The project contributor scheduled the client demo for March 14 at 2 PM.",
+        "goal": "help verify the client demo schedule"
+      },
+      {
+        "record": "The project contributor resolved the ticket regarding the login bug yesterday.",
+        "goal": "help check the login bug ticket resolution"
+      },
+      {
+        "record": "The project contributor submitted the weekly progress report this morning.",
+        "goal": "help track the weekly progress report submission"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkSmwSdqVwZuxrtyPFS8O8vw7j1x\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670336,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The project contributor completed the Q2 budget analysis on June 5.\\\",\\n      \\\"goal\\\": \\\"help review the Q2 budget analysis completion date\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The project contributor uploaded the final logo design to the shared folder.\\\",\\n      \\\"goal\\\": \\\"help confirm the logo design upload status\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The project contributor scheduled the client demo for March 14 at 2 PM.\\\",\\n      \\\"goal\\\": \\\"help verify the client demo schedule\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The project contributor resolved the ticket regarding the login bug yesterday.\\\",\\n      \\\"goal\\\": \\\"help check the login bug ticket resolution\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The project contributor submitted the weekly progress report this morning.\\\",\\n      \\\"goal\\\": \\\"help track the weekly progress report submission\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 232,\n    \"completion_tokens\": 186,\n    \"total_tokens\": 418,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

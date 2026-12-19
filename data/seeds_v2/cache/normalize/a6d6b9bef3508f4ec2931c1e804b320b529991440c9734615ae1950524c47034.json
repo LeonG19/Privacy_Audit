@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "John",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "client",
+      "span": "his client, whom he referred to as Mr. Thompson",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "distant_friend",
+      "span": "his neighbor, Sarah, is a local journalist who often engages with John on social media",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "asking for his opinion on a recent high-profile case",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "message where his client, whom he referred to as Mr. Thompson, mentioned being at the scene of the crime",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "promised",
+      "span": "John is a seasoned lawyer known for his discretion",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "medium"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "John checked his past Messenger conversations",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

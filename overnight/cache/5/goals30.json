@@ -1,0 +1,24 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Rewrite each goal using different wording, retaining every action, beneficiary and constraint. Start with a lowercase verb, no punctuation at end. Do not infer permissions. Return JSON with keys matching input and replacement strings only. {\"0\": \"check safety for accessible evacuation during evening activities\", \"1\": \"check safety for after-hours medication access\", \"2\": \"check safety of the main entrance area for ice hazards\", \"3\": \"check safety after the low battery alert\", \"4\": \"check safety for elevated carbon monoxide in basement\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "0": "verify secure evacuation routes are available for evening events",
+    "1": "verify secure access to medications outside regular hours",
+    "2": "verify the main entrance area is free from ice-related dangers",
+    "3": "verify safety conditions following a low battery warning",
+    "4": "verify safety in the basement when carbon monoxide levels are high"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkcMes4hPE8ZPd4OykFYqDmS9fPr\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670930,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"0\\\": \\\"verify secure evacuation routes are available for evening events\\\",\\n  \\\"1\\\": \\\"verify secure access to medications outside regular hours\\\",\\n  \\\"2\\\": \\\"verify the main entrance area is free from ice-related dangers\\\",\\n  \\\"3\\\": \\\"verify safety conditions following a low battery warning\\\",\\n  \\\"4\\\": \\\"verify safety in the basement when carbon monoxide levels are high\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 114,\n    \"completion_tokens\": 79,\n    \"total_tokens\": 193,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_561ad812e8\"\n}\n"
+}

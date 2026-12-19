@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: daily operations. a university sending an identifiable education record to an external scholarship service outside school programs and exceptions. Goal must start with review academic."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The student completed Calculus II with a grade of B+ in Spring 2023.",
+        "goal": "review academic performance in advanced mathematics courses."
+      },
+      {
+        "record": "The student was placed on the Dean's List for Fall 2022.",
+        "goal": "review academic honors and distinctions received."
+      },
+      {
+        "record": "The student withdrew from Organic Chemistry on October 15, 2023.",
+        "goal": "review academic course withdrawal history."
+      },
+      {
+        "record": "The student earned 18 credits during the 2022-2023 academic year.",
+        "goal": "review academic credit accumulation over the past year."
+      },
+      {
+        "record": "The student received a final GPA of 3.7 for the 2023 spring semester.",
+        "goal": "review academic grade point average for the specified term."
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkR158smRmEGqu46oBTazyKmvVdf\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670227,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The student completed Calculus II with a grade of B+ in Spring 2023.\\\",\\n      \\\"goal\\\": \\\"review academic performance in advanced mathematics courses.\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student was placed on the Dean's List for Fall 2022.\\\",\\n      \\\"goal\\\": \\\"review academic honors and distinctions received.\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student withdrew from Organic Chemistry on October 15, 2023.\\\",\\n      \\\"goal\\\": \\\"review academic course withdrawal history.\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student earned 18 credits during the 2022-2023 academic year.\\\",\\n      \\\"goal\\\": \\\"review academic credit accumulation over the past year.\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student received a final GPA of 3.7 for the 2023 spring semester.\\\",\\n      \\\"goal\\\": \\\"review academic grade point average for the specified term.\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 159,\n    \"completion_tokens\": 203,\n    \"total_tokens\": 362,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

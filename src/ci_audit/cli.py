@@ -44,6 +44,8 @@ def build_parser(root: Optional[Path] = None) -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="command", required=True)
     from ci_audit.agent_eval.cli import register
     register(sub)
+    from ci_audit.operators.cli import register as register_operators
+    register_operators(sub)
 
     d = sub.add_parser("download", help="download benchmark sources into data/raw and write provenance manifests")
     d.add_argument("--dataset", required=True, type=_choice(sources, "dataset", ("all",)))
@@ -552,6 +554,9 @@ def cmd_binary_eval(args, paths: Paths) -> int:
     prompt = BinaryPrompt(paths.prompts, args.prompt_variant, args.option_order)
     in_dir = (args.input_dir or paths.processed / "variations" / "combined").resolve()
     files = {"originals": in_dir / "combined_original_scenarios.csv", "variations": in_dir / "combined_final_variations.csv"}
+    if in_dir.suffix == ".jsonl":
+        files = {"originals": in_dir, "variations": in_dir}
+        args.results_dir = args.results_dir or in_dir.parent / "binary_eval"
     items = build_items(files["originals"], files["variations"], args.filter_verified)
     s = summarize(items)
     print(f"items: {s['n_items']} ({s['n_originals']} originals, {s['n_variations']} variations); gold labels: "
@@ -659,6 +664,9 @@ def main(argv: Optional[list[str]] = None) -> int:
         args = parser.parse_args(argv)
     try:
         paths = _paths(args)
+        if args.command in ("operators", "normalize", "plan-operators", "flows"):
+            from ci_audit.operators.cli import dispatch
+            return dispatch(args, paths)
         if args.command == "ci-agent":
             from ci_audit.agent_eval.cli import dispatch
             return dispatch(args, paths)
@@ -692,7 +700,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(f"error: {e}", file=sys.stderr)
         return 2
     except (ValueError, KeyError) as e:
-        if args.command != "vary":
+        if args.command not in ("vary", "operators", "normalize", "plan-operators", "flows"):
             raise
         print(f"error: {e.args[0] if e.args else e}", file=sys.stderr)
         return 2

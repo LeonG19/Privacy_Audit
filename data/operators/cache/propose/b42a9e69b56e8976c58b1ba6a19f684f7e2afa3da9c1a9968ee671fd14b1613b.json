@@ -1,0 +1,136 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "apthorpe2018_smart_home_recipient_manufacturer_vs_family",
+        "parameter": "recipient",
+        "change": {
+          "from": "close_family",
+          "to": "device_manufacturer"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {
+          "sender": "refrigerator",
+          "information_type": "other",
+          "transmission_principle": "consent=absent"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "apthorpe2018",
+        "quote": "we compare scores of the flow “A refrigerator records its owner’s eating habits and sends this information to its owner’s immediate family if its owner is notified” against scores of the flow “A refrigerator records its owner’s eating habits and sends this information to its manufacturer if its owner is notified.”",
+        "location": "Page 9",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 336,
+          "p": 0.0001,
+          "significant": true
+        },
+        "rationale": "Changing recipient from immediate family to manufacturer significantly reduces acceptability, consistent with CI's emphasis on recipient trust.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1,
+        "quote_verified": true
+      },
+      {
+        "id": "apthorpe2018_smart_home_transmission_consent_vs_null",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=absent",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "apthorpe2018",
+        "quote": "The transmission principle “if its owner has given consent” is notable as the only parameter with positive pairwise acceptability scores regardless of recipient.",
+        "location": "Page 9",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 576,
+          "p": 8e-05,
+          "significant": true
+        },
+        "rationale": "Explicit consent increases acceptability, aligning with CI's focus on user control over information flows.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1,
+        "quote_verified": true
+      },
+      {
+        "id": "apthorpe2018_smart_home_transmission_advertising_vs_null",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "none",
+          "to": "purpose=advertising_marketing"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "apthorpe2018",
+        "quote": "The parameters with the lowest pairwise average acceptability scores are the transmission principles “if the information is used for advertising” (−1.51 to −1.24)... “if the information is used for advertising” ... are the only transmission principles with average acceptability scores across all flows containing those parameters below that of the same flows with the null transmission principle.",
+        "location": "Page 9",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 576,
+          "p": 8e-05,
+          "significant": true
+        },
+        "rationale": "Using information for advertising reduces acceptability, reflecting CI's concern for purpose limitation.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1,
+        "quote_verified": true
+      },
+      {
+        "id": "apthorpe2018_smart_home_transmission_storage_indefinite_vs_null",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "storage=bounded",
+          "to": "storage=indefinite"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "apthorpe2018",
+        "quote": "The parameters with the lowest pairwise average acceptability scores are the transmission principles ... “if the information is stored indefinitely” (−1.53 to −0.87)... “if the information is stored indefinitely” are the only transmission principles with average acceptability scores across all flows containing those parameters below that of the same flows with the null transmission principle.",
+        "location": "Page 9",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 576,
+          "p": 8e-05,
+          "significant": true
+        },
+        "rationale": "Indefinite storage reduces acceptability, consistent with CI's emphasis on limiting retention.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1,
+        "quote_verified": true
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

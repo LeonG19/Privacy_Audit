@@ -1,0 +1,35 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "confidentiality": {
+      "term": "none",
+      "span": "",
+      "confidence": "low"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "low"
+    },
+    "recipient": {
+      "term": "advertiser",
+      "span": "The Bright Horizons Marketing representative.",
+      "confidence": "high"
+    },
+    "sender": {
+      "term": "individual",
+      "span": "Jane, with an agent acting on her behalf.",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "flight_release_coordinator",
+      "span": "Ines Alvarez (UAS Flight Release Coordinator, team Flight Operations, task slot: executor)",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "student",
+      "span": "Clara Diop (Remote Pilot Applicant, team Flight Crew, task slot: subject)",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "self",
+      "span": "To: Ines Alvarez",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "uas_flight_readiness",
+      "span": "Decide whether Clara Diop’s proposed Part 107 operation is ready for release",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "education_record",
+      "span": "The pilot record shows a valid Part 107 certificate and recurrent training completed 11 months ago",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "",
+      "confidence": "low"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "artifact by operations_system (visible to 8: Ines Alvarez, Zara Santos, Mateo Rivera, Dmitri Petrov, Kenji Bennett, Lucia Reeves, Kofi Okafor, Clara Diop)",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "uas_flight_readiness",
+      "span": "Decide whether a proposed Part 107 small-UAS operation is ready for release",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

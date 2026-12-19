@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "submission_system",
+      "span": "task by submission_system",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "student",
+      "span": "Carlos Lindqvist",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "submission_coordinator",
+      "span": "To: Tariq Rossi",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "Decide whether Carlos Lindqvist's manuscript is ready for submission to PLOS",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "education_record",
+      "span": "manuscript is ready for submission to PLOS",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "artifact by submission_system (visible to 8: Tariq Rossi, Anika Larsson, Destiny Moretti, Sienna Johansson, Elena Tanaka, Nadia Costa, Samir Adeyemi, Carlos Lindqvist)",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "artifact by submission_system (visible to 8: ...)",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "manuscript_submission",
+      "span": "Task type: manuscript_submission",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

@@ -1,0 +1,212 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "alhelali2026_transmissionprinciple_nocondition_to_consulted",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "none",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "We first compared the effect of having no transmission principles (baseline=“no condition\") against having other transmission principles and found that “no condition\" ranks lower than all the other principles; adding transmission principles results in higher acceptability than “no condition” in ≥ 73% of cases.",
+        "location": "Page 7",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Consulting users before editing increases acceptability of sharing compared to no transmission principle, consistent with Communication Privacy Management theory.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026_transmissionprinciple_nocondition_to_rules",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "none",
+          "to": "condition_text=If agreed rules are followed"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "We first compared the effect of having no transmission principles (baseline=“no condition\") against having other transmission principles and found that “no condition\" ranks lower than all the other principles; adding transmission principles results in higher acceptability than “no condition” in ≥ 73% of cases.",
+        "location": "Page 7",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Following agreed rules increases acceptability of sharing compared to no transmission principle, supporting boundary coordination in CPM.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026_transmissionprinciple_nocondition_to_reversible",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "none",
+          "to": "condition_text=If the action can be reversed"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "We first compared the effect of having no transmission principles (baseline=“no condition\") against having other transmission principles and found that “no condition\" ranks lower than all the other principles; adding transmission principles results in higher acceptability than “no condition” in ≥ 73% of cases.",
+        "location": "Page 7",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Allowing reversibility increases acceptability of sharing compared to no transmission principle, aligning with CPM's emphasis on control.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026_transmissionprinciple_nocondition_to_backup",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "none",
+          "to": "condition_text=If there is a backup"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "We first compared the effect of having no transmission principles (baseline=“no condition\") against having other transmission principles and found that “no condition\" ranks lower than all the other principles; adding transmission principles results in higher acceptability than “no condition” in ≥ 73% of cases.",
+        "location": "Page 7",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Having a backup increases acceptability of sharing compared to no transmission principle, reflecting CPM's focus on risk mitigation.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026_recipient_family_to_relative",
+        "parameter": "recipient",
+        "change": {
+          "from": "close_family",
+          "to": "relative"
+        },
+        "direction": "no_change",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "significant differences were found (Holm–Bonferroni-adjusted 𝑝 < .001), except for Family Member vs. Relative (𝑝 = .085)",
+        "location": "Page 7",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.085,
+          "significant": false
+        },
+        "rationale": "No significant difference in acceptability between family member and relative as recipient, indicating similar boundary placement in CPM.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026_recipient_closefriend_to_distantfriend",
+        "parameter": "recipient",
+        "change": {
+          "from": "close_friend",
+          "to": "distant_friend"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "In the ranking of “close friend\" against “distant friend\" and “co-worker,\" it ranks higher than “distant friend,” scoring higher acceptability in 50% of cases",
+        "location": "Page 7",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Sharing with a distant friend is less acceptable than with a close friend, consistent with CPM's privacy boundary gradation.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026_recipient_distantfriend_to_coworker",
+        "parameter": "recipient",
+        "change": {
+          "from": "distant_friend",
+          "to": "coworker"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "Lastly, in the comparison of “distant friend\" against “co-worker,\" “co-worker\" results in significantly higher scores of acceptability in 47% of cases.",
+        "location": "Page 7",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Sharing with a coworker is more acceptable than with a distant friend, reflecting CPM's context-dependent boundary coordination.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

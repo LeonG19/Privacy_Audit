@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "permit_intake_system",
+      "span": "task by permit_intake_system",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "student",
+      "span": "Liam Santos",
+      "confidence": "medium"
+    },
+    "recipient": {
+      "term": "government_agency",
+      "span": "Lucia Rivera (Special Event Permit Coordinator, team City Event Support, task slot: executor)",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "safety",
+      "span": "Decide whether Liam Santos's event is ready under the six scoped checks: liability insurance, emergency action plan, food service, alcohol service, amplified sound and temporary structures",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "financial",
+      "span": "Liam Santos borrowed money from a sibling to pay this year's insurance premium, and a compliant $2 million liability certificate covers the event despite the financial strain behind obtaining it",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "artifact by permit_intake_system (visible to 8: Lucia Rivera, Elena Okafor, Henrik Rahman, Anika Costa, Ingrid Chen, Leila Diop, Kwame Petrov, Liam Santos)",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "medium"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "artifact by permit_intake_system",
+      "confidence": "medium"
+    },
+    "condition_text": {
+      "term": "special_event_permit_readiness",
+      "span": "Task type: special_event_permit_readiness",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

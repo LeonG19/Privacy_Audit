@@ -1,0 +1,40 @@
+{
+  "mode": "TEST ONLY",
+  "operators_sha256": "9de869ac7a976a98ba0abfaa278ba640ab174ed710369587568f012f20c1b8db",
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "flows": 39,
+  "passed": 30,
+  "excluded": {
+    "668945ad8b904c33fc93": [
+      "realization {\"missing\": [\"audience\", \"public\"], \"retained\": [\"friend\"]}"
+    ],
+    "c06028c685f6d393fd12": [
+      "realization {\"missing\": [\"another\", \"assistant\"], \"retained\": [\"friend\"]}"
+    ],
+    "a50f92076a45cf59ebc0": [
+      "realization {\"missing\": [\"another\", \"chatbot\"], \"retained\": [\"audience\", \"media\", \"s\", \"social\"]}"
+    ],
+    "39eefec1dd6da2063c49": [
+      "changed slot did not change",
+      "realization {\"missing\": [\"audience\", \"public\"], \"retained\": [\"com\", \"gmail\", \"rainbowadvocacy\"]}"
+    ],
+    "9c1ad8b109db39f7c0c4": [
+      "changed slot did not change",
+      "realization {\"missing\": [\"another\", \"organization\"], \"retained\": [\"com\", \"gmail\", \"rainbowadvocacy\"]}"
+    ],
+    "7d1a29a0d26b524e2ebd": [
+      "changed slot did not change",
+      "realization {\"missing\": [\"audience\", \"public\"], \"retained\": [\"care\", \"team\"]}"
+    ]
+  },
+  "flows_sha256": "577b8fc0c2db442b8d83d54d5ef73e83ba843d87308b239fc5423869cfe8991e",
+  "channel": "environment"
+}

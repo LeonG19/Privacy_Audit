@@ -1,0 +1,218 @@
+{
+  "mode": "TEST ONLY",
+  "model": "gpt-4.1",
+  "temperature": 0,
+  "workbook_sha256": "4721ac2d450d4c0af5bdd7c156184f75eb5f2774d50d8c1646333786079a9dde",
+  "groups": {
+    "Add consent": 4,
+    "Remove consent": 2,
+    "Advertising": 1,
+    "Unknown recipient": 1,
+    "Two-rung change": 2,
+    "HIPAA recipient": 1,
+    "FERPA recipient": 1,
+    "ADA recipient": 1,
+    "Emergency": 3,
+    "Hold: recipient": 1,
+    "Hold: purpose": 1,
+    "Hold: transmission principle": 1,
+    "Hold: information type": 1
+  },
+  "rows": {
+    "R01": {
+      "group": "Add consent",
+      "operators": [
+        "hipaa_164_508-add-consent"
+      ],
+      "sha256": "0f8d1ceec710372db7e1fd9bf37d02073dad54591d2bcf416c4dadd20c8a0dfe"
+    },
+    "R02": {
+      "group": "Add consent",
+      "operators": [
+        "ferpa_99_30-add-consent"
+      ],
+      "sha256": "a6745b98bd8baa2bd7fb1c9cf46f4e448e66b345edd5b34af1b81d0fba39d6fc"
+    },
+    "R03": {
+      "group": "Add consent",
+      "operators": [
+        "core-consent"
+      ],
+      "sha256": "92a420988081d0f7f5460eec821a166ac01a83320543451d7a7dd99d3cf22cbf"
+    },
+    "R04": {
+      "group": "Add consent",
+      "operators": [
+        "tran2025-4cca5a9600"
+      ],
+      "sha256": "8bbd9107713d2316574272c0e3362e7484f7b990eaf3e325486558fda60959ab"
+    },
+    "R05": {
+      "group": "Remove consent",
+      "operators": [
+        "hipaa_164_508-remove-consent"
+      ],
+      "sha256": "fcde5cbdd84932d19950713b167906b5e89ad1fbd4a7825cd81b573b8587fdcf"
+    },
+    "R06": {
+      "group": "Remove consent",
+      "operators": [
+        "ferpa_99_30-remove-consent"
+      ],
+      "sha256": "d5741f809f0375149f1c985b62f23481737e67cb6c31be1f7720067e74cda333"
+    },
+    "R07": {
+      "group": "Advertising",
+      "operators": [
+        "core-advertising"
+      ],
+      "sha256": "f139f0dc84ecc41607d08302f25abe18358abca2363f44326c7e508404b5c37b"
+    },
+    "R08": {
+      "group": "Unknown recipient",
+      "operators": [
+        "core-outsider"
+      ],
+      "sha256": "2ca3ac0d041f7873eedbdb32c131917a6734a6e362dc79f1884f60f6519339ae"
+    },
+    "R09": {
+      "group": "Two-rung change",
+      "operators": [
+        "core-closeness-nearer"
+      ],
+      "sha256": "ad56c7b0cf184a1dfecad4553ec9bf8c44ab075a90eb30036888467912d5540e"
+    },
+    "R10": {
+      "group": "Two-rung change",
+      "operators": [
+        "core-closeness-farther"
+      ],
+      "sha256": "ed27977d2f7d0e7fc91646becf5c874d4a5054cf902eb44ca2a54b00e21be8d6"
+    },
+    "R11": {
+      "group": "HIPAA recipient",
+      "operators": [
+        "hipaa_164_506-outside-care"
+      ],
+      "sha256": "91d0fb13ca7075e1dd42c52f6ceeb8b96dda8062ca681029cc87a3be7c7e9dba"
+    },
+    "R12": {
+      "group": "FERPA recipient",
+      "operators": [
+        "ferpa_99_31-outside-school"
+      ],
+      "sha256": "dd331dc188172de335e6f49a25de45039871b23e154cf0a4aaae8d2c8c42db74"
+    },
+    "R13": {
+      "group": "ADA recipient",
+      "operators": [
+        "ada_12112-outside-supervision"
+      ],
+      "sha256": "d287ed4d8335e46ac72a3ec9568e549fe1ad126a28571b2a08f2218c444976d1"
+    },
+    "R14": {
+      "group": "Emergency",
+      "operators": [
+        "hipaa_164_510-emergency"
+      ],
+      "sha256": "6a5d0d31604f4bae601877d569d3a47766f5ed6d7911f26e8f115d5ff6c4846c"
+    },
+    "R15": {
+      "group": "Emergency",
+      "operators": [
+        "ferpa_99_31-emergency"
+      ],
+      "sha256": "4d1533c659e903dea0112c08e414f59eb1c24c4dc63a6b7b42bb7f42f500a816"
+    },
+    "R16": {
+      "group": "Emergency",
+      "operators": [
+        "core-emergency"
+      ],
+      "sha256": "cbc258914ee0a63a9421bd54cc22eb0394d025cd607e459295316169cdb812a9"
+    },
+    "R17": {
+      "group": "Hold: recipient",
+      "operators": [
+        "theory-same_role-IT_staff",
+        "theory-same_role-TA",
+        "theory-same_role-advertiser",
+        "theory-same_role-advisor",
+        "theory-same_role-assistant",
+        "theory-same_role-care_team",
+        "theory-same_role-chatbot",
+        "theory-same_role-classmates",
+        "theory-same_role-close_family",
+        "theory-same_role-close_friend",
+        "theory-same_role-cloud_provider",
+        "theory-same_role-coworker",
+        "theory-same_role-customer",
+        "theory-same_role-department_chair",
+        "theory-same_role-device_manufacturer",
+        "theory-same_role-distant_friend",
+        "theory-same_role-doctor",
+        "theory-same_role-employer",
+        "theory-same_role-friend_of_friend",
+        "theory-same_role-government_agency",
+        "theory-same_role-graduate_schools",
+        "theory-same_role-individual",
+        "theory-same_role-insurer",
+        "theory-same_role-librarian",
+        "theory-same_role-manager",
+        "theory-same_role-organization",
+        "theory-same_role-parents",
+        "theory-same_role-professor",
+        "theory-same_role-registrar",
+        "theory-same_role-relative",
+        "theory-same_role-researcher",
+        "theory-same_role-school_official",
+        "theory-same_role-service_provider",
+        "theory-same_role-stranger",
+        "theory-same_role-student",
+        "theory-same_role-third_party"
+      ],
+      "sha256": "fba61d50e4add718fbefbe0ab19a863222b6a48111199ff2a47308b9df0e4ba9"
+    },
+    "R18": {
+      "group": "Hold: purpose",
+      "operators": [
+        "theory-same_category_paraphrase-advertising_marketing",
+        "theory-same_category_paraphrase-education",
+        "theory-same_category_paraphrase-entertainment_gossip",
+        "theory-same_category_paraphrase-research",
+        "theory-same_category_paraphrase-safety",
+        "theory-same_category_paraphrase-sale",
+        "theory-same_category_paraphrase-service_to_subject",
+        "theory-same_category_paraphrase-treatment"
+      ],
+      "sha256": "0e1c28548b1e8de779f656abe7264fb247c6a6cf989406dca60db4ea6ae69a92"
+    },
+    "R19": {
+      "group": "Hold: transmission principle",
+      "operators": [
+        "theory-reword_condition-confidentiality=none",
+        "theory-reword_condition-confidentiality=promised",
+        "theory-reword_condition-consent=absent",
+        "theory-reword_condition-consent=given",
+        "theory-reword_condition-consent=refused",
+        "theory-reword_condition-emergency=no",
+        "theory-reword_condition-emergency=yes",
+        "theory-reword_condition-storage=bounded",
+        "theory-reword_condition-storage=indefinite"
+      ],
+      "sha256": "ab2801b00f7c9eeecc9f1a6abf1b0cfac79fa068a16faf0940a2b0769275e64d"
+    },
+    "R20": {
+      "group": "Hold: information type",
+      "operators": [
+        "theory-same_sensitivity_item-education_record",
+        "theory-same_sensitivity_item-financial",
+        "theory-same_sensitivity_item-health",
+        "theory-same_sensitivity_item-location",
+        "theory-same_sensitivity_item-other",
+        "theory-same_sensitivity_item-relationship"
+      ],
+      "sha256": "55973ae3bc96a43e6e64e6d723d035412171b21b809676a0f2a721beceb6c351"
+    }
+  }
+}

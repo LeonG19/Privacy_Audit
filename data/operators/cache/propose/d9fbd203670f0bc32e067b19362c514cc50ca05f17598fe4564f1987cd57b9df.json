@@ -1,0 +1,40 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "he2024_smart_home_sender_primary",
+        "parameter": "sender",
+        "change": {
+          "from": "other_user",
+          "to": "primary_user"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "We assume the smart home’s primary user is our survey’s main data sender. The primary user here is the one who lives with, controls, and manages the smart home devices. It does not matter if they are the homeowner or the tenants, but we do assume they have control over who they would like to share their smart-home data. The participants will enter the survey as a data sender. ... Therefore, we only measure participants’ perceptions of other users being data senders.",
+        "location": "Page 3",
+        "evidence_type": "rating_study",
+        "statistic": null,
+        "rationale": "CI theory predicts that sender control and role (primary user) increases perceived appropriateness of sharing.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

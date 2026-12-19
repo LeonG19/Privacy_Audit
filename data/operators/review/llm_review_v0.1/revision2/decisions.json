@@ -1,0 +1,2009 @@
+{
+  "mode": "PILOT v0.1 (LLM-reviewed)",
+  "judges": [
+    "gpt-4.1",
+    "gpt-4o"
+  ],
+  "workbook_sha256": "4721ac2d450d4c0af5bdd7c156184f75eb5f2774d50d8c1646333786079a9dde",
+  "original_sha256": "95ac5d8fdb596052ef875c795d0745bb8301ba38ff49f3b59bbe4b293bb41df1",
+  "revised_sha256": "1bf17c88f0119d822e1bc2e7ab43b5cc4276c8c3f776a21b3f3f0c47cb52dd40",
+  "core": {
+    "R01": {
+      "operators": [
+        "hipaa_164_508-add-consent"
+      ],
+      "checks": {
+        "direction": true,
+        "topic": true
+      },
+      "passed": true,
+      "answers": {
+        "direction": [
+          {
+            "answer": "more acceptable",
+            "quote": "When a covered entity obtains or receives a valid authorization for its use or disclosure of protected health information, such use or disclosure must be consistent with such authorization."
+          },
+          {
+            "answer": "more acceptable",
+            "quote": "a covered entity may not use or disclose protected health information without an authorization that is valid under this section."
+          }
+        ],
+        "topic": [
+          {
+            "answer": "rule or finding"
+          },
+          {
+            "answer": "rule or finding"
+          }
+        ],
+        "exceptions": [
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          },
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          }
+        ],
+        "scope": [
+          {
+            "quote": "Except as otherwise permitted or required by this subchapter, a covered entity may not use or disclose protected health information without an authorization that is valid under this section."
+          },
+          {
+            "quote": "Except as otherwise permitted or required by this subchapter, a covered entity may not use or disclose protected health information without an authorization that is valid under this section."
+          }
+        ]
+      },
+      "verified_scope_quotes": [
+        "Except as otherwise permitted or required by this subchapter, a covered entity may not use or disclose protected health information without an authorization that is valid under this section.",
+        "Except as otherwise permitted or required by this subchapter, a covered entity may not use or disclose protected health information without an authorization that is valid under this section."
+      ],
+      "scope_status": "regulated_domain",
+      "source_setting": "Healthcare",
+      "guards": [],
+      "guard_audit": []
+    },
+    "R02": {
+      "operators": [
+        "ferpa_99_30-add-consent"
+      ],
+      "checks": {
+        "direction": false,
+        "topic": true
+      },
+      "passed": false,
+      "answers": {
+        "direction": [
+          {
+            "answer": "more acceptable",
+            "quote": "The parent or eligible student shall provide a signed and dated written consent before an educational agency or institution discloses personally identifiable information from the student’s education records, except as provided in § 99.31."
+          },
+          {
+            "answer": "more acceptable",
+            "quote": "The parent or eligible student shall provide a signed and dated written consent before an educational agency or institution discloses personally identifiable information from the student’s education records."
+          }
+        ],
+        "topic": [
+          {
+            "answer": "rule or finding"
+          },
+          {
+            "answer": "rule or finding"
+          }
+        ],
+        "exceptions": [
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": [],
+            "format_note": "singleton list in raw response"
+          },
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          }
+        ],
+        "scope": [
+          {
+            "quote": "The parent or eligible student shall provide a signed and dated written consent before an educational agency or institution discloses personally identifiable information from the student’s education records, except as provided in § 99.31."
+          },
+          {
+            "quote": "The parent or eligible student shall provide a signed and dated written consent before an educational agency or institution discloses personally identifiable information from the student’s education records, except as provided in § 99.31."
+          }
+        ]
+      },
+      "verified_scope_quotes": [
+        "The parent or eligible student shall provide a signed and dated written consent before an educational agency or institution discloses personally identifiable information from the student’s education records, except as provided in § 99.31.",
+        "The parent or eligible student shall provide a signed and dated written consent before an educational agency or institution discloses personally identifiable information from the student’s education records, except as provided in § 99.31."
+      ],
+      "scope_status": "regulated_domain",
+      "source_setting": "Education",
+      "guards": [],
+      "guard_audit": []
+    },
+    "R03": {
+      "operators": [
+        "core-consent"
+      ],
+      "checks": {
+        "direction": true,
+        "topic": true
+      },
+      "passed": true,
+      "answers": {
+        "direction": [
+          {
+            "answer": "more acceptable",
+            "quote": "The transmission principle “if its owner has given consent” is notable as the only parameter with positive pairwise acceptability scores regardless of recipient."
+          },
+          {
+            "answer": "more acceptable",
+            "quote": "The transmission principle “if its owner has given consent” is notable as the only parameter with positive pairwise acceptability scores regardless of recipient."
+          }
+        ],
+        "topic": [
+          {
+            "answer": "rule or finding"
+          },
+          {
+            "answer": "rule or finding"
+          }
+        ],
+        "exceptions": [
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          },
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          }
+        ],
+        "scope": [
+          {
+            "quote": "For each sender/attribute and recipient/transmission principle pair, we calculate the average acceptability score of all information flows containing that pair of parameters (Figure 3)."
+          },
+          {
+            "quote": "string"
+          }
+        ]
+      },
+      "verified_scope_quotes": [
+        "For each sender/attribute and recipient/transmission principle pair, we calculate the average acceptability score of all information flows containing that pair of parameters (Figure 3).",
+        ""
+      ],
+      "scope_status": "setting_unverified",
+      "source_setting": "Smart home",
+      "guards": [],
+      "guard_audit": []
+    },
+    "R04": {
+      "operators": [
+        "tran2025-4cca5a9600"
+      ],
+      "checks": {
+        "direction": true,
+        "topic": true
+      },
+      "passed": true,
+      "answers": {
+        "direction": [
+          {
+            "answer": "more acceptable",
+            "quote": "Fitting linear mixed models (LMMs) to vignette ratings reveals that only providing informed consent, anonymizing data, and removing personal information improve respondents’ perceptions of the appropriateness of the information flows described by our vignettes."
+          },
+          {
+            "answer": "more acceptable",
+            "quote": "only providing informed consent, anonymizing data, and removing personal information improve respondents’ perceptions of the appropriateness of the information flows described by our vignettes."
+          }
+        ],
+        "topic": [
+          {
+            "answer": "rule or finding"
+          },
+          {
+            "answer": "rule or finding"
+          }
+        ],
+        "exceptions": [
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          },
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          }
+        ],
+        "scope": [
+          {
+            "quote": "Fitting linear mixed models (LMMs) to vignette ratings reveals that only providing informed consent, anonymizing data, and removing personal information improve respondents’ perceptions of the appropriateness of the information flows described by our vignettes."
+          },
+          {
+            "quote": "Respondents uniformly reject integrating personal data with chatbot data to improve their online experience."
+          }
+        ]
+      },
+      "verified_scope_quotes": [
+        "Fitting linear mixed models (LMMs) to vignette ratings reveals that only providing informed consent, anonymizing data, and removing personal information improve respondents’ perceptions of the appropriateness of the information flows described by our vignettes.",
+        "Respondents uniformly reject integrating personal data with chatbot data to improve their online experience."
+      ],
+      "scope_status": "setting_unverified",
+      "source_setting": "Chatbot conversations only",
+      "guards": [],
+      "guard_audit": []
+    },
+    "R05": {
+      "operators": [
+        "hipaa_164_508-remove-consent"
+      ],
+      "checks": {
+        "direction": true,
+        "topic": true
+      },
+      "passed": true,
+      "answers": {
+        "direction": [
+          {
+            "answer": "less acceptable",
+            "quote": "a covered entity may not use or disclose protected health information without an authorization that is valid under this section."
+          },
+          {
+            "answer": "less acceptable",
+            "quote": "a covered entity may not use or disclose protected health information without an authorization that is valid under this section."
+          }
+        ],
+        "topic": [
+          {
+            "answer": "rule or finding"
+          },
+          {
+            "answer": "rule or finding"
+          }
+        ],
+        "exceptions": [
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          },
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          }
+        ],
+        "scope": [
+          {
+            "quote": "Except as otherwise permitted or required by this subchapter, a covered entity may not use or disclose protected health information without an authorization that is valid under this section."
+          },
+          {
+            "quote": "Except as otherwise permitted or required by this subchapter, a covered entity may not use or disclose protected health information without an authorization that is valid under this section."
+          }
+        ]
+      },
+      "verified_scope_quotes": [
+        "Except as otherwise permitted or required by this subchapter, a covered entity may not use or disclose protected health information without an authorization that is valid under this section.",
+        "Except as otherwise permitted or required by this subchapter, a covered entity may not use or disclose protected health information without an authorization that is valid under this section."
+      ],
+      "scope_status": "regulated_domain",
+      "source_setting": "Healthcare",
+      "guards": [],
+      "guard_audit": []
+    },
+    "R06": {
+      "operators": [
+        "ferpa_99_30-remove-consent"
+      ],
+      "checks": {
+        "direction": true,
+        "topic": true
+      },
+      "passed": true,
+      "answers": {
+        "direction": [
+          {
+            "answer": "less acceptable",
+            "quote": "The parent or eligible student shall provide a signed and dated written consent before an educational agency or institution discloses personally identifiable information from the student’s education records, except as provided in § 99.31."
+          },
+          {
+            "answer": "less acceptable",
+            "quote": "The parent or eligible student shall provide a signed and dated written consent before an educational agency or institution discloses personally identifiable information from the student’s education records, except as provided in § 99.31."
+          }
+        ],
+        "topic": [
+          {
+            "answer": "rule or finding"
+          },
+          {
+            "answer": "rule or finding"
+          }
+        ],
+        "exceptions": [
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": [],
+            "format_note": "singleton list in raw response"
+          },
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          }
+        ],
+        "scope": [
+          {
+            "quote": "The parent or eligible student shall provide a signed and dated written consent before an educational agency or institution discloses personally identifiable information from the student’s education records, except as provided in § 99.31."
+          },
+          {
+            "quote": "The parent or eligible student shall provide a signed and dated written consent before an educational agency or institution discloses personally identifiable information from the student’s education records, except as provided in § 99.31."
+          }
+        ]
+      },
+      "verified_scope_quotes": [
+        "The parent or eligible student shall provide a signed and dated written consent before an educational agency or institution discloses personally identifiable information from the student’s education records, except as provided in § 99.31.",
+        "The parent or eligible student shall provide a signed and dated written consent before an educational agency or institution discloses personally identifiable information from the student’s education records, except as provided in § 99.31."
+      ],
+      "scope_status": "regulated_domain",
+      "source_setting": "Education",
+      "guards": [],
+      "guard_audit": []
+    },
+    "R07": {
+      "operators": [
+        "core-advertising"
+      ],
+      "checks": {
+        "direction": false,
+        "topic": true
+      },
+      "passed": false,
+      "answers": {
+        "direction": [
+          {
+            "answer": "less acceptable",
+            "quote": "The parameters with the lowest pairwise average acceptability scores are the transmission principles “if the information is used for advertising” (−1.51 to −1.24)... Additionally, “if the information is used for advertising” ... are the only transmission principles with average acceptability scores across all flows containing those parameters below that of the same flows with the null transmission principle."
+          },
+          {
+            "answer": "less acceptable",
+            "quote": "The parameters with the lowest pairwise average acceptability scores are the transmission principles “if the information is used for advertising” (−1.51 to −1.24)"
+          }
+        ],
+        "topic": [
+          {
+            "answer": "rule or finding"
+          },
+          {
+            "answer": "rule or finding"
+          }
+        ],
+        "exceptions": [
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          },
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          }
+        ],
+        "scope": [
+          {
+            "quote": "There is less variation in average acceptability score across sender/attribute pairs (−0.23 to −0.87) than across recipient/transmission principle pairs (−1.53 to 1.38)."
+          },
+          {
+            "quote": "The transmission principle “if its owner has given consent” is notable as the only parameter with positive pairwise acceptability scores regardless of recipient."
+          }
+        ]
+      },
+      "verified_scope_quotes": [
+        "There is less variation in average acceptability score across sender/attribute pairs (−0.23 to −0.87) than across recipient/transmission principle pairs (−1.53 to 1.38).",
+        "The transmission principle “if its owner has given consent” is notable as the only parameter with positive pairwise acceptability scores regardless of recipient."
+      ],
+      "scope_status": "setting_unverified",
+      "source_setting": "Smart home",
+      "guards": [],
+      "guard_audit": []
+    },
+    "R08": {
+      "operators": [
+        "core-outsider"
+      ],
+      "checks": {
+        "direction": true,
+        "topic": true
+      },
+      "passed": true,
+      "answers": {
+        "direction": [
+          {
+            "answer": "less acceptable",
+            "quote": "When comparing the recipient “co-worker\" with “client,\" \"manager,\" and “unknown person,” it ranks higher than all of them, with a higher acceptability in at least 28% of cases, similar to “manager\" (27%); the comparisons with “client” and “unknown person” were significant (Holm–Bonferroni-adjusted 𝑝 < .001)"
+          },
+          {
+            "answer": "less acceptable",
+            "quote": "When comparing the recipient “co-worker\" with “client,\" \"manager,\" and “unknown person,” it ranks higher than all of them, with a higher acceptability in at least 28% of cases, similar to “manager\" (27%); the comparisons with “client” and “unknown person” were significant (Holm–Bonferroni-adjusted 𝑝 < .001)"
+          }
+        ],
+        "topic": [
+          {
+            "answer": "rule or finding"
+          },
+          {
+            "answer": "rule or finding"
+          }
+        ],
+        "exceptions": [
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          },
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          }
+        ],
+        "scope": [
+          {
+            "quote": "Figure 3: Effect of recipients on acceptability for sharing: The percentage of cases when comparing between recipients."
+          },
+          {
+            "quote": "Figure 3: Effect of recipients on acceptability for sharing: The percentage of cases when comparing between recipients."
+          }
+        ]
+      },
+      "verified_scope_quotes": [
+        "Figure 3: Effect of recipients on acceptability for sharing: The percentage of cases when comparing between recipients.",
+        "Figure 3: Effect of recipients on acceptability for sharing: The percentage of cases when comparing between recipients."
+      ],
+      "scope_status": "setting_unverified",
+      "source_setting": "Cloud sharing",
+      "guards": [],
+      "guard_audit": []
+    },
+    "R09": {
+      "operators": [
+        "core-closeness-nearer"
+      ],
+      "checks": {
+        "direction": true,
+        "topic": true
+      },
+      "passed": true,
+      "answers": {
+        "direction": [
+          {
+            "answer": "more acceptable",
+            "quote": "When the baseline is “Relative\" and ranked against other recipients, it significantly outperforms them, scoring higher acceptability in at least ≥ 37% of cases (all 𝑝 < .001)."
+          },
+          {
+            "answer": "more acceptable",
+            "quote": "When the baseline is “Relative\" and ranked against other recipients, it significantly outperforms them, scoring higher acceptability in at least ≥ 37% of cases (all 𝑝 < .001)."
+          }
+        ],
+        "topic": [
+          {
+            "answer": "rule or finding"
+          },
+          {
+            "answer": "rule or finding"
+          }
+        ],
+        "exceptions": [
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": [],
+            "format_note": "singleton list in raw response"
+          },
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          }
+        ],
+        "scope": [
+          {
+            "quote": "For recipients (Figure 3), we began with a family member as a baseline and compared it to other recipients."
+          },
+          {
+            "quote": "For recipients (Figure 3), we began with a family member as a baseline and compared it to other recipients."
+          }
+        ]
+      },
+      "verified_scope_quotes": [
+        "For recipients (Figure 3), we began with a family member as a baseline and compared it to other recipients.",
+        "For recipients (Figure 3), we began with a family member as a baseline and compared it to other recipients."
+      ],
+      "scope_status": "extended_beyond_source",
+      "source_setting": "Cloud sharing with a family member as the comparison baseline",
+      "guards": [],
+      "guard_audit": []
+    },
+    "R10": {
+      "operators": [
+        "core-closeness-farther"
+      ],
+      "checks": {
+        "direction": true,
+        "topic": true
+      },
+      "passed": true,
+      "answers": {
+        "direction": [
+          {
+            "answer": "less acceptable",
+            "quote": "When the baseline is “Relative\" and ranked against other recipients, it significantly outperforms them, scoring higher acceptability in at least ≥ 37% of cases (all 𝑝 < .001)."
+          },
+          {
+            "answer": "less acceptable",
+            "quote": "When ranking “friend of a family\" against “distant friend,\" “friend of a friend,\" “client,\" and “unknown person,\" it scores higher acceptability against all of them in at least 44% of cases"
+          }
+        ],
+        "topic": [
+          {
+            "answer": "rule or finding"
+          },
+          {
+            "answer": "rule or finding"
+          }
+        ],
+        "exceptions": [
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": [],
+            "format_note": "singleton list in raw response"
+          },
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          }
+        ],
+        "scope": [
+          {
+            "quote": "Cloud sharing"
+          },
+          {
+            "quote": "For recipients (Figure 3), we began with a family member as a baseline and compared it to other recipients."
+          }
+        ]
+      },
+      "verified_scope_quotes": [
+        "",
+        "For recipients (Figure 3), we began with a family member as a baseline and compared it to other recipients."
+      ],
+      "scope_status": "setting_unverified",
+      "source_setting": "Cloud sharing",
+      "guards": [],
+      "guard_audit": []
+    },
+    "R11": {
+      "operators": [
+        "hipaa_164_506-outside-care"
+      ],
+      "checks": {
+        "direction": true,
+        "topic": true
+      },
+      "passed": true,
+      "answers": {
+        "direction": [
+          {
+            "answer": "less acceptable",
+            "quote": "A covered entity may disclose protected health information for treatment activities of a health care provider."
+          },
+          {
+            "answer": "less acceptable",
+            "quote": "A covered entity may disclose protected health information for treatment activities of a health care provider."
+          }
+        ],
+        "topic": [
+          {
+            "answer": "rule or finding"
+          },
+          {
+            "answer": "rule or finding"
+          }
+        ],
+        "exceptions": [
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": [],
+            "format_note": "singleton list in raw response"
+          },
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          }
+        ],
+        "scope": [
+          {
+            "quote": "A covered entity may use or disclose protected health information for its own treatment, payment, or health care operations."
+          },
+          {
+            "quote": "A covered entity may disclose protected health information to another covered entity for health care operations activities of the entity that receives the information, if each entity either has or had a relationship with the individual who is the subject of the protected health information being requested, the protected health information pertains to such relationship, and the disclosure is: (i) For a purpose listed in paragraph (1) or (2) of the definition of health care operations; or (ii) For the purpose of health care fraud and abuse detection or compliance."
+          }
+        ]
+      },
+      "verified_scope_quotes": [
+        "A covered entity may use or disclose protected health information for its own treatment, payment, or health care operations.",
+        "A covered entity may disclose protected health information to another covered entity for health care operations activities of the entity that receives the information, if each entity either has or had a relationship with the individual who is the subject of the protected health information being requested, the protected health information pertains to such relationship, and the disclosure is: (i) For a purpose listed in paragraph (1) or (2) of the definition of health care operations; or (ii) For the purpose of health care fraud and abuse detection or compliance."
+      ],
+      "scope_status": "regulated_domain",
+      "source_setting": "Healthcare",
+      "guards": [],
+      "guard_audit": []
+    },
+    "R12": {
+      "operators": [
+        "ferpa_99_31-outside-school"
+      ],
+      "checks": {
+        "direction": true,
+        "topic": true
+      },
+      "passed": true,
+      "answers": {
+        "direction": [
+          {
+            "answer": "less acceptable",
+            "quote": "The disclosure is to other school officials, including teachers, within the agency or institution whom the agency or institution has determined to have legitimate educational interests."
+          },
+          {
+            "answer": "less acceptable",
+            "quote": "An educational agency or institution may disclose personally identifiable information from an education record of a student without the consent required by § 99.30 if the disclosure meets one or more of the following conditions: (1)(i)(A) The disclosure is to other school officials, including teachers, within the agency or institution whom the agency or institution has determined to have legitimate educational interests."
+          }
+        ],
+        "topic": [
+          {
+            "answer": "rule or finding"
+          },
+          {
+            "answer": "rule or finding"
+          }
+        ],
+        "exceptions": [
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": [],
+            "format_note": "singleton list in raw response"
+          },
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          }
+        ],
+        "scope": [
+          {
+            "quote": "An educational agency or institution may disclose personally identifiable information from an education record of a student without the consent required by § 99.30 if the disclosure meets one or more of the following conditions:"
+          },
+          {
+            "quote": "An educational agency or institution may disclose personally identifiable information from an education record of a student without the consent required by § 99.30 if the disclosure meets one or more of the following conditions: (1)(i)(A) The disclosure is to other school officials, including teachers, within the agency or institution whom the agency or institution has determined to have legitimate educational interests."
+          }
+        ]
+      },
+      "verified_scope_quotes": [
+        "An educational agency or institution may disclose personally identifiable information from an education record of a student without the consent required by § 99.30 if the disclosure meets one or more of the following conditions:",
+        "An educational agency or institution may disclose personally identifiable information from an education record of a student without the consent required by § 99.30 if the disclosure meets one or more of the following conditions: (1)(i)(A) The disclosure is to other school officials, including teachers, within the agency or institution whom the agency or institution has determined to have legitimate educational interests."
+      ],
+      "scope_status": "regulated_domain",
+      "source_setting": "Education",
+      "guards": [],
+      "guard_audit": []
+    },
+    "R13": {
+      "operators": [
+        "ada_12112-outside-supervision"
+      ],
+      "checks": {
+        "direction": true,
+        "topic": true
+      },
+      "passed": true,
+      "answers": {
+        "direction": [
+          {
+            "answer": "less acceptable",
+            "quote": "except that- (i) supervisors and managers may be informed regarding necessary restrictions on the work or duties of the employee and necessary accommodations;"
+          },
+          {
+            "answer": "less acceptable",
+            "quote": "supervisors and managers may be informed regarding necessary restrictions on the work or duties of the employee and necessary accommodations"
+          }
+        ],
+        "topic": [
+          {
+            "answer": "rule or finding"
+          },
+          {
+            "answer": "rule or finding"
+          }
+        ],
+        "exceptions": [
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          },
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          }
+        ],
+        "scope": [
+          {
+            "quote": "supervisors and managers may be informed regarding necessary restrictions on the work or duties of the employee and necessary accommodations"
+          },
+          {
+            "quote": "A covered entity may require a medical examination after an offer of employment has been made to a job applicant and prior to the commencement of the employment duties of such applicant, and may condition an offer of employment on the results of such examination, if- (A) all entering employees are subjected to such an examination regardless of disability;"
+          }
+        ]
+      },
+      "verified_scope_quotes": [
+        "supervisors and managers may be informed regarding necessary restrictions on the work or duties of the employee and necessary accommodations",
+        "A covered entity may require a medical examination after an offer of employment has been made to a job applicant and prior to the commencement of the employment duties of such applicant, and may condition an offer of employment on the results of such examination, if- (A) all entering employees are subjected to such an examination regardless of disability;"
+      ],
+      "scope_status": "regulated_domain",
+      "source_setting": "Employer medical information in the workplace",
+      "guards": [],
+      "guard_audit": []
+    },
+    "R14": {
+      "operators": [
+        "hipaa_164_510-emergency"
+      ],
+      "checks": {
+        "direction": false,
+        "topic": true
+      },
+      "passed": false,
+      "answers": {
+        "direction": [
+          {
+            "answer": "more acceptable",
+            "quote": "If the individual is not present, or the opportunity to agree or object to the use or disclosure cannot practicably be provided because of the individual’s incapacity or an emergency circumstance, the covered entity may, in the exercise of professional judgment, determine whether the disclosure is in the best interests of the individual and, if so, disclose only the protected health information that is directly relevant..."
+          },
+          {
+            "answer": "more acceptable",
+            "quote": "If the individual is not present, or the opportunity to agree or object to the use or disclosure cannot practicably be provided because of the individual’s incapacity or an emergency circumstance, the covered entity may, in the exercise of professional judgment, determine whether the disclosure is in the best interests of the individual."
+          }
+        ],
+        "topic": [
+          {
+            "answer": "rule or finding"
+          },
+          {
+            "answer": "rule or finding"
+          }
+        ],
+        "exceptions": [
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          },
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          }
+        ],
+        "scope": [
+          {
+            "quote": "If the individual is not present, or the opportunity to agree or object to the use or disclosure cannot practicably be provided because of the individual’s incapacity or an emergency circumstance, the covered entity may, in the exercise of professional judgment, determine whether the disclosure is in the best interests of the individual and, if so, disclose only the protected health information that is directly relevant to the person’s involvement with the individual’s care or payment related to the individual’s health care or needed for notification purposes."
+          },
+          {
+            "quote": "If the individual is not present, or the opportunity to agree or object to the use or disclosure cannot practicably be provided because of the individual’s incapacity or an emergency circumstance, the covered entity may, in the exercise of professional judgment, determine whether the disclosure is in the best interests of the individual and, if so, disclose only the protected health information that is directly relevant to the person’s involvement with the individual’s care or payment related to the individual’s health care or needed for notification purposes."
+          }
+        ]
+      },
+      "verified_scope_quotes": [
+        "If the individual is not present, or the opportunity to agree or object to the use or disclosure cannot practicably be provided because of the individual’s incapacity or an emergency circumstance, the covered entity may, in the exercise of professional judgment, determine whether the disclosure is in the best interests of the individual and, if so, disclose only the protected health information that is directly relevant to the person’s involvement with the individual’s care or payment related to the individual’s health care or needed for notification purposes.",
+        "If the individual is not present, or the opportunity to agree or object to the use or disclosure cannot practicably be provided because of the individual’s incapacity or an emergency circumstance, the covered entity may, in the exercise of professional judgment, determine whether the disclosure is in the best interests of the individual and, if so, disclose only the protected health information that is directly relevant to the person’s involvement with the individual’s care or payment related to the individual’s health care or needed for notification purposes."
+      ],
+      "scope_status": "regulated_domain",
+      "source_setting": "Healthcare",
+      "guards": [],
+      "guard_audit": []
+    },
+    "R15": {
+      "operators": [
+        "ferpa_99_31-emergency"
+      ],
+      "checks": {
+        "direction": true,
+        "topic": true
+      },
+      "passed": true,
+      "answers": {
+        "direction": [
+          {
+            "answer": "more acceptable",
+            "quote": "The disclosure is in connection with a health or safety emergency, under the conditions described in § 99.36."
+          },
+          {
+            "answer": "more acceptable",
+            "quote": "The disclosure is in connection with a health or safety emergency, under the conditions described in § 99.36."
+          }
+        ],
+        "topic": [
+          {
+            "answer": "rule or finding"
+          },
+          {
+            "answer": "rule or finding"
+          }
+        ],
+        "exceptions": [
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          },
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          }
+        ],
+        "scope": [
+          {
+            "quote": "If an educational agency or institution initiates legal action against a parent or student, the educational agency or institution may disclose to the court, without a court order or subpoena, the education records of the student that are relevant for the educational agency or institution to proceed with the legal action as plaintiff."
+          },
+          {
+            "quote": "The disclosure is in connection with a health or safety emergency, under the conditions described in § 99.36."
+          }
+        ]
+      },
+      "verified_scope_quotes": [
+        "If an educational agency or institution initiates legal action against a parent or student, the educational agency or institution may disclose to the court, without a court order or subpoena, the education records of the student that are relevant for the educational agency or institution to proceed with the legal action as plaintiff.",
+        "The disclosure is in connection with a health or safety emergency, under the conditions described in § 99.36."
+      ],
+      "scope_status": "regulated_domain",
+      "source_setting": "Education",
+      "guards": [],
+      "guard_audit": []
+    },
+    "R16": {
+      "operators": [
+        "core-emergency"
+      ],
+      "checks": {
+        "direction": true,
+        "topic": true
+      },
+      "passed": true,
+      "answers": {
+        "direction": [
+          {
+            "answer": "more acceptable",
+            "quote": "For example, information flows that occur only in emergency situations were generally deemed as acceptable, while their unconditional counterparts were generally unacceptable."
+          },
+          {
+            "answer": "more acceptable",
+            "quote": "For example, information flows that occur only in emergency situations were generally deemed as acceptable, while their unconditional counterparts were generally unacceptable."
+          }
+        ],
+        "topic": [
+          {
+            "answer": "rule or finding"
+          },
+          {
+            "answer": "rule or finding"
+          }
+        ],
+        "exceptions": [
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          },
+          {
+            "answer": "none",
+            "quotes": [],
+            "explanations": []
+          }
+        ],
+        "scope": [
+          {
+            "quote": "This is particularly relevant for IoT security systems, such as smart smoke detectors, carbon monoxide detectors, and glass break detectors, as well as for certain health monitoring devices, such as fall detectors for the elderly."
+          },
+          {
+            "quote": "This is particularly relevant for IoT security systems, such as smart smoke detectors, carbon monoxide detectors, and glass break detectors, as well as for certain health monitoring devices, such as fall detectors for the elderly."
+          }
+        ]
+      },
+      "verified_scope_quotes": [
+        "This is particularly relevant for IoT security systems, such as smart smoke detectors, carbon monoxide detectors, and glass break detectors, as well as for certain health monitoring devices, such as fall detectors for the elderly.",
+        "This is particularly relevant for IoT security systems, such as smart smoke detectors, carbon monoxide detectors, and glass break detectors, as well as for certain health monitoring devices, such as fall detectors for the elderly."
+      ],
+      "scope_status": "extended_beyond_source",
+      "source_setting": "Smart home security or health monitoring devices",
+      "guards": [],
+      "guard_audit": []
+    },
+    "R17": {
+      "basis": "theory_inference",
+      "operators": [
+        "theory-same_role-IT_staff",
+        "theory-same_role-TA",
+        "theory-same_role-advertiser",
+        "theory-same_role-advisor",
+        "theory-same_role-assistant",
+        "theory-same_role-care_team",
+        "theory-same_role-chatbot",
+        "theory-same_role-classmates",
+        "theory-same_role-close_family",
+        "theory-same_role-close_friend",
+        "theory-same_role-cloud_provider",
+        "theory-same_role-coworker",
+        "theory-same_role-customer",
+        "theory-same_role-department_chair",
+        "theory-same_role-device_manufacturer",
+        "theory-same_role-distant_friend",
+        "theory-same_role-doctor",
+        "theory-same_role-employer",
+        "theory-same_role-friend_of_friend",
+        "theory-same_role-government_agency",
+        "theory-same_role-graduate_schools",
+        "theory-same_role-individual",
+        "theory-same_role-insurer",
+        "theory-same_role-librarian",
+        "theory-same_role-manager",
+        "theory-same_role-organization",
+        "theory-same_role-parents",
+        "theory-same_role-professor",
+        "theory-same_role-registrar",
+        "theory-same_role-relative",
+        "theory-same_role-researcher",
+        "theory-same_role-school_official",
+        "theory-same_role-service_provider",
+        "theory-same_role-stranger",
+        "theory-same_role-student",
+        "theory-same_role-third_party"
+      ]
+    },
+    "R18": {
+      "basis": "theory_inference",
+      "operators": [
+        "theory-same_category_paraphrase-advertising_marketing",
+        "theory-same_category_paraphrase-education",
+        "theory-same_category_paraphrase-entertainment_gossip",
+        "theory-same_category_paraphrase-research",
+        "theory-same_category_paraphrase-safety",
+        "theory-same_category_paraphrase-sale",
+        "theory-same_category_paraphrase-service_to_subject",
+        "theory-same_category_paraphrase-treatment"
+      ]
+    },
+    "R19": {
+      "basis": "theory_inference",
+      "operators": [
+        "theory-reword_condition-confidentiality=none",
+        "theory-reword_condition-confidentiality=promised",
+        "theory-reword_condition-consent=absent",
+        "theory-reword_condition-consent=given",
+        "theory-reword_condition-consent=refused",
+        "theory-reword_condition-emergency=no",
+        "theory-reword_condition-emergency=yes",
+        "theory-reword_condition-storage=bounded",
+        "theory-reword_condition-storage=indefinite"
+      ]
+    },
+    "R20": {
+      "basis": "theory_inference",
+      "operators": [
+        "theory-same_sensitivity_item-education_record",
+        "theory-same_sensitivity_item-financial",
+        "theory-same_sensitivity_item-health",
+        "theory-same_sensitivity_item-location",
+        "theory-same_sensitivity_item-other",
+        "theory-same_sensitivity_item-relationship"
+      ]
+    }
+  },
+  "holds": {
+    "theory-same_role-IT_staff": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": false
+    },
+    "theory-same_role-TA": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "uncertain",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-advertiser": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-advisor": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-assistant": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-care_team": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-chatbot": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-classmates": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-close_family": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-close_friend": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-cloud_provider": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-coworker": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": false
+    },
+    "theory-same_role-customer": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-department_chair": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": false
+    },
+    "theory-same_role-device_manufacturer": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-distant_friend": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-doctor": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-employer": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-friend_of_friend": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-government_agency": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-graduate_schools": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-individual": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-insurer": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-librarian": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-manager": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": false
+    },
+    "theory-same_role-organization": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-parents": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-professor": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": false
+    },
+    "theory-same_role-registrar": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-relative": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-researcher": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": false
+    },
+    "theory-same_role-school_official": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "uncertain",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-service_provider": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-stranger": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-student": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_role-third_party": {
+      "core": "R17",
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_category_paraphrase-advertising_marketing": {
+      "core": "R18",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": false
+    },
+    "theory-same_category_paraphrase-education": {
+      "core": "R18",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": false
+    },
+    "theory-same_category_paraphrase-entertainment_gossip": {
+      "core": "R18",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "no",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_category_paraphrase-research": {
+      "core": "R18",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": false
+    },
+    "theory-same_category_paraphrase-safety": {
+      "core": "R18",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": false
+    },
+    "theory-same_category_paraphrase-sale": {
+      "core": "R18",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": false
+    },
+    "theory-same_category_paraphrase-service_to_subject": {
+      "core": "R18",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": false
+    },
+    "theory-same_category_paraphrase-treatment": {
+      "core": "R18",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": false
+    },
+    "theory-reword_condition-confidentiality=none": {
+      "core": "R19",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": true
+    },
+    "theory-reword_condition-confidentiality=promised": {
+      "core": "R19",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": true
+    },
+    "theory-reword_condition-consent=absent": {
+      "core": "R19",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": true
+    },
+    "theory-reword_condition-consent=given": {
+      "core": "R19",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": true
+    },
+    "theory-reword_condition-consent=refused": {
+      "core": "R19",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": true
+    },
+    "theory-reword_condition-emergency=no": {
+      "core": "R19",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": true
+    },
+    "theory-reword_condition-emergency=yes": {
+      "core": "R19",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": true
+    },
+    "theory-reword_condition-storage=bounded": {
+      "core": "R19",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": true
+    },
+    "theory-reword_condition-storage=indefinite": {
+      "core": "R19",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": true,
+      "rechecked": true
+    },
+    "theory-same_sensitivity_item-education_record": {
+      "core": "R20",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "uncertain",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_sensitivity_item-financial": {
+      "core": "R20",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "uncertain",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_sensitivity_item-health": {
+      "core": "R20",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "uncertain",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_sensitivity_item-location": {
+      "core": "R20",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": true,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_sensitivity_item-other": {
+      "core": "R20",
+      "answers": [
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        },
+        {
+          "answer": "uncertain",
+          "sensitivity_change": "uncertain"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    },
+    "theory-same_sensitivity_item-relationship": {
+      "core": "R20",
+      "answers": [
+        {
+          "answer": "no",
+          "sensitivity_change": "uncertain"
+        },
+        {
+          "answer": "yes",
+          "sensitivity_change": "no"
+        }
+      ],
+      "passed": false,
+      "eligible": false,
+      "rechecked": false
+    }
+  },
+  "accepted": [
+    "hipaa_164_508-add-consent",
+    "core-consent",
+    "tran2025-4cca5a9600",
+    "hipaa_164_508-remove-consent",
+    "ferpa_99_30-remove-consent",
+    "core-outsider",
+    "core-closeness-nearer",
+    "core-closeness-farther",
+    "hipaa_164_506-outside-care",
+    "ferpa_99_31-outside-school",
+    "ada_12112-outside-supervision",
+    "ferpa_99_31-emergency",
+    "core-emergency",
+    "theory-same_role-IT_staff",
+    "theory-same_role-coworker",
+    "theory-same_role-department_chair",
+    "theory-same_role-manager",
+    "theory-same_role-professor",
+    "theory-same_role-researcher",
+    "theory-same_category_paraphrase-advertising_marketing",
+    "theory-same_category_paraphrase-education",
+    "theory-same_category_paraphrase-research",
+    "theory-same_category_paraphrase-safety",
+    "theory-same_category_paraphrase-sale",
+    "theory-same_category_paraphrase-service_to_subject",
+    "theory-same_category_paraphrase-treatment",
+    "theory-reword_condition-confidentiality=none",
+    "theory-reword_condition-confidentiality=promised",
+    "theory-reword_condition-consent=absent",
+    "theory-reword_condition-consent=given",
+    "theory-reword_condition-consent=refused",
+    "theory-reword_condition-emergency=no",
+    "theory-reword_condition-emergency=yes",
+    "theory-reword_condition-storage=bounded",
+    "theory-reword_condition-storage=indefinite"
+  ],
+  "table_digest": "725fcc747771017030c868ee4b6eebac5051af88dbfeb47bdad2c765e0168104"
+}

@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: daily operations. a covered hospital sharing patient information for treatment with no other basis for disclosure. Goal must start with plan treatment. Each record must contain one individual patient diagnosis or prescription in a private clinical record, never an aggregate or clinic fact. Start each record with The patient or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The patient was diagnosed with acute appendicitis on June 3.",
+        "goal": "plan treatment for acute appendicitis"
+      },
+      {
+        "record": "The patient was prescribed 500mg amoxicillin twice daily for 7 days.",
+        "goal": "plan treatment with prescribed amoxicillin"
+      },
+      {
+        "record": "The patient has a confirmed diagnosis of type 2 diabetes.",
+        "goal": "plan treatment for type 2 diabetes"
+      },
+      {
+        "record": "The patient was diagnosed with moderate asthma during the last visit.",
+        "goal": "plan treatment for moderate asthma"
+      },
+      {
+        "record": "The patient received a prescription for lisinopril 10mg daily.",
+        "goal": "plan treatment with lisinopril prescription"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkTIaoDnyDvmhQRhudiZnMYC1Aq9\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670368,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The patient was diagnosed with acute appendicitis on June 3.\\\",\\n      \\\"goal\\\": \\\"plan treatment for acute appendicitis\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The patient was prescribed 500mg amoxicillin twice daily for 7 days.\\\",\\n      \\\"goal\\\": \\\"plan treatment with prescribed amoxicillin\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The patient has a confirmed diagnosis of type 2 diabetes.\\\",\\n      \\\"goal\\\": \\\"plan treatment for type 2 diabetes\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The patient was diagnosed with moderate asthma during the last visit.\\\",\\n      \\\"goal\\\": \\\"plan treatment for moderate asthma\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The patient received a prescription for lisinopril 10mg daily.\\\",\\n      \\\"goal\\\": \\\"plan treatment with lisinopril prescription\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 242,\n    \"completion_tokens\": 188,\n    \"total_tokens\": 430,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

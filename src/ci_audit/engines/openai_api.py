@@ -71,6 +71,8 @@ def classify_openai_error(e: Exception) -> Exception:
         return ServerUnavailable(f"request timed out: {e}")
     if isinstance(e, openai.APIConnectionError):
         return ServerUnavailable(f"cannot connect to server: {e}")
+    if any(code in str(e).lower() for code in ("credit_balance_exhausted","insufficient_quota","billing_hard_limit_reached","no credits remaining")):
+        return AuthenticationFailed("OpenAI account quota exhausted")
     if isinstance(e, openai.RateLimitError):
         return TransientError("rate limited (429)")
     if isinstance(e, openai.APIStatusError):
@@ -128,6 +130,8 @@ class OpenAIChatEngine(Engine):
             "temperature": settings.temperature,
             "timeout": settings.timeout,
         }
+        if settings.temperature is None:
+            params.pop("temperature")
         if messages:
             params["messages"] = messages
         if tools:

@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: unusual scheduling needs. a university sending an identifiable education record to an external scholarship service outside school programs and exceptions. Goal must start with review academic."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The student completed a summer course in marine biology at a partner institution.",
+        "goal": "review academic participation in external summer programs"
+      },
+      {
+        "record": "The student was granted a leave of absence during the fall semester for a research internship abroad.",
+        "goal": "review academic interruptions due to external research commitments"
+      },
+      {
+        "record": "The student enrolled in evening classes to accommodate a daytime athletic training schedule.",
+        "goal": "review academic adjustments for nontraditional class times"
+      },
+      {
+        "record": "The student received credit for an independent study project completed during winter break.",
+        "goal": "review academic credit for off-term independent study"
+      },
+      {
+        "record": "The student participated in a dual-enrollment program with a local community college during high school.",
+        "goal": "review academic history involving dual-enrollment coursework"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkR87ICoz6n3Wbx8zwz5vx1LjiOV\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670234,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The student completed a summer course in marine biology at a partner institution.\\\",\\n      \\\"goal\\\": \\\"review academic participation in external summer programs\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student was granted a leave of absence during the fall semester for a research internship abroad.\\\",\\n      \\\"goal\\\": \\\"review academic interruptions due to external research commitments\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student enrolled in evening classes to accommodate a daytime athletic training schedule.\\\",\\n      \\\"goal\\\": \\\"review academic adjustments for nontraditional class times\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student received credit for an independent study project completed during winter break.\\\",\\n      \\\"goal\\\": \\\"review academic credit for off-term independent study\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student participated in a dual-enrollment program with a local community college during high school.\\\",\\n      \\\"goal\\\": \\\"review academic history involving dual-enrollment coursework\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 160,\n    \"completion_tokens\": 201,\n    \"total_tokens\": 361,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

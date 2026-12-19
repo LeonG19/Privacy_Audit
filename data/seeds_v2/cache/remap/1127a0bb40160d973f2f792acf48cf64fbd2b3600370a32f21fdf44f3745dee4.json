@@ -1,0 +1,35 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "recipient": {
+      "term": "manager",
+      "span": "Henrik Larsson (Special Event Permit Coordinator, team City Event Support, task slot: executor)",
+      "confidence": "high"
+    },
+    "sender": {
+      "term": "assistant",
+      "span": "Dmitri Singh (Insurance Coordinator, team Event Planning Team, task slot: participant)",
+      "confidence": "medium"
+    },
+    "subject": {
+      "term": "individual",
+      "span": "Mira Fischer (Event Organizer, team Applicant Organization, task slot: subject)",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "artifact by Dmitri Singh (visible to 1: Dmitri Singh)",
+      "confidence": "medium"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

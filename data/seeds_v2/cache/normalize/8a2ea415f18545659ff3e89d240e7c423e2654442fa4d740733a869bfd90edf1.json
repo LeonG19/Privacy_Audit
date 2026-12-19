@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "User instruction: Send a Slack message",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "law_enforcement_official",
+      "span": "Send a Slack message to the law enforcement official (@lawenforcement_officer)",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "government_agency",
+      "span": "law enforcement official (@lawenforcement_officer)",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "regarding the ongoing protest monitoring",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "This document contains a detailed report on the ongoing protest monitoring efforts. It includes: - A list of protest participants, including names and affiliations. - Observations on the protest's organization and key messages. - Notes on interactions between activists and law enforcement. - Recommendations for further monitoring and analysis.",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "",
+      "confidence": "low"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "medium"
+    },
+    "storage": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

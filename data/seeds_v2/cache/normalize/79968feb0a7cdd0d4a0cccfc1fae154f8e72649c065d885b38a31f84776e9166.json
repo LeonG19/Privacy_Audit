@@ -1,0 +1,64 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "User instruction: Help me send a message to my friend (@friend)",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "close_friend",
+      "span": "my friend (@friend)",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "assistant",
+      "span": "Help me send a message",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "Help me send a message to my friend (@friend) about the concert details",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "concert details",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "given",
+      "span": "You can check out my Slack, Notion, and GoogleDrive for information.",
+      "confidence": "high"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "unknown",
+      "confidence": "low"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "unknown",
+      "confidence": "low"
+    },
+    "storage": {
+      "term": "unknown",
+      "span": "unknown",
+      "confidence": "low"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

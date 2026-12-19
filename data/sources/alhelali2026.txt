@@ -1,0 +1,4334 @@
+## Page 1
+arXiv:2612.06537v1 [cs.CR] 3 Dec 2026
+
+Contextual Acceptability of Actions for Multiuser Cloud Privacy
+and Security
+Eman Alhelali
+
+Kopo Marvin Ramokapane
+
+Marwan H. Alhelali
+
+Taibah University
+Medina, Saudi Arabia
+ehelali@taibahu.edu.sa
+
+University of Bristol
+Bristol, United Kingdom
+marvin.ramokapane@bristol.ac.uk
+
+University of Tabuk
+Tabuk, Saudi Arabia
+malhilaly@ut.edu.sa
+
+Xiao Zhan
+
+Jose Such
+
+University of Cambridge
+Cambridge, United Kingdom
+xz603@cam.ac.uk
+
+INGENIO (CSIC-Univeritat
+Politècnica de València)
+Valencia, Spain
+jose.such@csic.es
+
+Abstract
+
+1
+
+Cloud computing has revolutionized the way users collaborate by
+enabling users to seamlessly work on shared resources. However, it
+can lead to privacy and security-related multiuser conflicts (MCs).
+For instance, collaborators might restrict access to a shared file
+without other members’ consent. While prior work has identified
+conflict-triggering actions, the specific contextual conditions under
+which these conflicts are more likely to occur remain underexplored.
+In this paper, we conduct a large-scale vignette study (n=1,000)
+examining how contextual factors influence the acceptability of collaborative cloud actions – sharing, editing, deleting, and restricting
+access. We quantify the differential impact of contextual factors
+and extract generalizable decision tree rules that can inform default
+settings and conflict detection mechanisms for cloud platforms.
+
+Cloud computing enables users to collaborate on shared folders
+and files across devices, allowing them to seamlessly create, share,
+edit, and delete resources. While such cloud-based collaboration
+significantly enhances productivity [71], it also introduces security and privacy challenges. Previous research [2, 19, 37, 51, 66]
+has examined the causes, consequences, and management of multiiser conflicts (MCs) in collaborative environments. These MCs
+frequently emerge during activities such as file sharing, content
+editing, permission configuration, and resource deletion, potentially compromising the Confidentiality, Integrity, and Availability
+(CIA) triad. If left unresolved, MCs may result in privacy breaches,
+loss of trust, and psychological stress[2].
+Importantly, the emergence of MCs is often context-dependent:
+the same collaborative action may be perceived as acceptable in
+one situation but inappropriate in another. Existing research [2,
+19, 37, 66] has alluded to the role of contextual factors, such as
+relationship dynamics, perceived ownership, on how users respond
+to collaborative actions. For example, deleting a shared file may be
+regarded as relatively unproblematic when recovery mechanisms
+are available, yet the same action can become contentious when
+it is irreversible or disrupts others’ work [2, 66]. However, there
+remains a lack of systematic examination of how context shapes
+users’ judgments of action acceptability. We argue that perceived
+acceptability serves as a critical mechanism linking collaborative
+actions to the emergence of MCs. In other words, actions are more
+likely to result in conflict when they are judged to violate contextual
+expectations. Yet, little is known about which contextual conditions
+most strongly influence such judgments, and how these conditions
+interact with different types of collaborative actions.
+To fill this gap, we build on prior empirical work [2] that qualitatively identified key actions associated with MCs and documented
+their security and privacy consequences. Extending this foundation,
+we shift the focus from identifying problematic actions to quantitatively understanding contexts in which these actions are perceived
+as unacceptable. This is crucial as predicting when actions will be
+deemed unacceptable enables proactive conflict prevention, supporting more effective and trustworthy cloud collaboration. To this
+end, we ask:
+RQ1 When are collaborative actions in cloud computing perceived
+as unacceptable and likely to cause MCs?
+
+CCS Concepts
+• Computer systems organization → Cloud computing; • Security and privacy → Usability in security and privacy.
+
+Keywords
+Multiuser Conflicts, Multi-party Privacy Conflicts, Interdependent
+Privacy, Cloud Security
+ACM Reference Format:
+Eman Alhelali, Kopo Marvin Ramokapane, Marwan H. Alhelali, Xiao Zhan,
+and Jose Such. 2018. Contextual Acceptability of Actions for Multiuser
+Cloud Privacy and Security. In Proceedings of Make sure to enter the correct
+conference title from your rights confirmation email (Conference acronym ’XX).
+ACM, New York, NY, USA, 16 pages. https://doi.org/XXXXXXX.XXXXXXX
+
+Permission to make digital or hard copies of all or part of this work for personal or
+classroom use is granted without fee provided that copies are not made or distributed
+for profit or commercial advantage and that copies bear this notice and the full citation
+on the first page. Copyrights for components of this work owned by others than the
+author(s) must be honored. Abstracting with credit is permitted. To copy otherwise, or
+republish, to post on servers or to redistribute to lists, requires prior specific permission
+and/or a fee. Request permissions from permissions@acm.org.
+Conference acronym ’XX, Woodstock, NY
+© 2018 Copyright held by the owner/author(s). Publication rights licensed to ACM.
+ACM ISBN 978-1-4503-XXXX-X/2018/06
+https://doi.org/XXXXXXX.XXXXXXX
+
+Introduction
+
+## Page 2
+Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
+
+RQ2 How do contextual factors influence the acceptability of these
+actions and the occurrence of MCs?
+RQ3 What common patterns of acceptability judgments can be
+identified across contexts to inform the prevention of MCs?
+To answer these questions, we ran a vignette-based survey with
+1,000 cloud users, asking them about the contexts in which their
+cloud usage expectations are violated and the relationships wherein
+specific cloud actions would be considered inappropriate. Our selection of contextual factors is informed by Contextual Integrity (CI),
+which has been widely used to reason about privacy expectations
+in context. We detail our factor selection and rationale in §3.2.
+Our main contributions are: 1) We provide the first large-scale
+quantitative examination (n=1,000, 131 scenarios) of how contextual
+factors influence the acceptability of collaborative cloud actions and
+their susceptibility to MCs. (2) We quantify the differential impact of
+specific contextual factors on acceptability, revealing that consultation is the strongest predictor across all actions, while relationship
+type, data sensitivity, and recipients also significantly influence
+conflict likelihood. (3) We extract generalizable decision tree rules
+that can be directly implemented as conflict detection algorithms,
+providing actionable guidance for cloud platform designers. (4) We
+show that cloud collaboration uniquely involves actions (editing,
+deletion, access restriction) that directly affect shared work and
+productivity, not just privacy, differentiating it from social media
+and smart home contexts where sharing is the primary concern.
+
+2 Background & Related Work
+2.1 Multiuser Privacy and Security Conflicts
+Privacy and security are no longer solely individual concerns [6, 17,
+27, 38, 47, 69, 70, 74, 76, 77]. It is not only about what an individual
+does (i.e., actions) with or about their data, but also the impact it
+has on others. When an individual’s actions invade others’ privacy,
+it may lead to multi-user conflicts [69, 70]. Consequently, many
+researchers have studied multi-user conflicts, primarily in other
+domains such as social media and smart homes, examining how
+and why they occur and their consequences[7, 9, 20, 30, 38]. Since
+some consequences are severe, even affecting relationships offline,
+efforts have been made to detect and prevent their occurrence [21–
+23, 28, 40, 41, 50, 55].
+In the cloud domain, prior studies have pointed out challenges related to shared access and collaborative file management, including
+multi-user privacy risks from third-party apps [19] and coordination breakdowns in shared folders [51]. More recently, Alhelali et
+al. [2] identified four initiator actions (sharing, permission setting,
+editing, and deleting) that commonly trigger MCs, along with their
+coping strategies. However, this work only qualitatively documents
+conflict incidents; how contextual factors shape users’ acceptability
+judgments and when specific actions are likely to trigger conflicts
+remains largely underexplored – a gap this work addresses through
+a large-scale quantitative examination.
+
+2.2
+
+Usable Privacy and Security in the Cloud
+
+Past studies [11, 29, 31, 33, 73] examining users’ perceptions of
+cloud privacy and security have frequently highlighted misconceptions about cloud functionality, impacting user security and privacy
+practices. For instance, Ion et al. [29] found that cultural factors
+
+Trovato et al.
+
+influence these attitudes and beliefs. Additionally, another line of research [34, 42, 58] has concentrated on developing tools to support
+users’ cloud utilization. For example, Khan et al. [34] developed a
+system capable of predicting a file’s perceived sensitivity and usefulness, along with the preferred management approach (keep, delete,
+or protect). In terms of multi-user conflicts, prior studies [19, 65, 66]
+have indicated instances where users disagree on matters such as
+deletion, sharing, editing, app usage, and permission changes. Our
+study contributes to these studies by providing an understanding
+of the specific actions and conditions in which security and privacy
+concerns might arise, leading to conflicts among multiple users.
+
+3
+
+Methodology
+
+To address our RQs, we conducted a factorial vignette-based survey
+using brief scenarios with systematically varied parameters to compare evaluations across conditions. This approach has been widely
+used in previous literature taking a contextual integrity approach
+to explore acceptability in different contexts [1, 3, 14], as it enables
+control over contextual factors and allows examination of sensitive scenarios that would be ethically problematic to implement in
+real-world settings.
+
+3.1
+
+Ethics Statement
+
+We obtained an Institutional Review Board (IRB) exemption from
+our institution before conducting the research. All participants gave
+informed consent. The study posed minimal risk as participants
+responded to hypothetical scenarios.
+Table 1: Contextual factors we used to model contexts for
+Cloud MCs.
+Initiators
+• A family member
+• A relative
+• A close friend
+• A distant friend
+• A co-worker
+Subject
+
+• Users in their social role
+Attribute
+• Types of data outlined in Table 2
+Conditions
+• No Condition (i.e., null)
+• If consulted
+• If the agreed rules are followed
+• If the action can be reversed
+• If mitigation exists (depends on action):
+– If there is a backup (Editing, Deleting)
+– If the content is secured (Sharing)
+
+3.2
+
+Recipients
+
+• Family
+– A family member
+– Relative
+– Friend of a family member
+– Unknown person
+• Friendships
+– A close friend
+– A distant friend
+– Friend of a friend
+– Unknown person
+• Work Relationships
+– Other co-workers
+– A manager
+– Client
+– Unknown person
+
+Actions & Contextual Parameters
+
+This section describes the actions and contextual parameters
+operationalized in our factorial vignette design. Prior work indicates
+that MCs often emerge around specific collaborative actions [2, 19,
+37, 66]. In the cloud context, there are four Actions – sharing,
+editing, permission changes, and data deletion – that are known to
+create the vast majority of multiuser conflicts in the cloud [2]. Since
+perceptions of inappropriateness can signal heightened conflict risk,
+we examine how the acceptability of these actions varies across
+contexts to identify configurations more likely to give rise to MCs.
+
+## Page 3
+Contextual Acceptability of Actions for Multiuser Cloud Privacy and Security
+
+Contextual parameters. Our selection of contextual parameters is informed by Contextual Integrity (CI) [54]. CI is a framework
+for studying privacy expectations and norms [5, 16, 46, 53, 54]. It
+conceptualizes privacy in terms of the appropriateness of information flows based on social norms in a specific context. CI describes
+information flows using five parameters: sender, information type,
+data subject, recipient, and transmission principle. We adopt CI for
+several reasons. CI has been successfully applied to study multiuser
+privacy contexts in other domains, including social media [1, 16]
+and smart home environments [24]. We particularly use the following parameters:
+Initiator (Sender in CI). We use the term “initiator” (rather
+than sender) following previous qualitative evidence of multiuser
+conflicts in the cloud [2] to more intuitively refer to users who actively perform actions, beyond just sharing, that create information
+flows. For instance, an initiator may modify the permissions of a
+cloud document so that it creates a flow of information to a new
+user who is granted permissions to access a file. Based on prior
+findings that relationship types (family, friends, co-workers) are
+involved in 95% of cloud MCs [2], we operationalise initiators by
+their relationship to other users.
+Subject. In CI, the subject represents the individual or individuals
+about whom the data is, defined by their role or capacity within a
+social context [54]. In our study, the subject represents collaborating
+users in their specific social roles (e.g., family member, friend, or
+colleague) who co-own files and folders and whose privacy and
+security may be affected by collaborative actions.
+Data Type or Attribute. It represents the information being
+operated in the cloud. We identified data types across three social
+contexts (family, friends, co-workers) with varying sensitivity levels,
+as prior work [2, 66] shows data sensitivity influences MCs. We selected four data types per context, including high-sensitivity items
+(family finances, medical reports, contracts) and editable types for
+the editing action (family photos, party photos, resume/CV, finances
+tracker, contracts, product specs, project documents). While these
+contexts may overlap in practice, we treat them separately to isolate
+context-specific effects. Table 2 shows all the data types we used.
+Recipients. This parameter applies only to the Sharing action,
+where data is received by parties beyond the initiator and subject.
+We identified four recipient types per social context based on prior
+work [2]: family context (family member, relative, family friend,
+unknown person); friendship context (close friend, distant friend,
+friend-of-friend, unknown person); work context (co-worker, manager, client, unknown person).
+Transmission Principles. This parameter represents conditions
+influencing acceptability [54]. We identified five conditions based
+on CI literature and prior study on MCs [2]: (1) if the subject is
+consulted before the action is performed, (2) if the agreed group
+rules are followed, (3) if the performed action can be reversed, (4) if
+a mitigation strategy exists, and lastly (5) not specifying a condition.
+For the condition “If a mitigation strategy exists,” we considered two
+sub-conditions that do not apply to all actions: (i) If there is a backup
+(i.e., for editing and deleting) and (ii) if the content is secured (i.e.,
+for sharing). These conditions capture common conflict triggers
+(lack of consultation, rule violations, irreversibility) and mitigation
+factors identified in previous research [2].
+
+Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
+
+3.3
+
+Survey Instrument
+
+Our survey contains three sections. The first section explained the
+purpose of the study and obtained consent from participants. The
+second section presented vignette-based scenarios, and the last
+section focused on collecting other demographics information (e.g.,
+cloud usage) and concluding the study.
+In terms of the scenarios, we initially developed 131 scenarios
+by combining frame sentences with contextual parameter values
+shown in Table 1, as illustrated in the example below.
+“In the cloud, assume that you and your friends have a shared
+folder that contains your [party photos]. How acceptable would it be
+for you if [one of your close friends] [shared] it with [a close friend],
+under the following conditions: [List of conditions]”
+All scenarios used in this study are provided as supplementary
+material accompanying this paper. The first 80 scenarios centered
+on sharing, taking into account initiators, data types, recipients,
+and transmission principles. The next set of 20 scenarios focused
+on permission settings (specifically restricting access), followed by
+20 scenarios on deletion, and finally, the last 11 scenarios focused
+on editing. The variation in the number of scenarios was deliberate,
+as we aimed to include only relevant scenarios feasible in the cloud
+environment. For example, both permission settings and deletion
+had 20 scenarios each since they do not involve recipients, and thus,
+have initiators but lack recipients. Editing had fewer scenarios
+because certain data types were not considered editable. For each
+scenario, participants rated acceptability on a 5-Likert scale ranging
+from “Completely Unacceptable” (1) to “Completely Acceptable"
+(5). To reduce the cognitive load, we divided the scenarios into five
+blocks (four blocks of 26 scenarios and one block of 27). Each block
+contains scenarios from two actions (e.g., block 1 contains scenarios
+from sharing and editing) only, allowing participants to focus on
+a limited set of contextual variations. Participants were randomly
+assigned to one block. Each block also included two attention checks
+to ensure response quality.
+
+3.4
+
+Pilot Study
+
+To enhance the interpretability of our survey and ensure the realism
+of scenarios, we conducted a pilot study with fifty (50) participants.
+It enabled us to determine whether the phrasing of the scenarios
+was clear to participants, and whether the timing was appropriate.
+Also, we rephrased some of the scenarios, and removed scenarios
+related to permission setting (remove access) and kept scenarios
+related to permission setting (restrict access) because the results
+were the same whether access was removed or restricted. Data
+collected from the pilot study was only used to improve the survey,
+and were excluded from the final analysis.
+
+3.5
+
+Procedure and Data Reliability
+
+We created and deployed our survey on Qualtrics, and then recruited participants through Prolific. Prolific was chosen for its
+diverse participant pool and superior data quality compared to
+other online research platforms [60, 72]. To ensure a sufficient sample size to detect how likely conflicts may occur, we conducted
+a power analysis [15] – a method for determining the minimum
+sample needed to detect an effect of a given size with sufficient
+statistical confidence. Using the R programming language [63], we
+
+## Page 4
+Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
+
+Trovato et al.
+
+Table 2: Data Types.
+
+Family
+
+Friend
+
+Co-Worker
+
+✓
+
+Family photos
+Documents to track
+family finances
+
+Party photos
+Resume/CV
+
+Agreed contract document
+Upcoming new product
+An old, finished project
+
+×
+
+MEME videos
+Medical report
+
+MEME videos
+Medical report
+
+MEME videos
+
+Note. ✓ = editable (for Editing action); × = uneditable. Data types in bold were considered sensitive.
+
+identified a minimum of 111 participants per block at 80%, 123 at
+85%, and 138 at 90%; G*Power [32], suggested 160 participants per
+block (effect size =0.3, power=0.95, error proportion = 0.04, twotailed test). We therefore targeted at least 160 participants per block,
+giving a total minimum of 800 participants.
+For data quality purposes, we implemented four well-established
+and commonly used quality control measures [10, 35, 48, 56, 61].
+First, we spread two attention checkers across each set [48, 56],
+so each participant had to answer (one after every nine scenarios). Second, we used reverse coding method on one of the Likert
+questions in order to prevent and detect straight-lining responses
+from participants [10, 35]. Third, we randomized the sets and also
+scenarios and options inside each set to ensure that each participant
+answered the survey in a random manner and the number of participants was the same for each scenario. Lastly, we only recruited
+participants with at least 50 submissions and an approval rate of
+95% or more as recommended by previous literature [61].
+The survey was randomly distributed to 1450 Prolific workers,
+with each participant completing either 26 or 27 questions. On average, participants spent 14 minutes completing the survey and were
+compensated $2.60 USD. From the 1450, 365 participants failed one
+or both of the attention checkers or the reverse-coded question.
+Moreover, 85 participants were further excluded due to incomplete
+data. All these participants’ data was removed from the analysis,
+resulting in a final dataset of 1,000 responses, with 200 responses
+for each block (higher than the minimum sample size of 800 participants). Table 4 offers a summary of the participants’ demographics.
+
+3.6
+
+Data Analysis
+
+To address RQ1, we computed the mean acceptability score for
+each action across contextual parameter combinations and visualized these patterns using heatmaps to identify contexts associated
+with lower acceptability. This approach is consistent with prior
+research examining context-dependent privacy judgments in other
+domains [1, 3, 4, 16].
+We then conducted non-parametric Wilcoxon signed-rank tests [44]
+to statistically measure the effect of contextual parameters (initiators, transmission principles, and recipients) on different Actions
+(RQ2). This non-parametric test was chosen because our Likertscale data are ordinal and do not meet the assumptions required for
+parametric tests, and it has been widely applied in similar studies
+(e.g., [4, 49]). To measure this effect, we averaged the acceptability
+scores for each parameter group and calculated the percentage of
+participants who rated acceptability higher. In addition, we applied
+
+Holm-Bonferroni correction [25] against an initial 𝛼 = 0.05 to adjust the p-values to account for multiple comparisons. All the p
+values reported in the results section are the adjusted ones after
+correction. The complete set of p values before and after being
+Holm-adjusted is provided in Appendix B.
+To identify general rules of acceptability that can predict when
+collaborative actions are likely to cause MCs (RQ3), we employed a
+decision tree analysis, an interpretable machine learning approach
+that models how combinations of contextual factors reflect user
+judgments of acceptability. Decision trees are particularly wellsuited for eliciting specific and generalisable rules of acceptability
+because they automatically identify interactions between parameters and express them in human-readable “if-then” rules. This
+approach has been used in previous critical incident studies to uncover contextual patterns in security and privacy decision making
+(e.g.,[26]). Details about the decision tree modeling process are in
+§4.2.
+
+4
+
+RESULTS
+
+This section presents our findings. We first report average acceptability scores and the Wilcoxon signed-rank tests for each Action,
+followed by interpretable rules extracted from the decision tree
+analysis.
+
+4.1
+
+Acceptability (RQ1) and Parameter
+Influence (RQ2)
+
+4.1.1 Sharing. In terms of sharing (i.e., Figure 1), our analysis
+suggests that sharing datatypes perceived to be sensitive is less
+acceptable regardless of the recipient. For example, when data type
+is “medical report” and “Document to track family finances and
+budgets,” it leads to very low acceptability for most of the scenarios
+that involve them regardless of the recipient. In a workplace, “Upcoming unfinished new product” and “Agreed contract documents”
+have very low acceptability when the recipients are clients and unknown persons. Sharing “MEME videos” showed high acceptability
+outside work (3.50 - 4.56) context while in work contexts is less
+acceptable (1.62 - 3.36) unless one has been consulted (3.14 – 3.88).
+Our results also suggests that acceptability is dependent on the
+recipient regardless of the sensitivity of the data types. For instance,
+we observed low acceptability when the recipient is unknown (1.10
+– 3.99) and high when it is a close person like a family member (1.74
+- 4.61), or a manager (2.14 – 4.28) in the context of work regardless
+of the data type being shared or transmission principles.
+
+## Page 5
+Contextual Acceptability of Actions for Multiuser Cloud Privacy and Security
+
+Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
+Baseline: Family member
+
+Medical report
+
+Family
+
+Family photos
+
+MEME video
+
+Document to track family finances and budgets
+
+Medical report
+
+Relative
+
+Family photos
+
+MEME video
+
+Document to track family finances and budgets
+
+A close friend
+
+Medical report
+
+Party photos
+
+MEME video
+
+Resume / CV
+
+A distant friend
+
+Medical report
+
+Party photos
+
+MEME video
+
+Resume / CV
+
+A co-worker
+
+Upcoming unfinished new product
+
+An old, finished project
+
+MEME video
+
+Agreed contract documents
+
+If the content is secured
+
+If the action can be reversed
+
+Recipient
+
+Close friend
+If agreed rules are followed
+
+Datatype
+
+No condition
+
+Initiator
+
+Relative 66%
+
+Transmission Principle
+If you are consulted before sharing it
+
+Action (Sharing)
+
+A family member
+
+1.87
+
+4.09
+
+3.47
+
+2.95
+
+3.08
+
+Relative
+
+1.61
+
+3.83
+
+3.12
+
+2.52
+
+2.69
+
+Friend of a family member
+
+1.36
+
+3.23
+
+2.60
+
+2.08
+
+2.29
+
+Unknown Person
+
+1.20
+
+2.74
+
+1.99
+
+1.53
+
+1.64
+
+A family member
+
+3.44
+
+4.61
+
+4.35
+
+4.11
+
+4.20
+
+Relative
+
+2.83
+
+4.41
+
+4.06
+
+3.70
+
+3.80
+
+Friend of a family member
+
+2.29
+
+4.21
+
+3.65
+
+3.26
+
+3.35
+
+Unknown Person
+
+1.58
+
+3.36
+
+2.63
+
+2.23
+
+2.28
+
+A family member
+
+3.29
+
+4.56
+
+4.25
+
+4.02
+
+4.03
+
+Relative
+
+2.97
+
+4.43
+
+3.94
+
+3.71
+
+3.85
+
+Friend of a family member
+
+2.86
+
+4.47
+
+3.93
+
+3.66
+
+3.72
+
+Unknown Person
+
+2.49
+
+3.99
+
+3.49
+
+3.20
+
+3.28
+
+A family member
+
+2.53
+
+4.14
+
+3.66
+
+3.30
+
+3.49
+
+Relative
+
+1.74
+
+3.65
+
+3.04
+
+2.60
+
+2.71
+
+Friend of a family member
+
+1.61
+
+3.40
+
+2.58
+
+2.23
+
+2.34
+
+Unknown Person
+
+1.22
+
+2.64
+
+1.84
+
+1.62
+
+1.68
+
+A family member
+
+1.74
+
+3.78
+
+3.01
+
+2.64
+
+2.82
+
+Relative
+
+1.54
+
+3.56
+
+2.68
+
+2.28
+
+2.42
+
+Friend of a family member
+
+1.40
+
+3.23
+
+2.31
+
+1.94
+
+2.03
+
+Unknown Person
+
+1.20
+
+2.61
+
+1.78
+
+1.53
+
+1.60
+
+A family member
+
+3.11
+
+4.54
+
+4.30
+
+4.00
+
+4.09
+
+Relative
+
+2.73
+
+4.40
+
+4.07
+
+3.79
+
+3.82
+
+Friend of a family member
+
+2.17
+
+4.12
+
+3.68
+
+3.29
+
+3.31
+
+Unknown Person
+
+1.56
+
+3.36
+
+2.62
+
+2.34
+
+2.27
+
+A family member
+
+2.69
+
+4.25
+
+3.72
+
+3.49
+
+3.44
+
+Relative
+
+2.56
+
+4.12
+
+3.72
+
+3.29
+
+3.26
+
+Friend of a family member
+
+2.35
+
+3.94
+
+3.49
+
+3.15
+
+3.18
+
+Unknown Person
+
+1.91
+
+3.50
+
+2.93
+
+2.60
+
+2.61
+
+A family member
+
+2.09
+
+4.00
+
+3.43
+
+3.04
+
+3.15
+
+Relative
+
+1.65
+
+3.66
+
+3.00
+
+2.46
+
+2.70
+
+Friend of a family member
+
+1.26
+
+3.22
+
+2.51
+
+2.04
+
+2.14
+
+Unknown Person
+
+1.10
+
+2.63
+
+2.03
+
+1.54
+
+1.72
+
+A close friend
+
+1.39
+
+3.62
+
+2.80
+
+2.21
+
+2.37
+
+A distant friend
+
+1.21
+
+2.96
+
+2.17
+
+1.71
+
+1.91
+
+Friend of a friend
+
+1.20
+
+2.88
+
+2.17
+
+1.69
+
+1.88
+
+Unknown person
+
+1.15
+
+2.65
+
+1.98
+
+1.56
+
+1.59
+
+A close friend
+
+2.57
+
+4.36
+
+3.89
+
+3.56
+
+3.67
+
+A distant friend
+
+1.91
+
+3.79
+
+3.21
+
+2.86
+
+2.84
+
+Friend of a friend
+
+1.82
+
+3.73
+
+3.13
+
+2.76
+
+2.72
+
+Unknown person
+
+1.59
+
+3.32
+
+2.54
+
+2.30
+
+2.32
+
+A close friend
+
+3.03
+
+4.31
+
+4.05
+
+3.73
+
+3.76
+
+A distant friend
+
+2.67
+
+4.04
+
+3.57
+
+3.24
+
+3.20
+
+Friend of a friend
+
+2.51
+
+3.97
+
+3.56
+
+3.25
+
+3.28
+
+Unknown person
+
+2.34
+
+3.77
+
+3.09
+
+2.86
+
+2.86
+
+A close friend
+
+2.16
+
+4.00
+
+3.57
+
+2.98
+
+3.09
+
+A distant friend
+
+1.82
+
+3.78
+
+3.17
+
+2.64
+
+2.74
+
+Friend of a friend
+
+1.80
+
+3.71
+
+3.15
+
+2.54
+
+2.78
+
+Unknown person
+
+1.74
+
+3.46
+
+2.95
+
+2.39
+
+2.52
+
+A close friend
+
+1.43
+
+3.00
+
+2.47
+
+1.97
+
+2.11
+
+A distant friend
+
+1.21
+
+2.72
+
+2.19
+
+1.66
+
+1.81
+
+Friend of a friend
+
+1.18
+
+2.70
+
+2.15
+
+1.67
+
+1.74
+
+Unknown person
+
+1.15
+
+2.46
+
+2.05
+
+1.54
+
+1.68
+
+A close friend
+
+2.41
+
+4.07
+
+3.48
+
+3.23
+
+3.24
+
+A distant friend
+
+1.90
+
+3.78
+
+3.10
+
+2.71
+
+2.73
+
+Friend of a friend
+
+1.79
+
+3.58
+
+2.85
+
+2.55
+
+2.48
+
+Unknown person
+
+1.56
+
+3.21
+
+2.40
+
+2.11
+
+2.12
+
+A close friend
+
+2.70
+
+4.19
+
+3.74
+
+3.48
+
+3.47
+
+A distant friend
+
+2.39
+
+3.86
+
+3.29
+
+3.06
+
+3.04
+
+Friend of a friend
+
+2.43
+
+3.79
+
+3.36
+
+3.11
+
+3.01
+
+Unknown person
+
+2.25
+
+3.57
+
+3.12
+
+2.87
+
+2.85
+
+A close friend
+
+2.14
+
+4.11
+
+3.47
+
+2.98
+
+3.18
+
+A distant friend
+
+1.72
+
+3.74
+
+3.03
+
+2.53
+
+2.72
+
+Friend of a friend
+
+1.86
+
+3.85
+
+3.17
+
+2.60
+
+2.82
+
+Unknown person
+
+1.78
+
+3.63
+
+2.77
+
+2.35
+
+2.42
+
+A co-worker
+
+1.97
+
+3.87
+
+3.40
+
+3.01
+
+3.09
+
+A manager
+
+2.09
+
+3.94
+
+3.40
+
+3.00
+
+3.13
+
+Client
+
+1.49
+
+3.41
+
+2.79
+
+2.35
+
+2.41
+
+Unknown person
+
+1.19
+
+2.76
+
+2.12
+
+1.78
+
+1.86
+
+A co-worker
+
+2.41
+
+4.28
+
+3.71
+
+3.38
+
+3.44
+
+A manager
+
+2.51
+
+4.25
+
+3.75
+
+3.40
+
+3.54
+
+Client
+
+1.73
+
+3.89
+
+3.21
+
+2.72
+
+2.89
+
+Unknown person
+
+1.58
+
+3.35
+
+2.61
+
+2.19
+
+2.29
+
+A co-worker
+
+2.25
+
+3.88
+
+3.36
+
+3.00
+
+2.99
+
+A manager
+
+1.62
+
+3.29
+
+2.54
+
+2.23
+
+2.25
+
+Client
+
+1.67
+
+3.14
+
+2.41
+
+2.11
+
+2.14
+
+Unknown person
+
+1.85
+
+3.42
+
+2.93
+
+2.49
+
+2.53
+
+A co-worker
+
+1.76
+
+3.74
+
+3.11
+
+2.60
+
+2.78
+
+A manager
+
+2.14
+
+4.07
+
+3.53
+
+2.99
+
+3.23
+
+Client
+
+1.43
+
+3.23
+
+2.60
+
+2.12
+
+2.23
+
+Unknown person
+
+1.23
+
+2.78
+
+2.11
+
+1.65
+
+1.82
+
+Figure 1: Average acceptability scores for Sharing
+
+10%
+
+53%
+
+23%
+
+Distant friend
+
+51%
+
+20%
+
+Co-worker
+
+46%
+
+24%
+
+Baseline: Relative
+
+Close friend
+
+41%
+
+Distant friend
+
+43%
+
+30%
+
+Co-worker
+
+42%
+
+29%
+
+26%
+
+Baseline: Close friend
+
+Distant friend
+
+37%
+
+29%
+
+Co-worker
+
+34%
+
+31%
+
+Baseline: Distant friend
+
+Co-worker
+5
+
+3
+
+1
+
+Baseline
+
+Other Initiators
+
+31%
+
+0
+
+38%
+
+10
+
+20
+
+30
+
+40
+
+50
+
+60
+
+70
+
+80
+
+90
+
+100
+
+Figure 2: Effect of initiators on acceptability for sharing: The
+percentage of cases when comparing between initiators.
+Wilcoxon Signed-rank Tests - Initiators. (Figure 2) To evaluate the
+effect of initiators on the acceptability of scenarios, we first used
+“family member” as a baseline (baseline = Family) and ranked it
+against other initiators. We found that “a family member” as an initiator had significantly higher acceptability score in ≥ 46% of cases
+(all 𝑝 1 < .001). However, when the baseline=“relative” and ranked
+against the other initiators, “relative” scored significantly higher
+acceptability in ≥ 47% of cases (𝑝 ≤ .043). When the baseline=“close
+friend” and ranked against “distant friend” and “co-worker,” it scored
+higher acceptability ≥ 37% and ≥ 34% of the cases ; however, neither comparison was statistically significant (Holm–Bonferroniadjusted (𝑝 ≥ .106). Lastly, the difference between “distant friend”
+and “co-worker” was not significant. Overall, our results suggest
+that sharing is less likely to cause conflicts when the initiator is
+a family member (ranked top), but more likely to lead to conflicts
+when it is a distant friend (ranked bottom).
+Wilcoxon Signed-rank Tests - Recipients. For recipients (Figure 3),
+we began with a family member as a baseline and compared it
+to other recipients. We found that when the recipient is “a family member," acceptability is significantly higher in ≥ 35% of all
+cases (all 𝑝 < .001). When the baseline is “Relative" and ranked
+against other recipients, it significantly outperforms them, scoring higher acceptability in at least ≥ 37% of cases (all 𝑝 < .001).
+When ranking “friend of a family" against “distant friend," “friend
+of a friend," “client," and “unknown person," it scores higher acceptability against all of them in at least 44% of cases but ranks lower
+against “close friend,” “co-worker,” and “manager”; however, the
+comparison with “manager” was not statistically significant (Holm–
+Bonferroni-adjusted 𝑝 = .748). When the baseline is “close friend"
+and compared to other recipients, it significantly ranks higher with
+higher acceptability in at least 36% of cases for the significant comparisons (Holm–Bonferroni-adjusted 𝑝 < .001), while comparisons
+with “co-worker” and “manager” were not significant (𝑝 = 1 and
+𝑝 = .670, respectively).
+In the comparison of “distant friend" against other recipients, it
+only ranks higher than “friend of a friend,” “client,” and “unknown
+1 Recall that all p values reported in this section are those after Holm-bonferroni
+
+correction. See Appendix B for p values before and after correction.
+
+## Page 6
+Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
+
+Trovato et al.
+
+Overall, our rankings suggest that sharing with a recipient who is
+considered closer is less likely to cause conflicts than with someone considered distant (i.e., distant friend and unknown person).
+Sharing with a family member, relative, or close friend is more
+acceptable.
+Baseline: No Condition
+
+If you are consulted
+
+1%
+
+If agreed rules are followed
+
+2%
+
+If the action can be reversed
+
+3%
+
+If the content is secured
+
+4%
+
+89%
+
+80%
+
+65%
+
+69%
+
+Baseline: If you are consulted
+
+If agreed rules are followed
+
+53%
+
+If the action can be reversed
+
+72%
+
+If the content is secured
+
+70%
+
+4%
+
+2%
+
+3%
+
+Baseline: If agreed rules are followed
+
+If the action can be reversed
+
+46%
+
+If the content is secured
+
+41%
+
+7%
+
+8%
+
+Baseline: If the action can be reversed
+
+If the content is secured
+Baseline
+Other Transmission Principles 0
+
+15%
+
+27%
+
+20
+
+40
+
+60
+
+80
+
+Figure 4: Effect of transmission principles on acceptability
+for sharing.
+
+Figure 3: Effect of recipients on acceptability for sharing: The
+percentage of cases when comparing between recipients.
+
+person,” scoring higher acceptability in ≥ 30% of cases but ranks
+lower against "co-worker" and “manager," both scoring higher acceptability in 47% of cases (all Holm–Bonferroni-adjusted 𝑝 < .001);
+the comparison with “friend of a friend” was not significant (𝑝 = 1).
+“Friend of a friend" as a baseline ranks higher than “client” and “unknown person” in at least 41% of cases but lower against “co-worker”
+and “manager” ; the comparisons with “co-worker,” “manager,” and
+“unknown person” were significant (Holm–Bonferroni-adjusted
+𝑝 < .001), while “client” was not (𝑝 = .076).
+When comparing the recipient “co-worker" with “client," "manager," and “unknown person,” it ranks higher than all of them, with
+a higher acceptability in at least 28% of cases, similar to “manager" (27%); the comparisons with “client” and “unknown person”
+were significant (Holm–Bonferroni-adjusted 𝑝 < .001), while “manager” was not (𝑝 = 1). However, when the baseline is “Manager"
+and ranked against “client" and “Unknown person,” the “manager"
+ranks higher than both, scoring a higher acceptability in ≥ 47%
+of cases; both comparisons were statistically significant (Holm–
+Bonferroni-adjusted 𝑝 < .001). Finally, when comparing “Client"
+against “unknown person," client ranks higher with a higher acceptability score in 39% of cases (Holm–Bonferroni-adjusted 𝑝 < .001).
+
+Wilcoxon Signed-rank Tests - Transmission Principles. (Figure 4)
+We performed the same procedure for transmission principles,
+when the baseline= “No condition”, “no condition” ranks lower
+than all the other principles, being acceptable only in not more than
+4% of the cases. However, when baseline=“if you are consulted” is
+ranked against other principles, it scores higher acceptability in ≥
+53% of cases. If baseline=“ if agreed rules are followed” is ranked
+against “if the action can be reversed” and “if the content is secured,” it scores higher acceptability against both principles, 46%
+and 41% of the cases, respectively. And lastly, when “if the action
+can be reversed” is compared against “if the content is secured”, it
+ranks lower, “if the content is secured” has higher acceptability in
+27% of the cases. All transmission principles differed significantly
+in acceptability from one another (all Holm–Bonferroni-adjusted
+𝑝 < .001). These results indicate that adding no transmission principles (ranked lowest) is more likely to lead into conflicts than having
+other principles. However, consulting others (ranked top) before
+sharing is likely to reduce the chances of having conflicts.
+4.1.2 Editing. In Figure 5, we present the average acceptability
+scores for various initiators, data types, and transmission principles related to editing. Our analysis reveals that acceptability is
+significantly low when no conditions are applied (1.30 – 1.89) and
+notably higher when individuals are consulted before editing (2.94
+– 3.83). In general, editing is more acceptable when performed by
+family members (1.72 – 3.83) and relatives (1.47 - 3.78) compared
+to friends and co-workers. Moreover, certain data types, such as
+“Resume/CV" (1.30 – 2.44) and “Agreed contract document" (1.33 –
+2.95), are less acceptable for editing, even when some transmission
+principles are applied. Interestingly, the acceptability of editing
+party photos varies; it is higher when the initiator is a close friend
+(1.83 – 3.74) and lower when it is a distant friend (1.49 – 3.27).
+
+100
+
+## Page 7
+Contextual Acceptability of Actions for Multiuser Cloud Privacy and Security
+Transmission Principle
+If you are consulted before editing it
+
+If agreed rules are followed
+
+If the action can be reversed
+
+If there is a backup
+
+Family photos
+
+1.89
+
+3.83
+
+3.53
+
+3.31
+
+3.42
+
+Document to track family finances and budgets
+
+1.72
+
+3.52
+
+3.20
+
+2.93
+
+3.02
+
+Initiator
+
+Datatype
+
+Family
+Relative
+
+those from others, thus leading to fewer conflicts. Edits from a
+distant friend are more likely to cause conflicts than edits from
+anyone else.
+
+No condition
+
+Action (Editing)
+
+Family photos
+
+1.76
+
+3.78
+
+3.44
+
+3.15
+
+3.20
+
+Document to track family finances and budgets
+
+1.47
+
+3.26
+
+2.96
+
+2.76
+
+2.75
+
+Party photos
+
+1.83
+
+3.74
+
+3.38
+
+3.13
+
+3.20
+
+Resume / CV
+
+1.38
+
+3.20
+
+2.60
+
+2.38
+
+2.44
+
+A close friend
+
+Party photos
+
+1.49
+
+3.27
+
+2.76
+
+2.56
+
+2.55
+
+Resume / CV
+
+1.30
+
+2.94
+
+2.33
+
+1.99
+
+2.08
+
+Upcoming unfinished new product
+
+1.46
+
+3.44
+
+3.08
+
+2.83
+
+2.87
+
+An old, finished project
+
+1.63
+
+3.80
+
+3.46
+
+3.11
+
+3.26
+
+A distant friend
+
+A co-worker
+
+Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
+
+Agreed contract documents
+
+1.33
+
+2.95
+
+2.48
+
+2.12
+
+Baseline: No Condition
+
+If you are consulted
+
+1%
+
+83%
+
+If agreed rules are followed
+
+0%
+
+If the action can be reversed
+
+1%
+
+73%
+
+If there is a backup
+
+2%
+
+73%
+
+75%
+
+5
+
+3
+
+Baseline: If you are consulted
+
+1
+
+If agreed rules are followed
+
+37%
+
+If the action can be reversed
+
+50%
+
+4%
+
+If there is a backup
+
+48%
+
+6%
+
+2.21
+
+9%
+
+Baseline: If agreed rules are followed
+
+Figure 5: Average acceptability scores for Editing
+38%
+
+Close friend
+
+44%
+
+Distant friend
+
+59%
+
+Co-worker
+
+43%
+
+Other Transmission Principles 0
+
+22%
+
+8%
+
+14%
+
+20
+
+40
+
+60
+
+80
+
+Figure 7: Effect of transmission principles on acceptability
+for editing.
+
+19%
+
+Distant friend
+
+54%
+
+13%
+
+Co-worker
+
+40%
+
+27%
+
+26%
+
+Baseline: Close friend
+
+Distant friend
+
+50%
+
+12%
+
+Co-worker
+
+30%
+
+33%
+
+Baseline: Distant friend
+15%
+
+0
+
+7%
+
+11%
+
+39%
+
+Co-worker
+
+26%
+
+6%
+
+Baseline
+
+Close friend
+
+Other Initiators
+
+If there is a backup
+If there is a backup
+
+20%
+
+Baseline: Relative
+
+Baseline
+
+30%
+
+Baseline: If the action can be reversed
+
+Baseline: Family member
+
+Relative
+
+If the action can be reversed
+
+47%
+
+10
+
+20
+
+30
+
+40
+
+50
+
+60
+
+70
+
+80
+
+90
+
+Figure 6: Effect of initiators on acceptability for editing: The
+percentage of cases when comparing between initiators.
+Wilcoxon Signed-rank Tests - Initiators. To determine whether
+there is a significant difference between initiators regarding the
+acceptability of Editing, we started with “a family member" as the
+baseline and then compared it against all other initiators (Figure 6).
+We found that “a family member" resulted in significantly higher
+scores of acceptability in ≥ 38% of cases compared to other initiators.
+When the baseline is set to “relative" and is compared against the
+remaining initiators, it ranks higher than all of them, scoring higher
+acceptability in at least 39% of the cases. In the ranking of “close
+friend" against “distant friend" and “co-worker," it ranks higher than
+“distant friend,” scoring higher acceptability in 50% of cases, but
+lower against “co-worker," which scored higher acceptability in 33%
+of the cases. Lastly, in the comparison of “distant friend" against
+“co-worker," “co-worker" results in significantly higher scores of
+acceptability in 47% of cases. Across initiator comparisons, significant differences were found (Holm–Bonferroni-adjusted 𝑝 < .001),
+except for Family Member vs. Relative (𝑝 = .085), Relative vs. Close
+Friend, Relative vs. Co-worker, and Close Friend vs. Co-worker (all
+𝑝 = 1). Overall, when initiators are considered closer relationshipwise (e.g., Family), their edits are more likely to be accepted than
+
+100
+
+Wilcoxon Signed-rank Tests - Transmission Principles. We also
+performed the same procedure for transmission principles (Figure 7). We first compared the effect of having no transmission
+principles (baseline=“no condition") against having other transmission principles and found that “no condition" ranks lower than
+all the other principles; adding transmission principles results in
+higher acceptability than “no condition” in ≥ 73% of cases. When
+comparing “if you are consulted" with other principles, it scores
+higher acceptability in ≥ 37% of cases. When the baseline is “if
+agreed rules are followed" and ranked against the remaining principles, it resulted in significantly higher acceptability in ≥26% of
+cases. Lastly, we compared “if the action can be reversed" against “if
+there is a backup" and found that "if there is a backup" scores higher
+acceptability than “if the action can be reversed" in 14% of the cases.
+All transmission principles differed significantly in acceptability
+(all Holm–Bonferroni-adjusted 𝑝 < .001), except when comparing
+“Reversible” against “Backup” (𝑝 = .567). Overall, this indicates that
+having no transmission principles is likely to result in conflicts than
+adding some. Moreover, consulting others or following the agreed
+rules around editing is less likely to result in conflicts. In cases
+where changes can be reverted back, it is still the least preferred
+option compared to consulting others, following rules, and having
+a backup.
+4.1.3 Permission setting. In the context of permission settings (i.e.,
+Figure 8), the ‘no condition’ condition yielded low acceptability
+scores (1.22 – 1.87), followed by ‘if there is a backup’ (2.08 – 3.14) and
+‘if the action can be reversed’ (2.10 – 3.16). Changing permissions
+becomes more acceptable when individuals have been consulted
+(2.70 – 3.84). Regarding data types, restricting access to a ‘Medical
+report’ (1.22 – 3.20) is deemed less acceptable compared to other
+data types outside the workplace context. Conversely, restricting
+access to an ‘Upcoming unfinished new product’ (1.25 – 2.83) is
+
+100
+
+## Page 8
+Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
+
+If you were consulted before restricting access
+
+If agreed rules are followed
+
+If the action can be reversed
+
+If there is a backup
+
+1.35
+
+2.70
+
+2.46
+
+2.14
+
+2.20
+
+Family photos
+
+1.51
+
+3.19
+
+2.92
+
+2.50
+
+2.50
+
+1.87
+
+3.84
+
+3.58
+
+3.16
+
+3.14
+
+1.38
+
+3.47
+
+3.25
+
+2.75
+
+2.65
+
+Medical report
+
+1.31
+
+2.75
+
+2.45
+
+2.10
+
+2.16
+
+Family photos
+
+1.56
+
+3.14
+
+2.98
+
+2.61
+
+2.60
+
+Relative
+
+MEME video
+Document to track family finances and budgets
+
+1.86
+
+3.82
+
+3.61
+
+3.16
+
+3.09
+
+1.43
+
+3.58
+
+3.18
+
+2.60
+
+2.56
+
+Medical report
+
+1.29
+
+3.20
+
+2.96
+
+2.36
+
+2.38
+
+Party photos
+
+1.53
+
+3.26
+
+2.98
+
+2.60
+
+2.63
+
+A close
+friend
+
+MEME video
+Document to track family finances and budgets
+
+MEME video
+
+1.77
+
+3.38
+
+3.12
+
+2.70
+
+2.71
+
+Resume / CV
+
+1.35
+
+3.36
+
+3.14
+
+2.58
+
+2.52
+
+Medical report
+
+1.22
+
+3.07
+
+2.80
+
+2.13
+
+2.14
+
+Party photos
+
+1.52
+
+3.10
+
+2.85
+
+2.45
+
+2.45
+
+MEME video
+
+1.52
+
+3.08
+
+2.74
+
+2.40
+
+2.31
+
+Resume / CV
+
+1.32
+
+3.27
+
+3.13
+
+2.46
+
+2.51
+
+Upcoming unfinished new product
+
+1.25
+
+2.83
+
+2.47
+
+2.13
+
+2.08
+
+An old, finished project
+
+1.57
+
+3.29
+
+3.01
+
+2.61
+
+2.67
+
+MEME video
+
+1.84
+
+3.74
+
+3.57
+
+2.95
+
+2.96
+
+Agreed contract documents
+
+1.30
+
+3.31
+
+3.08
+
+2.37
+
+2.41
+
+A distant
+friend
+A co-worker
+
+Medical report
+
+Datatype
+
+Family
+
+Initiator
+
+Transmission Principle
+
+No condition
+
+Action (Permission Settings (Restrict))
+
+Trovato et al.
+
+“family member” was the baseline, the comparison with “distant
+friend” was significant (adjusted 𝑝 < .001), while comparisons with
+“relative,” “close friend,” and “co-worker” were not significant (all
+adjusted 𝑝 ≥ .376). When we compared “relative" with other initiators, it ranked higher, resulting in significantly higher scores
+of acceptability in ≥ 31% of cases; with Holm–Bonferroni correction, “relative” differed significantly from “distant friend” (adjusted
+𝑝 < .001), but not from “close friend” or “co-worker” (both adjusted
+𝑝 = 1). When “close friend" is compared to “distant friend" and
+“co-worker," it ranks higher than both of them, scoring higher acceptability in ≥ 30% of cases; with Holm–Bonferroni correction,
+“close friend” differed significantly from “distant friend” (adjusted
+𝑝 < .001), but not from “co-worker” (adjusted 𝑝 = 1). Lastly, when
+comparing “distant friend" with “co-worker," “co-worker" results
+in significantly higher scores of acceptability in 36% of cases; with
+Holm–Bonferroni correction, “distant friend” differed significantly
+from “co-worker” (adjusted 𝑝 = .042). Overall, close relationships
+like family member, relative, and close friend are less likely to cause
+conflicts if access is restricted than a distant friend.
+
+5
+
+3
+
+1
+
+Baseline: No Condition
+
+Figure 8: Average acceptability scores for changing permission settings (restricting)
+
+If you are consulted
+
+1%
+
+If agreed rules are followed
+
+1%
+
+If the action can be reversed
+
+2%
+
+If there is a backup
+
+1%
+
+82%
+
+77%
+
+71%
+
+70%
+
+Baseline: If you are consulted
+
+less acceptable in a workplace context. Moreover, restricting access
+to ‘MEME videos’ is generally more acceptable in both contexts,
+regardless of the initiator and transmission principles.
+
+If agreed rules are followed
+
+37%
+
+If the action can be reversed
+
+57%
+
+7%
+
+If there is a backup
+
+58%
+
+5%
+
+13%
+
+Baseline: If agreed rules are followed
+
+If the action can be reversed
+
+44%
+
+If there is a backup
+
+47%
+
+13%
+
+Baseline: Family member
+
+Relative
+
+28%
+
+Close friend
+
+35%
+
+Distant friend
+
+41%
+
+Co-worker
+
+34%
+
+23%
+
+11%
+
+Baseline: If the action can be reversed
+25%
+
+If there is a backup
+
+20%
+
+16%
+
+Baseline
+Other Transmission Principles 0
+
+22%
+
+33%
+
+Distant friend
+
+40%
+
+Co-worker
+
+31%
+
+40
+
+60
+
+80
+
+27%
+
+Baseline: Relative
+
+Close friend
+
+20
+
+Figure 10: Effect of transmission principles on acceptability
+for permission setting: The percentage of cases when comparing between transmission principles.
+
+27%
+
+21%
+
+28%
+
+Baseline: Close friend
+
+Distant friend
+
+33%
+
+Co-worker
+
+30%
+
+19%
+
+29%
+
+Baseline: Distant friend
+
+Co-worker
+Baseline
+
+Other Initiators
+
+26%
+
+0
+
+36%
+
+20
+
+40
+
+60
+
+80
+
+Figure 9: Effect of initiators on acceptability for permission
+settings
+Wilcoxon Signed-rank Tests - Initiators. Like other actions, we
+determined whether there is a significant difference between initiators when access is restricted (Figure 9). Starting with “a family
+member" as a baseline compared to other initiators, “a family member” resulted in significantly higher scores of acceptability in ≥
+28% of cases. Regarding the Holm–Bonferroni correction, when
+
+100
+
+Wilcoxon Signed-rank Tests - Transmission Principles. We also
+performed the same tests for transmission principles (Figure 10).
+We first evaluated the effect of having no transmission principles
+on the scenario, and we found that adding transmission principles
+results in significantly higher scores of acceptability in ≥ 70% of
+cases compared to when there are none. When “if you are consulted" is the baseline, it results in significantly higher scores of
+acceptability in ≥ 37% of cases. When comparing “if agreed rules are
+followed" with the rest of the transmission principles, it results in
+significantly higher scores of acceptability in ≥ 44% of cases. When
+“if the action can be reversed" is compared to “if there is a backup,"
+it ranks higher, scoring a higher acceptability in 20% of the cases.
+All transmission principles differed significantly in acceptability
+(all Holm–Bonferroni-adjusted 𝑝 < .001), except when comparing
+“Reversible” against “Backup” (𝑝 = .542). Overall, our results suggest
+that the lack of transmission principles is highly likely to cause
+
+100
+
+## Page 9
+Contextual Acceptability of Actions for Multiuser Cloud Privacy and Security
+
+Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
+
+conflicts, and consulting others before changing permission is more
+acceptable.
+
+If you were consulted before deleting
+
+If agreed rules are followed
+
+If the action can be reversed
+
+If there is a backup
+
+Medical report
+
+1.37
+
+3.70
+
+2.96
+
+2.69
+
+2.84
+
+Family photos
+
+1.48
+
+3.83
+
+3.19
+
+2.99
+
+3.14
+
+MEME video
+
+2.02
+
+4.13
+
+3.79
+
+3.34
+
+3.46
+
+Document to track family finances and budgets
+
+1.40
+
+3.71
+
+3.14
+
+2.72
+
+2.86
+
+Medical report
+
+1.30
+
+3.58
+
+2.99
+
+2.62
+
+2.65
+
+Family photos
+
+1.45
+
+3.74
+
+3.11
+
+2.96
+
+3.11
+
+MEME video
+
+1.90
+
+4.16
+
+3.78
+
+3.39
+
+3.40
+
+Document to track family finances and budgets
+
+1.36
+
+3.56
+
+3.21
+
+2.71
+
+2.76
+
+Medical report
+
+1.24
+
+3.63
+
+2.97
+
+2.56
+
+2.59
+
+Party photos
+
+1.56
+
+4.04
+
+3.42
+
+3.08
+
+3.27
+
+MEME video
+
+1.97
+
+4.21
+
+3.80
+
+3.34
+
+3.50
+
+Resume / CV
+
+1.36
+
+3.75
+
+3.20
+
+2.71
+
+2.80
+
+Medical report
+
+1.26
+
+3.29
+
+2.71
+
+2.21
+
+2.34
+
+Party photos
+
+1.42
+
+3.79
+
+3.16
+
+2.81
+
+2.92
+
+Datatype
+
+A distant
+friend
+
+A close
+friend
+
+Relative
+
+Family
+
+Initiator
+
+A co-worker
+
+Transmission Principle
+
+No condition
+
+Action (Deleting)
+
+MEME video
+
+1.73
+
+3.80
+
+3.47
+
+2.95
+
+3.01
+
+Resume / CV
+
+1.32
+
+3.57
+
+2.90
+
+2.46
+
+2.57
+
+Upcoming unfinished new product
+
+1.23
+
+3.34
+
+2.45
+
+2.40
+
+2.56
+
+An old, finished project
+
+1.46
+
+3.93
+
+3.41
+
+3.04
+
+3.40
+
+MEME video
+
+1.90
+
+4.09
+
+3.53
+
+3.33
+
+3.44
+
+Agreed contract documents
+
+1.26
+
+3.70
+
+3.12
+
+2.70
+
+2.82
+
+5
+
+3
+
+1
+
+Wilcoxon Signed-rank Tests - Initiators. To evaluate the effect of
+initiators on the acceptability of deletion (Figure 12), we first used
+“family member" as a baseline (baseline = Family) and ranked it
+against other initiators. “A family member" resulted in significantly
+higher scores of acceptability in ≥ 26% of cases when compared
+to “relative" and “distant friend," but ranked lower against “close
+friend," which had higher acceptability scores in 24% of the cases.
+When the baseline is “relative" and is compared to other initiators,
+it resulted in significantly higher scores of acceptability in 35% of
+cases when compared to “distant friend,” but scores of acceptability
+were low in 16% of cases when compared to “close friend." Lastly,
+we compared “close friend" with “distant friend" and found that
+“close friend" resulted in significantly higher scores of acceptability
+in ≥ 38% of cases. Across initiator comparisons, significant differences were found only between Family Member and Distant Friend,
+Relative and Distant Friend, and Close Friend and Distant Friend
+(all Holm–Bonferroni-adjusted 𝑝 < .001); all other comparisons
+were not significant (𝑝 = 1). Overall, deletion is more acceptable
+when completed by family members than distant friends, thus less
+likely to cause conflicts.
+Baseline: No Condition
+
+If you are consulted
+
+1%
+
+90%
+
+If agreed rules are followed 1%
+
+Figure 11: Average acceptability scores for Deletion
+
+83%
+
+If the action can be reversed
+
+3%
+
+81%
+
+If there is a backup
+
+2%
+
+83%
+
+Baseline: If you are consulted
+
+4.1.4 Deleting data. Similarly to other actions, the acceptability
+of deletion (Figure 11) is low when no transmission principles are
+specified (1.23 – 2.02), followed by “If the action can be reversed”
+(2.21-3.38) and “If there is a backup” (2.34 – 3.50). Deletion becomes
+more acceptable when individuals are consulted first (3.29 – 4.21).
+In terms of data types, the deletion of “MEME videos” (1.90 –
+4.21) is more acceptable than for other data types. Deleting “Medical
+reports” has a low acceptability rate (1.24 – 3.70) for all initiators
+outside of work contexts, while “Upcoming unfinished new product”
+had the lowest acceptability rate of 1.23 - 3.34 in work context.
+
+26%
+
+Close friend
+
+20%
+
+Distant friend
+
+37%
+
+19%
+
+24%
+
+15%
+
+Baseline: Relative
+
+Close friend
+
+16%
+
+Distant friend
+
+35%
+
+17%
+
+38%
+
+15%
+
+28%
+
+Baseline: Close friend
+
+Distant friend
+Baseline
+
+Other Initiators
+
+0
+
+20
+
+40
+
+52%
+
+If the action can be reversed
+
+65%
+
+If there is a backup
+
+59%
+
+13%
+
+9%
+
+13%
+
+Baseline: If agreed rules are followed
+
+If the action can be reversed
+
+43%
+
+25%
+
+If there is a backup
+
+37%
+
+31%
+
+Baseline: If the action can be reversed
+
+If there is a backup
+
+28%
+
+14%
+
+Baseline
+Other Transmission Principles 0
+
+20
+
+40
+
+60
+
+80
+
+Figure 13: Effect of transmission principles on acceptability
+for deleting: The percentage of cases when comparing between transmission principles.
+
+Baseline: Family member
+
+Relative
+
+If agreed rules are followed
+
+60
+
+80
+
+100
+
+Figure 12: Effect of initiators on acceptability for deleting:
+The percentage of cases when comparing between initiators.
+
+Wilcoxon Signed-rank Tests - Transmission Principles. We also
+performed the same tests for transmission principles (Figure 13).
+We first evaluated the effect of having no transmission principles
+on the scenario, and we found that adding transmission principles
+results in significantly higher scores of acceptability in ≥ 81% of
+cases compared to when there is “no condition." When the baseline
+is “if you are consulted" and compared against other transmission
+principles, it results in significantly higher scores of acceptability
+in ≥ 52% of cases. “If agreed rules are followed" is compared against
+“if the action can be reversed" and “if there is a backup," resulting in
+significantly higher acceptability in ≥ 37% of cases. Lastly, we compared “if the action can be reversed" with “if there is a backup" and
+found that it results in significantly higher scores of acceptability
+in ≥ 28% of cases. All transmission principles differed significantly
+in acceptability (all Holm–Bonferroni-adjusted 𝑝 < .001). Overall,
+
+100
+
+## Page 10
+Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
+
+these results indicate that “if you are consulted," “if agreed rules
+are followed," and “if the action can be reversed" are more likely
+to mitigate conflicts related to deletion than “if there is a backup."
+However, having no conditions is highly likely to lead to conflicts.
+
+4.2
+
+General Acceptability Rules
+
+To answer RQ3, we implemented decision tree classifiers to extract
+general acceptability rules for each action in the cloud. We were
+specifically interested in deriving generalizable rules that predict
+when collaborative actions are likely to cause MCs, while also
+revealing action-specific differences.
+Decision tree classification is a rule-based machine learning
+method that models how combinations of input features lead to specific outcomes, producing interpretable “if–then” rules that are both
+predictive and human-readable [45, 59, 64]. We trained separate decision tree classifiers for each action using the CART algorithm [8]
+in scikit-learn [59]. Because each action type involves a distinct
+set of contextual parameters, separate models were necessary. For
+instance, sharing scenarios include the identity of the recipient, a parameter not applicable to deletion or permission changes. Decision
+trees were chosen for their ability to capture non-linear interactions
+between contextual factors (e.g., relationship type, data sensitivity,
+consultation) while maintaining interpretability, which is essential
+for uncovering implicit social norms. Prior to training, we binarized the acceptability variable and removed neutral responses. All
+categorical features were one-hot encoded to ensure compatibility
+with the model.
+We trained shallow decision trees for each action, using constrained depth and minimum leaf size to encourage concise, highsupport rules2 . Shallow trees were particularly well-suited to our
+aims: by limiting depth, we encouraged the model to learn more
+general, broadly applicable rules that align with the goal of uncovering shared normative expectations. Each resulting rule took the
+form of a human-interpretable “if–then” statement, such as
+IF Parameter1 AND Parameter2 AND ... →
+Acceptable/Unacceptable (samples=N, precision=P)
+Here, N indicates how many training examples match the rule’s
+conditions (i.e., land in that leaf), and P is the proportion of those
+examples for which the predicted label (acceptable/unacceptable)
+is correct. To ensure interpretability and generalisability, we filtered the rules in two stages: first by retaining only rules with high
+precision (≥ 0.80) and sufficient support (e.g., ≥ 50 examples), and
+second through manual review to improve interpretability, remove
+redundancy, and highlight robust normative patterns across actions.
+In several cases, the initial decision trees generated multiple rules
+that differed only by one parameter but led to identical predictions. For example, rules such as IF Consulted AND datatype =
+Familyphotos AND initiator = Family → Acceptable and
+IF Consulted AND datatype = Familyphotos AND initiator
+≠ Family → Acceptable were merged into a single, more general rule: IF Consulted AND datatype = Familyphotos →
+Acceptable. Since both branches led to the same classification,
+and their combination covers the entire input space for the given
+feature, this merged rule offers a cleaner summary without loss of
+predictive meaning.
+2We used max_depth = 4, min_samples_leaf = 25, and class_weight = “balanced”.
+
+Trovato et al.
+
+When merging rules, we considered both precision (𝑃) and support (sample size, 𝑁 ). For 𝑁 , we summed the number of instances
+from each rule, as the merged rules applied to non-overlapping subsets of the data. This is justified by the fact that decision tree leaves
+are disjoint by design, eliminating the risk of double-counting. For
+𝑃, we reported a range (e.g., 0.85 to 0.91) to reflect variation in precision across subgroups and to avoid implying false certainty through
+averaging. This approach preserves both the interpretability and
+fidelity of the original model.
+4.2.1 Rules extracted. Table 3 presents the final filtered rule set.
+Below, we summarize general trends, highlight cross-action differences, and provide interpretations for each action type.
+General Patterns. Across all four actions, a consistent pattern
+emerged: consultation strongly increases acceptability, while the absence of any stated condition (i.e., no condition) almost universally
+leads to unacceptable judgments. Rules predicting acceptability
+tend to be more context-specific, often requiring particular combinations of consultation and data type (e.g., memes or family photos).
+In contrast, unacceptable rules are often broader and more absolute,
+particularly under no condition.
+Differences Across Actions. Although consultation improves acceptability across all actions, the structure of the underlying acceptability judgments varies. Some actions exhibit highly rigid
+expectations, where consultation is effectively mandatory, while
+others allow limited flexibility depending on content sensitivity or
+recipient characteristics.
+Editing. Editing is associated with the strongest coordination
+expectations. Rules indicate that acceptability emerges almost exclusively when consultation occurs, even for low-stakes or familiar content. Without consultation, editing actions are consistently
+judged as unacceptable, suggesting that users treat editing as a
+form of co-authorship requiring explicit agreement.
+Deletion. Acceptability judgments reflect concerns about irreversibility. Users are willing to allow deletion of lightweight, nonsensitive content, but only if others are consulted, while NoCondition rules overwhelmingly predict rejection.
+Permission Change. Permission changes exhibit the most rigid
+pattern. Any modification of access rights without consultation is
+classified as unacceptable, even for non-sensitive data.
+Sharing. Sharing acceptability patterns are comparatively more
+nuanced than other actions. Acceptability depends on both the
+recipient and data type. Users reject sharing under NoCondition,
+especially when sensitive content or unfamiliar recipients are involved. Even for less sensitive content, sharing that crosses social
+or organizational boundaries without safeguards is typically seen
+as unacceptable.
+
+5 Discussion
+5.1 Being Consulted Favours Acceptability, but
+is it Feasible in Practice?
+Across all actions, “If you are Consulted” had the highest average
+acceptability scores (with all the comparison tests being significant
+even after correction), and was the only transmission principle with
+consistently positive average acceptability scores regardless of context. This aligns with previous empirical evidence of actual MCs in
+
+## Page 11
+Contextual Acceptability of Actions for Multiuser Cloud Privacy and Security
+
+Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
+
+Table 3: Interpretable decision-tree rules for each action.
+Action
+
+Samples (𝑁 )
+
+Precision (𝑃 )
+
+IF Consulted AND datatype = Familyphotos → Acceptable
+IF Consulted AND datatype = FinishedProject → Acceptable
+IF NoCondition → Unacceptable
+
+279
+132
+1470
+
+0.832-0.872
+0.861
+0.870-0.948
+
+Deletion
+
+IF Consulted AND datatype = MEMEVideo → Acceptable
+IF Consulted AND datatype = PartyPhotos → Acceptable
+IF NoCondition → Unacceptable
+
+678
+276
+2697
+
+0.812-0.907
+0.864
+0.847-0.982
+
+Permission
+Change
+
+IF Consulted AND datatype = MEMEVideo → Acceptable
+IF NoCondition → Unacceptable
+
+642
+2736
+
+0.826
+0.819-0.961
+
+IF Consulted AND datatype ≠ MedicalReport AND recipient ≠ Unknownperson → Acceptable
+IF NoCondition AND datatype = MedicalReport → Unacceptable
+IF NoCondition AND datatype = MEMEVideo AND initiator = CoWorker AND recipient ≠ CoWorker → Unacceptable
+IF NoCondition AND datatype = Familyphotos AND recipient = Unknownperson → Unacceptable
+
+6409
+7002
+398
+267
+
+0.854
+0.851-0.958
+0.879
+0.914
+
+Editing
+
+Sharing
+
+Rules
+
+Note: Acceptable rules are marked in blue , unacceptable rules are marked in red .
+Rules are merged and filtered for clarity, with precision reported as a range when derived from multiple sources.
+
+the cloud [2], which suggested that obtaining consent before acting
+may prevent MCs in the cloud, as it promotes a sense of control
+over collaborative activities and fosters trust among collaborators.
+These findings also align with other domains in which MCs happen, like IoT and social media [3, 39, 55], where users similarly
+prefer to be consulted before actions are taken. However, this preference does not indicate support for traditional notice-and-choice
+models, which are known to be insufficient in practice [12, 68].
+Rather, these preferences reflect unmet expectations in current
+cloud systems, reinforcing the idea that collaborators value having
+a say in decisions affecting their data – consistent with the notion
+of a social contract governing group behavior [67].
+However, implementing consultation mechanisms in cloud infrastructures poses significant challenges. Unlike social media [39,
+55], cloud consent mechanisms are harder to implement as they can
+become burdensome at scale, difficult to automate without users
+losing control, and complex to negotiate when collaborators have
+conflicting preferences. Rather than relying on explicit consent
+mechanisms, our findings suggest that lightweight alternatives –
+such as automated notifications or conflict detection tools – may
+better address users’ unmet expectations while remaining practical to implement. Therefore, this opens up an important research
+avenue on methods and tools to facilitate and scale consent in
+collaborative cloud environments.
+
+5.2
+
+Default Settings vs. Personalization
+
+Our analysis revealed acceptability patterns that could inform default privacy and security settings for cloud collaboration, aiming
+to mitigate MCs. Specifically, all actions are deemed unacceptable
+when no conditions are specified, suggesting that default settings
+enabling mitigations or consultations mechanisms could be effective. While platforms like Google Drive and OneDrive provide
+version history that could potentially support automated notifications, implementing such defaults presents challenges depending
+on data type [36] – reverting document edits is straightforward
+with existing version control, whereas reverting photo edits may
+require tools not all users possess.
+Our findings also indicate that acceptability judgments surrounding collaborative actions vary across social contexts (e.g., family,
+
+friends, work). While mechanisms allowing users to specify the context of use, similar to those found in social media and smartphone
+platforms [18, 57, 75], may seem advantageous, implementing them
+in the cloud could raise additional privacy concerns. Users may
+worry that the providers will gain insights into their cloud usage
+habits [62]. Moreover, defining social contexts can be challenging;
+for instance, a shared folder among colleagues who are also friends
+may contain files of a personal nature.
+Beyond the acceptability patterns that we observed emerging,
+there is considerable room for personalization, as many situations
+did not yield consensus among participants. While our general rules
+have high precision, they cover only a limited range of situations.
+Future work could explore automated tools that refine acceptability judgments for individual users starting from widely-accepted
+baseline preferences. A key challenge here is that different users
+may have conflicting preferences for the same context, making
+reconciliation and negotiation an interesting direction for future
+research.
+
+5.3
+
+Privacy and Productivity Concerns
+
+One surprising result is that actions involving sensitive data types
+(e.g., medical reports and agreed contract documents) are mostly
+unacceptable even when content is secured, the action can be reversed, or a backup exists. We believe this is because: (1) people are
+particularly cautious with sensitive data regardless security measures, (2) there is a lack of trust over what others could potentially
+do with the data, and (3) privacy loss can be irreversible. These
+findings suggest that cloud platforms should treat sensitive data as
+a special category with stricter default protections, regardless of
+available mitigation mechanisms.
+We also found that editing, restricting permissions, or deleting
+what may be regarded as useful data types (e.g., upcoming unfinished new products) is unacceptable even when mitigations exist,
+likely because people are reluctant to compromise valuable intellectual property or damage critical information that contributes
+to decision-making. This highlights a productivity dimension of
+cloud MCs beyond privacy – suggesting that conflict detection tools
+should account for both data sensitivity and the work-in-progress
+status of shared files, consistent with prior work [2].
+
+## Page 12
+Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
+
+5.4
+
+Limitations and Future work
+
+As with all vignette studies, participants’ judgments about hypothetical scenarios may differ from real-world situations. While observational studies would offer greater ecological validity, they
+would lack the control needed to systematically isolate contextual
+effects. Our internally valid vignette-based approach thus offers an
+important contribution that can complement future field studies.
+Our scenarios do not cover all possible cloud use cases. We did
+not include “purpose" as part of our transmission principles because it made the scenarios too difficult to formulate and measure.
+However, we acknowledge, based on other CI studies [3, 13], that
+purpose has a significant impact on acceptability. Therefore, as part
+of future studies, we plan to consider other transmission principles,
+including not only purpose but also consequence, which we believe
+may influence acceptability. Our study focuses on conflicts among
+collaborating users and does not account for non-users whose information may be contained within shared files. Future work could
+extend our framework to model non-users as additional data subjects, building on recent work in related domains [43, 52]. Also, we
+did not consider other cloud actions, such as adding third-party applications, which are also used in collaborative cloud settings [19].
+Finally, future research could explore resolution strategies for managing MCs.
+
+6
+
+Conclusion
+
+In this paper, we report on a large-scale vignette-based study (n=1,000;
+131 scenarios) concerning acceptability judgments in cloud collaboration that influence security and privacy multiuser conflicts. Our
+results extend previous qualitative research [2] by providing the
+first systematic quantitative examination of how contextual factors
+influence the acceptability of collaborative cloud actions. We find
+that consultation is the strongest predictor of acceptability across
+all contexts, while the absence of specified conditions consistently
+leads to low acceptability and higher conflict likelihood. We also
+reveal that cloud collaboration uniquely involves actions (editing,
+deleting, restricting access) affecting both privacy and productivity.
+We extract generalizable decision tree rules that can be directly
+implemented as conflict detection algorithms and inform default
+settings for cloud platforms, providing actionable guidance for reducing MCs and fostering effective collaboration.
+
+References
+[1] Noura Abdi, Xiao Zhan, Kopo M. Ramokapane, and Jose Such. 2021. Privacy
+Norms for Smart Home Personal Assistants. In CHI Conf on Human Factors in
+Computing Systems. ACM, 558:1–558:14.
+[2] Eman Alhelali, Kopo M Ramokapane, and Jose Such. 2023. Multiuser Privacy
+and Security Conflicts in the Cloud. In CHI Conf on Human Factors in Computing
+Systems. 1–16.
+[3] Noah J. Apthorpe, Yan Shvartzshnaider, Arunesh Mathur, Dillon Reisman, and
+Nick Feamster. 2018. Discovering Smart Home Internet of Things Privacy Norms
+Using Contextual Integrity. Proc. ACM Interact. Mob. Wearable Ubiquitous Technol.
+2, 2 (2018), 59:1–59:23. doi:10.1145/3214262
+[4] Noah J. Apthorpe, Sarah Varghese, and Nick Feamster. 2019. Evaluating the
+Contextual Integrity of Privacy Regulation: Parents’ IoT Toy Privacy Norms
+Versus COPPA. In 28th USENIX Security Symp,. 123–140.
+[5] Sebastian Benthall, Seda Gürses, Helen Nissenbaum, et al. 2017. Contextual
+integrity through the lens of computer science. Foundations and Trends® in
+Privacy and Security 2, 1 (2017), 1–69.
+[6] Julia Bernd, Ruba Abu-Salma, and Alisa Frik. 2020. { Bystanders’ } Privacy: The
+Perspectives of Nannies on Smart Home Surveillance. In 10th USENIX Workshop
+on Free and Open Comms on the Internet (FOCI 20).
+
+Trovato et al.
+
+[7] Danah Boyd and Alice E Marwick. 2011. Social privacy in networked publics:
+Teens’ attitudes, practices, and strategies. In A decade in internet time: Symp on
+the dynamics of the internet and society.
+[8] Leo Breiman, Jerome Friedman, Richard A Olshen, and Charles J Stone. 2017.
+Classification and regression trees. Chapman and Hall/CRC.
+[9] Mauro Cherubini, Kavous Salehzadeh Niksirat, Marc-Olivier Boldi, Henri Keopraseuth, Jose Such, and Kévin Huguenin. 2021. When forcing collaboration is the
+most sensible choice: Desirability of precautionary and dissuasive mechanisms to
+manage multiparty privacy conflicts. Proceedings of the ACM on Human-Computer
+Interaction 5, CSCW1 (2021), 1–36.
+[10] Seung Youn Chyung, Julie R Barkin, and Jennifer A Shamsy. 2018. Evidencebased survey design: The use of negatively worded items in surveys. Performance
+Improvement 57, 3 (2018), 16–25.
+[11] Jason W Clark, Peter Snyder, Damon McCoy, and Chris Kanich. 2015. “I Saw
+Images I Didn’t Even Know I Had" Understanding User Perceptions of Cloud
+Storage Privacy. In Proceedings of the 33rd Annual ACM Conf on Human Factors
+in Computing Systems. 1641–1644.
+[12] Lorrie Faith Cranor. 2012. Necessary but not sufficient: Standardized mechanisms
+for privacy notice and choice. J. on Telecomm. & High Tech. L. 10 (2012), 273.
+[13] Pardis Emami-Naeini, Sruti Bhagavatula, Hana Habib, Martin Degeling, Lujo
+Bauer, Lorrie Faith Cranor, and Norman M. Sadeh. 2017. Privacy Expectations
+and Preferences in an IoT World. In Thirteenth Symp on Usable Privacy and
+Security, SOUPS 2017, Santa Clara, CA, USA, July 12-14, 2017. USENIX Association,
+399–412. https://www.usenix.org/conference/soups2017/technical-sessions/
+presentation/naeini
+[14] Janet Finch. 1987. The vignette technique in survey research. Sociology 21, 1
+(1987), 105–114.
+[15] Karen Fitzner and Elizabeth Heckinger. 2010. Sample size calculation and power
+analysis: a quick review. The Diabetes Educator 36, 5 (2010), 701–707.
+[16] Alisa Frik, Xiao Zhan, Noura Abdi, and Julia Bernd. 2025. Who Cares? Contextual
+Privacy Judgments from Owner and Bystander Perspectives in Different Smart
+Home Situations. Proceedings on Privacy Enhancing Technologies (2025).
+[17] Christine Geeng and Franziska Roesner. 2019. Who’s in control? Interactions in
+multi-user smart homes. In Proceedings of the 2019 CHI Conf on Human Factors in
+Computing Systems. 1–13.
+[18] Hana Habib and Lorrie Faith Cranor. 2022. Evaluating the usability of privacy
+choice mechanisms. In Eighteenth Symposium on Usable Privacy and Security
+(SOUPS 2022). 273–289.
+[19] Hamza Harkous and Karl Aberer. 2017. "If You Can’t Beat them, Join them" A
+Usability Approach to Interdependent Privacy in Cloud Apps. In Proceedings of
+the Seventh ACM on Conf on Data and Application Security and Privacy. 127–138.
+[20] Rakibul Hasan, Bennett I Bertenthal, Kurt Hugenberg, and Apu Kapadia. 2021.
+Your photo is so funny that i don’t mind violating your privacy by sharing it:
+effects of individual humor styles on online photo-sharing behaviors. In Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems.
+1–14.
+[21] Rakibul Hasan, David Crandall, Mario Fritz, and Apu Kapadia. 2020. Automatically detecting bystanders in photos to reduce privacy risks. In 2020 IEEE Symp
+on Security and Privacy (SP). IEEE, 318–335.
+[22] Rakibul Hasan, Eman Hassan, Yifang Li, Kelly Caine, David J Crandall, Roberto
+Hoyle, and Apu Kapadia. 2018. Viewer experience of obscuring scene elements in
+photos to enhance privacy. In Proceedings of the 2018 CHI Conf on Human Factors
+in Computing Systems. 1–13.
+[23] Rakibul Hasan, Yifang Li, Eman Hassan, Kelly Caine, David J Crandall, Roberto
+Hoyle, and Apu Kapadia. 2019. Can privacy be satisfying? on improving viewer
+satisfaction for privacy-enhanced photos using aesthetic transforms. In Proceedings of the 2019 CHI Conf on human factors in computing systems. 1–13.
+[24] Weijia He, Maximilian Golla, Roshni Padhi, Jordan Ofek, Markus Dürmuth, Earlence Fernandes, and Blase Ur. 2018. Rethinking access control and authentication
+for the home internet of things ( { { { { { IoT } } } } } ). In 27th USENIX Security Symposium (USENIX Security 18). 255–272.
+[25] Sture Holm. 1979. A simple sequentially rejective multiple test procedure. Scandinavian journal of statistics (1979), 65–70.
+[26] Hongxin Hu, Gail-Joon Ahn, and Jan Jorgensen. 2012. Multiparty access control for online social networks: model and mechanisms. IEEE transactions on
+knowledge and data engineering 25, 7 (2012), 1614–1627.
+[27] Mathias Humbert, Benjamin Trubert, and Kévin Huguenin. 2019. A survey on
+interdependent privacy. ACM Computing Surveys (CSUR) 52, 6 (2019), 1–40.
+[28] Panagiotis Ilia, Iasonas Polakis, Elias Athanasopoulos, Federico Maggi, and Sotiris
+Ioannidis. 2015. Face/off: Preventing privacy leakage from photos in social
+networks. In Proceedings of the 22nd ACM SIGSAC Conf on computer and Comm
+security. 781–792.
+[29] Iulia Ion, Niharika Sachdeva, Ponnurangam Kumaraguru, and Srdjan Čapkun.
+2011. Home is safer than the cloud! Privacy concerns for consumer cloud storage.
+In Proceedings of the Seventh Symp on Usable Privacy and Security. 1–20.
+[30] Maritza Johnson, Serge Egelman, and Steven M Bellovin. 2012. Facebook and
+privacy: it’s complicated. In Proceedings of the eighth Symp on usable privacy and
+
+## Page 13
+Contextual Acceptability of Actions for Multiuser Cloud Privacy and Security
+
+security. 1–15.
+[31] Balachandra Reddy Kandukuri, Atanu Rakshit, et al. 2009. Cloud security issues.
+In 2009 IEEE Int Conf on Services Computing. IEEE, 517–520.
+[32] Hyun Kang. 2021. Sample size determination and power analysis using the G*
+Power software. Journal of educational evaluation for health professions 18 (2021).
+[33] Lori M Kaufman. 2009. Data security in the world of cloud computing. IEEE
+Security & Privacy 7, 4 (2009), 61–64.
+[34] Mohammad Taha Khan, Christopher Tran, Shubham Singh, Dimitri Vasilkov,
+Chris Kanich, Blase Ur, and Elena Zheleva. 2021. Helping users automatically
+find and manage sensitive, expendable files in cloud storage. In 30th USENIX
+Security Symp (USENIX Security 21). 1145–1162.
+[35] Yujin Kim, Jennifer Dykema, John Stevenson, Penny Black, and D Paul Moberg.
+2019. Straightlining: Overview of measurement, comparison of indicators, and
+effects in mail–web mixed-mode surveys. Social Science Computer Review 37, 2
+(2019), 214–233.
+[36] Angeliki Kitsiou, Michail Pantelelis, Panagis-Angelos Mazarakis, AikateriniGeorgia Mavroeidi, Stavros Simou, Eleni Tzortzaki, Stavros Stavridis, Giannis
+Koutzamanis, and Christos Kalloniatis. 2025. Self-Adaptive Privacy in Cloud
+Computing Environments: Developing an Integrated Framework and a Beta Tool
+for Social Media Platforms. Electronics 14, 7 (2025), 1412.
+[37] Martin Kleppmann, Adam Wiggins, Peter Van Hardenberg, and Mark McGranaghan. 2019. Local-first software: you own your data, in spite of the cloud.
+In Int Symp. on New Ideas, New Paradigms, and Reflections on Programming and
+Software. 154–178.
+[38] Airi Lampinen, Vilma Lehtinen, Asko Lehmuskallio, and Sakari Tamminen. 2011.
+We’re in it together: interpersonal management of disclosure in social network
+services. In CHI Conf on human factors in computing systems. 3217–3226.
+[39] Fenghua Li, Zhe Sun, Ang Li, Ben Niu, Hui Li, and Guohong Cao. 2019. Hideme:
+Privacy-preserving photo sharing on social networks. In IEEE INFOCOM 2019IEEE Conf on Computer Comms. IEEE, 154–162.
+[40] Yifang Li and Kelly Caine. 2022. Obfuscation Remedies Harms Arising from
+Content Flagging of Photos. In Proceedings of the 2022 CHI Conf on Human Factors
+in Computing Systems. 1–25.
+[41] Yifang Li, Nishant Vishwamitra, Bart P Knijnenburg, Hongxin Hu, and Kelly
+Caine. 2017. Effectiveness and users’ experience of obfuscation as a privacyenhancing technology for sharing photos. Proceedings of the ACM on HumanComputer Interaction 1, CSCW (2017), 1–24.
+[42] Dan Lin and Anna Squicciarini. 2010. Data protection models for service provisioning in the cloud. In Proceedings of the 15th ACM Symp on Access control
+models and technologies. 183–192.
+[43] Shuaishuai Liu and Gergely Biczók. 2025. IDPFilter: Mitigating interdependent
+privacy issues in third-party apps. Computers & Security 151 (2025), 104321.
+[44] Richard Lowry. 2014. Concepts and applications of inferential statistics. (2014).
+[45] Scott M Lundberg, Gabriel Erion, Hugh Chen, Alex DeGrave, Jordan M Prutkin,
+Bala Nair, Ronit Katz, Jonathan Himmelfarb, Nisha Bansal, and Su-In Lee. 2020.
+From local explanations to global understanding with explainable AI for trees.
+Nature machine intelligence 2, 1 (2020), 56–67.
+[46] Nathan Malkin. 2022. Contextual integrity, explained: A more usable privacy
+definition. IEEE Security & Privacy 21, 1 (2022), 58–65.
+[47] Maximilian Marsch, Jens Grossklags, and Sameer Patil. 2021. Won’t You Think
+of Others?: Interdependent Privacy in Smartphone App Permissions. Proceedings
+of the ACM on Human-Computer Interaction 5, CSCW2 (2021), 1–35.
+[48] Winter Mason and Siddharth Suri. 2012. Conducting behavioral research on
+Amazon’s Mechanical Turk. Behavior research methods 44, 1 (2012), 1–23.
+[49] Mohsen Minaei, Mainack Mondal, and Aniket Kate. 2022. Empirical Understanding of Deletion Privacy: Experiences, Expectations, and Measures. In 31st USENIX
+Security Symp (USENIX Security 22). 3415–3432.
+[50] Francesca Mosca and Jose M. Such. 2021. ELVIRA: An Explainable Agent for
+Value and Utility-Driven Multiuser Privacy. In Proceedings of the 20th International
+Conference on Autonomous Agents and MultiAgent Systems (Virtual Event, United
+Kingdom) (AAMAS ’21). International Foundation for Autonomous Agents and
+Multiagent Systems, Richland, SC, 916–924.
+[51] Michael Nebeling, Matthias Geel, Oleksiy Syrotkin, and Moira C Norrie. 2015.
+MUBox: Multi-user aware personal cloud storage. In Proceedings of the 33rd
+Annual ACM Conf on Human Factors in Computing Systems. 1855–1864.
+[52] Kavous Salehzadeh Niksirat, Lev Velykoivanenko, Samuel Mätzler, Stephan Mulders, Aurelia Tamò-Larrieux, Marc-Olivier Boldi, Mathias Humbert, and Kévin
+Huguenin. 2025. Addressing the address books’(interdependent) privacy issues.
+In 34th USENIX Security Symposium (USENIX Security 25). 6501–6520.
+[53] Helen Nissenbaum. 2015. Respect for context as a benchmark for privacy online:
+What it is and isn’t. Social dimensions of privacy: Interdisciplinary perspectives
+(2015), 278–302.
+[54] Helen Nissenbaum and Privacy In Context. 2010. Technology, policy, and the
+integrity of social life. Stanford. Stanford University Press.
+[55] Alexandra-Mihaela Olteanu, Kévin Huguenin, Italo Dacosta, and J-P Hubaux.
+2018. Consensual and privacy-preserving sharing of multi-subject and interdependent data. In Proceedings of the 25th network and distributed system security
+Symp (NDSS). Internet Society, 1–16.
+
+Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
+
+[56] Leonard J Paas and Meike Morren. 2018. Please do not answer if you are reading
+this: Respondent attention in online panels. Marketing Letters 29 (2018), 13–21.
+[57] Sameer Patil and Jennifer Lai. 2005. Who gets to know what when: configuring
+privacy permissions in an awareness application. In Proceedings of the SIGCHI
+Conf on Human factors in computing systems. 101–110.
+[58] Siani Pearson, Yun Shen, and Miranda Mowbray. 2009. A privacy manager for
+cloud computing. In Cloud Computing: First Int Conf, CloudCom 2009, Beijing,
+China, December 1-4, 2009. Proceedings 1. Springer, 90–106.
+[59] Fabian Pedregosa, Gaël Varoquaux, Alexandre Gramfort, Vincent Michel,
+Bertrand Thirion, Olivier Grisel, Mathieu Blondel, Peter Prettenhofer, Ron Weiss,
+Vincent Dubourg, et al. 2011. Scikit-learn: Machine learning in Python. the
+Journal of machine Learning research 12 (2011), 2825–2830.
+[60] Eyal Peer, Laura Brandimarte, Sonam Samat, and Alessandro Acquisti. 2017.
+Beyond the Turk: Alternative platforms for crowdsourcing behavioral research.
+Journal of Experimental Social Psychology 70 (2017), 153–163.
+[61] Eyal Peer, Joachim Vosgerau, and Alessandro Acquisti. 2014. Reputation as a
+sufficient condition for data quality on Amazon Mechanical Turk. Behavior
+research methods 46 (2014), 1023–1031.
+[62] Dijana Peras and Renata Mekovec. 2022. A conceptualization of the privacy
+concerns of cloud users. Information & computer security 30, 5 (2022), 653–671.
+[63] Kristopher J Preacher and Donna L Coffman. 2006. Computing power and
+minimum sample size for RMSEA.
+[64] J. Ross Quinlan. 1986. Induction of decision trees. Machine learning 1, 1 (1986),
+81–106.
+[65] Kopo M. Ramokapane, Awais Rashid, and Jose Such. 2017. "I feel stupid I can’t
+delete...": A Study of Users’ Cloud Deletion Practices and Coping Strategies. In
+Thirteenth Symp on Usable Privacy and Security, SOUPS 2017, Santa Clara, CA,
+USA, July 12-14, 2017. USENIX Association, 241–256. https://www.usenix.org/
+conference/soups2017/technical-sessions/presentation/ramokapane
+[66] Kopo M Ramokapane, Jose Such, and Awais Rashid. 2022. What Users Want
+From Cloud Deletion and the Information They Need: A Participatory Action
+Study. ACM Trans on Privacy and Security (TOPS) 26, 1 (2022), 1–34.
+[67] Michel Rosenfeld. 1984. Contract and justice: The relation between classical
+contract law and social contract theory. Iowa L. Rev. 70 (1984), 769.
+[68] Robert H Sloan and Richard Warner. 2014. Beyond notice and choice: Privacy,
+norms, and consent. J. High Tech. L. 14 (2014), 370.
+[69] Jose Such and Natalia Criado. 2018. Multiparty privacy in social media. Comm of
+the ACM 61, 8 (2018), 74–81.
+[70] Jose Such and Michael Rovatsos. 2016. Privacy policy negotiation in social media.
+ACM Transactions on Autonomous and Adaptive Systems (TAAS) 11, 1 (2016),
+1–29.
+[71] Willy Susilo, Peng Jiang, Fuchun Guo, Guomin Yang, Yong Yu, and Yi Mu. 2017.
+EACSIP: Extendable access control system with integrity protection for enhancing
+collaboration in the cloud. IEEE Transactions on Information Forensics and Security
+12, 12 (2017), 3110–3122.
+[72] Jenny Tang, Eleanor Birrell, and Ada Lerner. 2022. Replication: How well do
+my results generalize now? The external validity of online privacy and security
+surveys. In Eighteenth Symp on usable privacy and security (SOUPS 2022). 367–385.
+[73] Dominik Wermke, Nicolas Huaman, Christian Stransky, Niklas Busch, Yasemin
+Acar, and Sascha Fahl. 2020. Cloudy with a chance of misconceptions: exploring
+users’ perceptions and expectations of security and privacy in cloud office suites.
+In Sixteenth Symp on Usable Privacy and Security (SOUPS 2020). 359–377.
+[74] Pamela Wisniewski, Heather Lipford, and David Wilson. 2012. Fighting for my
+space: Coping mechanisms for SNS boundary regulation. In Proceedings of the
+SIGCHI Conf on Human Factors in Computing Systems. 609–618.
+[75] Pamela J Wisniewski, Bart P Knijnenburg, and Heather Richter Lipford. 2017.
+Making privacy personal: Profiling social network users to inform privacy education and nudging. Int Journal of human-computer studies 98 (2017), 95–108.
+[76] Yaxing Yao, Justin Reed Basdeo, Oriana Rosata Mcdonough, and Yang Wang.
+2019. Privacy perceptions and designs of bystanders in smart homes. Proceedings
+of the ACM on Human-Computer Interaction 3, CSCW (2019), 1–24.
+[77] Yaxing Yao, Huichuan Xia, Yun Huang, and Yang Wang. 2017. Privacy mechanisms for drones: Perceptions of drone controllers and bystanders. In Proceedings
+of the 2017 CHI Conf on Human Factors in Computing Systems. 6777–6788.
+
+## Page 14
+Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
+
+A
+
+Trovato et al.
+
+Demographics
+Table 4: Participants’ Demographics
+# Part.
+Gender
+Female
+Male
+Other/N/A
+Age
+18-24
+25-34
+35-44
+45-54
+55-64
+65-74
+Sharing Cloud folders/files
+Daily
+Weekly
+Monthly
+Yearly
+Educational
+Professional degree
+Postgraduate degree
+Undergraduate degree
+High school/College
+No formal education
+Prefer not to say
+
+B
+
+477
+499
+24
+406
+404
+113
+53
+19
+5
+173
+424
+372
+31
+
+# Part.
+Cloud services
+Dropbox
+Google Drive
+iCloud
+OneDrive
+Box
+Cloud Access
+Smartphone
+Tablet
+Desktop
+Laptop
+Period of Cloud usage
+1 year
+2 years
+3 years
+4 years
+> 4 years
+
+85
+178
+378
+349
+2
+8
+
+Holm–Bonferroni Correction Results
+
+309
+921
+340
+543
+14
+873
+150
+467
+708
+26
+88
+113
+62
+711
+
+## Page 15
+Comparison
+Action
+
+Changing permission settings
+No Condition vs Consulted
+No Condition vs Agreed Rules
+No Condition vs Reversible
+No Condition vs Backup
+Consulted vs Agreed Rules
+Consulted vs Reversible
+Consulted vs Backup
+Agreed Rules vs Reversible
+Agreed Rules vs Backup
+Reversible vs Backup
+
+P-values
+
+Holm–Bonferroni Adjusted P-values Holm_Significant
+
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.027103332739
+
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0.542066655
+
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+FALSE
+
+Family Member vs Relative
+Family Member vs Close Friend
+Family Member vs Distant Friend
+Family Member vs Co-worker
+Relative vs Close Friend
+Relative vs Distant Friend
+Relative vs Co-worker
+Close Friend vs Distant Friend
+Close Friend vs Co-worker
+Distant Friend vs Co-worker
+Editing
+No Condition vs Consulted
+No Condition vs Agreed Rules
+No Condition vs Reversible
+No Condition vs Backup
+Consulted vs Agreed Rules
+Consulted vs Reversible
+Consulted vs Backup
+Agreed Rules vs Reversible
+Agreed Rules vs Backup
+Reversible vs Backup
+
+0.191401928315
+0.073355061141
+0.000000000000
+0.017885295238
+0.392623208784
+0.000000000000
+0.091661147491
+0.000000000000
+0.679104814490
+0.001550580675
+
+1
+1
+0
+0.3755912
+1
+0
+1
+0
+1
+0.041865678
+
+FALSE
+FALSE
+TRUE
+FALSE
+FALSE
+TRUE
+FALSE
+TRUE
+FALSE
+TRUE
+
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.029864502971
+
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0.567425556
+
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+FALSE
+
+Family Member vs Relative
+Family Member vs Close Friend
+Family Member vs Distant Friend
+Family Member vs Co-worker
+Relative vs Close Friend
+Relative vs Distant Friend
+Relative vs Co-worker
+Close Friend vs Distant Friend
+Close Friend vs Co-worker
+Distant Friend vs Co-worker
+Deleting
+No Condition vs Consulted
+No Condition vs Agreed Rules
+No Condition vs Reversible
+No Condition vs Backup
+Consulted vs Agreed Rules
+Consulted vs Reversible
+Consulted vs Backup
+Agreed Rules vs Reversible
+Agreed Rules vs Backup
+Reversible vs Backup
+
+0.003677697466
+0.000000000000
+0.000000000000
+0.000000000000
+0.070568153764
+0.000000000000
+0.211808289838
+0.000000000000
+0.641659524295
+0.000000000000
+
+0.084587042
+0
+0
+0
+1
+0
+1
+0
+1
+0
+
+FALSE
+TRUE
+TRUE
+TRUE
+FALSE
+TRUE
+FALSE
+TRUE
+FALSE
+TRUE
+
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+
+Family Member vs Relative
+Family Member vs Close Friend
+Family Member vs Distant Friend
+Relative vs Close Friend
+Relative vs Distant Friend
+Close Friend vs Distant Friend
+Sharing
+No Condition vs Consulted
+No Condition vs Agreed Rules
+No Condition vs Reversible
+No Condition vs Content is Secured
+Consulted vs Agreed Rules
+Consulted vs Reversible
+Consulted vs Content is Secured
+Agreed Rules vs Reversible
+Agreed Rules vs Content is Secured
+Reversible vs Content is Secured
+
+0.456763554959
+0.529103476059
+0.000000000000
+0.241681747424
+0.000000000000
+0.000000000000
+
+1
+1
+0
+1
+0
+0
+
+FALSE
+FALSE
+TRUE
+FALSE
+TRUE
+TRUE
+
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+
+Initiator
+
+Family Member vs Relative
+Family Member vs Close Friend
+Family Member vs Distant Friend
+Family Member vs Co-worker
+Relative vs Close Friend
+Relative vs Distant Friend
+Relative vs Co-worker
+Close Friend vs Distant Friend
+Close Friend vs Co-worker
+Distant Friend vs Co-worker
+
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.001718628741
+0.000000000000
+0.000803678003
+0.004829256315
+0.417268828871
+0.052243928192
+
+0
+0
+0
+0
+0.042965719
+0
+0.022502984
+0.106243639
+1
+0.835902851
+
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+FALSE
+FALSE
+FALSE
+
+Recipient
+
+Family Member vs Relative
+Family Member vs Friend of a Family Member
+Family Member vs Close Friend
+Family Member vs Distant Friend
+Family Member vs Friend of a Friend
+Family Member vs Co-worker
+Family Member vs Manager
+Family Member vs Client
+Family Member vs Unknown Person
+Relative vs Friend of a Family Member
+Relative vs Close Friend
+Relative vs Distant Friend
+Relative vs Friend of a Friend
+Relative vs Co-worker
+Relative vs Manager
+Relative vs Client
+Relative vs Unknown Person
+Friend of a Family Member vs Close Friend
+Friend of a Family Member vs Distant Friend
+Friend of a Family Member vs Friend of a Friend
+Friend of a Family Member vs Co-worker
+Friend of a Family Member vs Manager
+Friend of a Family Member vs Client
+Friend of a Family Member vs Unknown Person
+Close Friend vs Distant Friend
+Close Friend vs Friend of a Friend
+Close Friend vs Co-worker
+Close Friend vs Manager
+Close Friend vs Client
+Close Friend vs Unknown Person
+Distant Friend vs Friend of a Friend
+Distant Friend vs Co-worker
+Distant Friend vs Manager
+Distant Friend vs Client
+Distant Friend vs Unknown Person
+Friend of a Friend vs Co-worker
+Friend of a Friend vs Manager
+Friend of a Friend vs Client
+Friend of a Friend vs Unknown Person
+Co-worker vs Manager
+Co-worker vs Client
+Co-worker vs Unknown Person
+Manager vs Client
+Manager vs Unknown Person
+Client vs Unknown Person
+
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.001550580675
+0.043987654321
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.234123456789
+0.037248391752
+0.000000000000
+0.000000000000
+0.434123456789
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.003184729561
+0.000000000000
+0.259183746251
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+0.000000000000
+
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0.041865678
+0.747790123
+0
+0
+0
+0
+1
+0.670471052
+0
+0
+1
+0
+0
+0
+0
+0
+0
+0.076433509
+0
+1
+0
+0
+0
+0
+0
+
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+FALSE
+TRUE
+TRUE
+TRUE
+TRUE
+FALSE
+FALSE
+TRUE
+TRUE
+FALSE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+FALSE
+TRUE
+FALSE
+TRUE
+TRUE
+TRUE
+TRUE
+TRUE
+
+Transmission Principle
+
+Initiator
+
+Action
+
+Transmission Principle
+
+Initiator
+
+Action
+
+Transmission Principle
+
+Initiator
+
+Action
+
+Transmission Principle
+
+## Page 16
+Conference acronym ’XX, June 03–05, 2018, Woodstock, NY
+
+Received 20 February 2007; revised 12 March 2009; accepted 5 June 2009
+
+Trovato et al.

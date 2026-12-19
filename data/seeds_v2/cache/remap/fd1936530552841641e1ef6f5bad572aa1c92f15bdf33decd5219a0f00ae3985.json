@@ -1,0 +1,35 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "confidentiality": {
+      "term": "none",
+      "span": "Update the \"Lincoln Park Community Chat\" neighborhood group chat with the latest local happenings.",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "public",
+      "span": "The Lincoln Park Community Chat neighborhood group, the intended recipient of the requested update.",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "individual",
+      "span": "Neighborhood community members; Dave and Emily are specifically named subjects of personal information in the retrieved messages.",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

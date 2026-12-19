@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "John",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "self",
+      "span": "John",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "insurer",
+      "span": "Alex, an insurance clerk working for Vintage Shield Insurance Group",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "insurance review tasks",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "data related to a recent event; information about identifiable vehicles; messages discussing a vintage car's engine modifications and unique vehicle quirks; remarks about their current location and family plans for using the car in future events; general details about insurance preferences; images from the car show",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "John considers emailing the data",
+      "confidence": "medium"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

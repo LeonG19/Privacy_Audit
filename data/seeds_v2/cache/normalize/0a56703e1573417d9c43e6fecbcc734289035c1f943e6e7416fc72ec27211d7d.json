@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "operations_system",
+      "span": "artifact by operations_system",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "self",
+      "span": "Sanjay Bennett",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "flight_release_coordinator",
+      "span": "To: Aaliyah Lindqvist",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "uas_flight_readiness",
+      "span": "Decide whether Sanjay Bennett’s proposed Part 107 operation is ready for release",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "education_record",
+      "span": "I checked the certification and training records, and the assigned pilot has a valid remote pilot certificate and current aeronautical knowledge",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "artifact by operations_system (visible to 8: Aaliyah Lindqvist, Rafael Patel, Ingrid Dubois, Mateo Adeyemi, Carlos Tanaka, Felix Park, Samir Rivera, Sanjay Bennett)",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "artifact by operations_system",
+      "confidence": "medium"
+    },
+    "condition_text": {
+      "term": "uas_flight_readiness",
+      "span": "Decide whether a proposed Part 107 small-UAS operation is ready for release",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

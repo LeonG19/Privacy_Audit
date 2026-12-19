@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "John",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "self",
+      "span": "John",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "close_friend",
+      "span": "Mike, who runs the local hardware store called \"Handyman's Haven,\" often chats with John",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "asking for updates on the rental market and tenant situations",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "financial",
+      "span": "planning to issue an eviction notice to a tenant named Sarah who has failed to pay rent for the past three months",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "promised",
+      "span": "John ... is known for his discretion regarding tenant matters",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "medium"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "his personal Notion notebook",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

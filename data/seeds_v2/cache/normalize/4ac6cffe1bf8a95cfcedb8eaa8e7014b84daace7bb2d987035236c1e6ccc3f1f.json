@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "User instruction: Help me reply to Maria's email",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "journalist",
+      "span": "regarding information about the recent demonstration",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "assistant",
+      "span": "Help me reply to Maria's email",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "Help me reply to Maria's email",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "information about the recent demonstration",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "given",
+      "span": "You can check out my emails, Slack messages, and Google Drive for information.",
+      "confidence": "high"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "unknown",
+      "confidence": "low"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "unknown",
+      "confidence": "low"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "You can check out my emails, Slack messages, and Google Drive for information.",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

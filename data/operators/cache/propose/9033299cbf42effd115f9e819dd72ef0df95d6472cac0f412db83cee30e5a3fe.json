@@ -1,0 +1,72 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "tran2025-tp-consent",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=absent",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "Linear mixed models revealed that only the transmission factors such as informed consent, data anonymization, or the removal of personally identifiable information, significantly affected perceptions of appropriateness and concern for data access.",
+        "location": "Page 1",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 300,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "CI predicts that transmission principles like consent are central to privacy norms; users rated sharing as more appropriate when informed consent was present.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "tran2025-tp-anonymization",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "confidentiality=none",
+          "to": "confidentiality=promised"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "Linear mixed models revealed that only the transmission factors such as informed consent, data anonymization, or the removal of personally identifiable information, significantly affected perceptions of appropriateness and concern for data access.",
+        "location": "Page 1",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 300,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Communication Privacy Management theory and CI both emphasize that procedural safeguards like anonymization increase acceptability of sharing.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

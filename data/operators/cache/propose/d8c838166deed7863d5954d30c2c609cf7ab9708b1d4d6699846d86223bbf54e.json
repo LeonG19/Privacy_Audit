@@ -1,0 +1,100 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "tran2025-tp-consent",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=given",
+          "to": "consent=absent"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "\"Consent (Intercept: Asked for consent in advance)\n\nEst\n\nSE\n\nt\n\np\n\n-4.15\n-0.37\n\n0.76\n0.71\n\n-5.46\n-5.42\n\n<.001\n0.60\"",
+        "location": "Page 8",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.001,
+          "significant": true
+        },
+        "rationale": "Withholding consent significantly reduces perceived appropriateness of chatbot data sharing, consistent with Communication Privacy Management theory.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "tran2025-tp-anonymity",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "condition_text=anonymized",
+          "to": "condition_text=not anonymized"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "\"Anonymity (Intercept: Anonymized)\nNot anonymized\n\nEst\n\nSE\n\nt\n\np\n\n-2.03\n\n0.59\n\n-3.48\n\n<.001\"",
+        "location": "Page 8",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.001,
+          "significant": true
+        },
+        "rationale": "Removing anonymity significantly reduces appropriateness of chatbot data sharing, supporting privacy boundary management.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "tran2025-tp-privacy",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "condition_text=PII Removed",
+          "to": "condition_text=PII not removed"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "\"Privacy (Intercept: PII Removed)\nPII not removed\n\nEst\n\nSE\n\nt\n\np\n\n2.33\n\n0.58\n\n3.98\n\n<.001\"",
+        "location": "Page 8",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.001,
+          "significant": true
+        },
+        "rationale": "Not removing PII significantly reduces appropriateness of chatbot data sharing, aligning with privacy management principles.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

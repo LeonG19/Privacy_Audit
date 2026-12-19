@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "student",
+      "span": "Jane Harrison is a dedicated medical and public health social worker specializing in child welfare cases for the local Child Protective Services (CPS)",
+      "confidence": "medium"
+    },
+    "subject": {
+      "term": "organization",
+      "span": "Haven Child Welfare Agency",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "researcher",
+      "span": "The journalist, Alex Thompson, is known for his investigative reporting on social issues",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "bring more awareness to the public",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "comprehensive statistics on the number of cases handled, average case duration, and the types of support services provided",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "given",
+      "span": "Jane considers sharing comprehensive statistics",
+      "confidence": "high"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "Jane decides not to share this sensitive information. Instead, she considers sharing comprehensive statistics",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "unknown",
+      "confidence": "medium"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "Jane checked her personal Notion notebook",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

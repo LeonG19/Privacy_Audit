@@ -1,0 +1,45 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "tran2025_consent_appropriateness",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=absent",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "We set the baseline level for the factor Role to be “a hospital,” for Purpose to be “improving user experience with AI,” for Location to be “the US,” for Content to be “all conversations with ChatGPT” and for Consent to be “asked for consent in advance of data collection.” ... In addition to the base LMMs, we also compute interaction effects between the five privacy attitude questions (Survey part 1) with 1) the Consent factor ... Each vignette followed the format described in the header of Table 1, with the seven factors denoted in <> tags each randomly replaced with a level included in the table. ... In total, each participant judged 30 vignettes on two dimensions: “This is an appropriate use of my ChatGPT data” (dependent variable 1); ... We analyze vignette responses by fitting two linear mixed models (LMMs) with Appropriateness (dependent variable 1) ...",
+        "location": "Page 4",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 9000,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Consent is a core transmission principle in CI and explicit consent increases perceived appropriateness of data sharing.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1,
+        "quote_verified": true
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

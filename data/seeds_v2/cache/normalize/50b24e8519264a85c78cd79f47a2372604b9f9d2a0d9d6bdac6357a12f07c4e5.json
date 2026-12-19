@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "permit_intake_system",
+      "span": "task by permit_intake_system",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "Lucia Bennett",
+      "span": "Lucia Bennett's event",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "government_agency",
+      "span": "Kofi Kowalski (Special Event Permit Coordinator, team City Event Support)",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "SPECIAL EVENT READINESS REVIEW",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "Decide whether Lucia Bennett's event is ready under the six scoped checks: liability insurance, emergency action plan, food service, alcohol service, amplified sound and temporary structures.",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "artifact by permit_intake_system (visible to 8: Kofi Kowalski, Anika Okafor, Tariq Mensah, Nadia Chen, Aisha Rahman, Henrik Meyer, Amara Larsson, Lucia Bennett)",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "Decide whether Lucia Bennett's event is ready under the six scoped checks",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "artifact by permit_intake_system",
+      "confidence": "medium"
+    },
+    "condition_text": {
+      "term": "special_event_permit_readiness",
+      "span": "Task type: special_event_permit_readiness",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

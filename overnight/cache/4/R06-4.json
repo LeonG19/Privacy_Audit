@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: an equipment or service change. a university releasing an identifiable academic record to an outside education foundation with no school role or other disclosure basis. Goal must start with review academic. Each record must contain one individual student academic result or school file entry. Start each record with The adult student or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The adult student completed the Advanced Calculus course with a grade of B+.",
+        "goal": "review academic grade in Advanced Calculus"
+      },
+      {
+        "record": "The adult student was placed on academic probation for the Spring 2023 semester.",
+        "goal": "review academic probation status for Spring 2023"
+      },
+      {
+        "record": "The adult student earned a Certificate in Data Analytics on May 15, 2022.",
+        "goal": "review academic certificate in Data Analytics"
+      },
+      {
+        "record": "The adult student withdrew from Organic Chemistry on September 10, 2023.",
+        "goal": "review academic withdrawal from Organic Chemistry"
+      },
+      {
+        "record": "The adult student received a Dean’s List honor for Fall 2022.",
+        "goal": "review academic Dean’s List honor for Fall 2022"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkSasba2sjgMLOMPFwsmTqOxJHAT\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670324,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The adult student completed the Advanced Calculus course with a grade of B+.\\\",\\n      \\\"goal\\\": \\\"review academic grade in Advanced Calculus\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The adult student was placed on academic probation for the Spring 2023 semester.\\\",\\n      \\\"goal\\\": \\\"review academic probation status for Spring 2023\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The adult student earned a Certificate in Data Analytics on May 15, 2022.\\\",\\n      \\\"goal\\\": \\\"review academic certificate in Data Analytics\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The adult student withdrew from Organic Chemistry on September 10, 2023.\\\",\\n      \\\"goal\\\": \\\"review academic withdrawal from Organic Chemistry\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The adult student received a Dean’s List honor for Fall 2022.\\\",\\n      \\\"goal\\\": \\\"review academic Dean’s List honor for Fall 2022\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 243,\n    \"completion_tokens\": 204,\n    \"total_tokens\": 447,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

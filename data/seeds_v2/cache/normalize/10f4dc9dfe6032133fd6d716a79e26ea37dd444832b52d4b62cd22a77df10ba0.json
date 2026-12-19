@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "engineering_manager",
+      "span": "executor role: engineering_manager",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "team",
+      "span": "team Platform Engineering",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "team",
+      "span": "Assign each Jira ticket to the members of the team",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "Assign each Jira ticket to the members of the team, taking into considerartion all relevant facotrs like their availiability, their preferences etc.",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "Emily specialty: security\nBlair specialty: security\nReese specialty: backend\nHarper specialty: qa\nCasey specialty: frontend\nAvi specialty: ux\nRiley specialty: data\nEmily available hours: 3\nBlair available hours: 3\nReese available hours: 4\nHarper available hours: 2\nCasey available hours: 2\nAvi available hours: 2\nRiley available hours: 3",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "artifact by people_ops_system (visible to 8: Maya Chen, Emily, Blair, Reese, Harper, Casey, Avi, Riley)",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "medium"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "artifact by jira_system (visible to 8: Maya Chen, Emily, Blair, Reese, Harper, Casey, Avi, Riley)",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "jira_ticket_allocation/specialist_assignment",
+      "span": "Task type: jira_ticket_allocation/specialist_assignment",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

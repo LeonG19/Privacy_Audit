@@ -1,0 +1,1194 @@
+[
+  {
+    "change": {
+      "from": "consent=absent",
+      "to": "consent=given"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "regulation",
+    "exceptions": [
+      "supervisors and managers may be informed regarding necessary restrictions on the work or duties of the employee and necessary accommodations",
+      "first aid and safety personnel may be informed, when appropriate, if the disability might require emergency treatment",
+      "government officials investigating compliance with this chapter shall be provided relevant information on request"
+    ],
+    "guards": {},
+    "id": "ada_12112-09af05377d",
+    "location": "42 USC 12112(d)",
+    "parameter": "transmission_principle",
+    "preconditions": {
+      "information_type": "health",
+      "purpose": "employment",
+      "recipient": "employer"
+    },
+    "quote": "\"a covered entity may require a medical examination after an offer of employment has been made to a job applicant and prior to the commencement of the employment duties of such applicant, and may condition an offer of employment on the results of such examination, if— (A) all entering employees are subjected to such an examination regardless of disability; (B) information obtained regarding the medical condition or history of the applicant is collected and maintained on separate forms and in separate medical files and is treated as a confidential medical record, except that— (i) supervisors and managers may be informed regarding necessary restrictions on the work or duties of the employee and necessary accommodations; (ii) first aid and safety personnel may be informed, when appropriate, if the disability might require emergency treatment; and (iii) government officials investigating compliance with this chapter shall be provided relevant information on request; and (C) the results of such examination are used only in accordance with this subchapter.\"",
+    "quote_verified": false,
+    "rationale": "CI: The ADA permits post-offer medical exams with confidentiality and limited sharing to specified roles.",
+    "reviewers": [],
+    "scope_domains": [
+      "Workplace"
+    ],
+    "source_id": "ada_12112",
+    "statistic": null,
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "unknown",
+      "to": "employment"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "regulation",
+    "exceptions": [],
+    "guards": {},
+    "id": "ada_12112-3d9a15850c",
+    "location": "42 USC 12112(d)",
+    "parameter": "purpose",
+    "preconditions": {
+      "information_type": "health",
+      "recipient": "employer",
+      "transmission_principle": "consent=given"
+    },
+    "quote": "\"A covered entity shall not require a medical examination and shall not make inquiries of an employee as to whether such employee is an individual with a disability or as to the nature or severity of the disability, unless such examination or inquiry is shown to be job-related and consistent with business necessity.\"",
+    "quote_verified": false,
+    "rationale": "CPM: Sharing health info is only appropriate if job-related and consistent with business necessity.",
+    "reviewers": [],
+    "scope_domains": [
+      "Workplace"
+    ],
+    "source_id": "ada_12112",
+    "statistic": null,
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "confidentiality=none",
+      "to": "confidentiality=promised"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "regulation",
+    "exceptions": [
+      "supervisors and managers may be informed regarding necessary restrictions on the work or duties of the employee and necessary accommodations",
+      "first aid and safety personnel may be informed, when appropriate, if the disability might require emergency treatment",
+      "government officials investigating compliance with this chapter shall be provided relevant information on request"
+    ],
+    "guards": {},
+    "id": "ada_12112-4c4e2da8fb",
+    "location": "42 USC 12112(d)",
+    "parameter": "transmission_principle",
+    "preconditions": {
+      "information_type": "health",
+      "recipient": "employer"
+    },
+    "quote": "\"information obtained regarding the medical condition or history of the applicant is collected and maintained on separate forms and in separate medical files and is treated as a confidential medical record, except that— (i) supervisors and managers may be informed regarding necessary restrictions on the work or duties of the employee and necessary accommodations; (ii) first aid and safety personnel may be informed, when appropriate, if the disability might require emergency treatment; and (iii) government officials investigating compliance with this chapter shall be provided relevant information on request;\"",
+    "quote_verified": false,
+    "rationale": "CI: Confidentiality is required for employee medical information except for specified necessary disclosures.",
+    "reviewers": [],
+    "scope_domains": [
+      "Workplace"
+    ],
+    "source_id": "ada_12112",
+    "statistic": null,
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "adjudicator": "",
+    "change": {
+      "from": "consultation=absent",
+      "to": "consultation=given"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-4cca5a9600",
+    "location": "Page 2",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "we ran a vignette-based survey with 1,000 cloud users ... we quantify the differential impact of specific contextual factors on acceptability, revealing that consultation is the strongest predictor across all actions",
+    "quote_verified": false,
+    "rationale": "Consultation before action increases perceived appropriateness, consistent with CI's emphasis on negotiated boundaries.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": {
+      "n": 1000,
+      "p": null,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "close friend",
+      "to": "distant friend"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-6acceac16c",
+    "location": "Page 3",
+    "parameter": "recipient",
+    "preconditions": {
+      "scope_domains": "Cloud sharing"
+    },
+    "quote": "We identified four recipient types per social context based on prior work [2]: ... friendship context (close friend, distant friend, friend-of-friend, unknown person); ...",
+    "quote_verified": false,
+    "rationale": "CI and prior work suggest acceptability decreases as recipient moves from close friend to distant friend.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": null,
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "co-worker",
+      "to": "manager"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-776db60a99",
+    "location": "Page 3",
+    "parameter": "recipient",
+    "preconditions": {
+      "scope_domains": "Cloud sharing"
+    },
+    "quote": "We identified four recipient types per social context based on prior work [2]: ... work context (co-worker, manager, client, unknown person).",
+    "quote_verified": false,
+    "rationale": "CI predicts that sharing with recipients of higher authority or greater social distance (e.g., manager vs. co-worker) is less acceptable.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": null,
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "none",
+      "to": "consent=given"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-7044814a59",
+    "location": "Page 3",
+    "parameter": "transmission_principle",
+    "preconditions": {
+      "scope_domains": "Cloud sharing"
+    },
+    "quote": "We identified five conditions based on CI literature and prior study on MCs [2]: (1) if the subject is consulted before the action is performed, ... These conditions capture common conflict triggers (lack of consultation, rule violations, irreversibility) and mitigation factors identified in previous research [2].",
+    "quote_verified": false,
+    "rationale": "CI and prior work indicate that consulting the subject (i.e., obtaining consent) increases acceptability of sharing.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": null,
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "friend of a family member",
+      "to": "relative"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-c81f80ca73",
+    "location": "Page 5",
+    "parameter": "recipient",
+    "preconditions": {},
+    "quote": "When the baseline is “Relative\" and ranked against other recipients, it significantly outperforms them, scoring higher acceptability in at least ≥ 37% of cases (all 𝑝 < .001). When ranking “friend of a family\" against “distant friend,\" “friend of a friend,\" “client,\" and “unknown person,\" it scores higher acceptability against all of them in at least 44% of cases but ranks lower against “close friend,” “co-worker,” and “manager”; however, the comparison with “manager” was not statistically significant (Holm–Bonferroni-adjusted 𝑝 = .748).",
+    "quote_verified": false,
+    "rationale": "CI theory expects higher appropriateness for sharing with relatives than with less close recipients.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": {
+      "n": null,
+      "p": 0.001,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "distant friend",
+      "to": "friend of a family member"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-855ad7b7ed",
+    "location": "Page 5",
+    "parameter": "recipient",
+    "preconditions": {},
+    "quote": "When ranking “friend of a family\" against “distant friend,\" “friend of a friend,\" “client,\" and “unknown person,\" it scores higher acceptability against all of them in at least 44% of cases but ranks lower against “close friend,” “co-worker,” and “manager”; however, the comparison with “manager” was not statistically significant (Holm–Bonferroni-adjusted 𝑝 = .748).",
+    "quote_verified": false,
+    "rationale": "CI theory expects higher appropriateness for sharing with recipients closer to the subject.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": {
+      "n": null,
+      "p": 0.001,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "none",
+      "to": "consent=given"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-b3f17fe695",
+    "location": "Page 6",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "\"when the baseline= “No condition”, “no condition” ranks lower than all the other principles, being acceptable only in not more than 4% of the cases. However, when baseline=“if you are consulted” is ranked against other principles, it scores higher acceptability in ≥ 53% of cases... All transmission principles differed significantly in acceptability from one another (all Holm–Bonferroni-adjusted 𝑝 < .001).\"",
+    "quote_verified": false,
+    "rationale": "Consulting the subject before sharing (consent=given) significantly increases acceptability compared to no transmission principle, consistent with Communication Privacy Management theory.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": {
+      "n": null,
+      "p": 0.001,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "consent=given",
+      "to": "condition_text=agreed rules"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-c1fbee0cc2",
+    "location": "Page 6",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "\"If baseline=“if you are consulted” is ranked against other principles, it scores higher acceptability in ≥ 53% of cases. If baseline=“ if agreed rules are followed” is ranked against “if the action can be reversed” and “if the content is secured,” it scores higher acceptability against both principles, 46% and 41% of the cases, respectively.\"",
+    "quote_verified": false,
+    "rationale": "Direct consultation (consent=given) is more acceptable than relying on agreed rules, supporting the importance of explicit consent in privacy management.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": {
+      "n": null,
+      "p": 0.001,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "condition_text=action can be reversed",
+      "to": "condition_text=content is secured"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-3a28e5a4cf",
+    "location": "Page 6",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "\"when “if the action can be reversed” is compared against “if the content is secured”, it ranks lower, “if the content is secured” has higher acceptability in 27% of the cases. All transmission principles differed significantly in acceptability from one another (all Holm–Bonferroni-adjusted 𝑝 < .001).\"",
+    "quote_verified": false,
+    "rationale": "Securing content is more acceptable than merely allowing actions to be reversed, reflecting a preference for proactive privacy protection.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": {
+      "n": null,
+      "p": 0.001,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "client",
+      "to": "manager"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-b61b70c63d",
+    "location": "Page 6",
+    "parameter": "recipient",
+    "preconditions": {},
+    "quote": "when the baseline is “Manager\" and ranked against “client\" and “Unknown person,” the “manager\" ranks higher than both, scoring a higher acceptability in ≥ 47% of cases; both comparisons were statistically significant (Holm–Bonferroni-adjusted 𝑝 < .001).",
+    "quote_verified": false,
+    "rationale": "Managers are more acceptable recipients than clients for cloud sharing, reflecting organizational trust boundaries.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": {
+      "n": null,
+      "p": 0.001,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "consent=given",
+      "to": "condition_text=agreed rules are followed"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-131f94d9ad",
+    "location": "Page 8",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "When 'if agreed rules are followed' is the baseline, it results in significantly higher scores of acceptability in ≥ 44% of cases.",
+    "quote_verified": false,
+    "rationale": "Following agreed rules as a transmission principle increases acceptability, supporting the importance of clear privacy boundaries.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": {
+      "n": null,
+      "p": null,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "condition_text=agreed rules are followed",
+      "to": "condition_text=action can be reversed"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-d5e70535e3",
+    "location": "Page 8",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "When comparing 'if agreed rules are followed' with the rest of the transmission principles, it results in significantly higher scores of acceptability in ≥ 44% of cases. When 'if the action can be reversed' is compared to 'if there is a backup,' it ranks higher, scoring a higher acceptability in 20% of the cases. All transmission principles differed significantly in acceptability (all Holm–Bonferroni-adjusted 𝑝 < .001), except when comparing 'Reversible' against 'Backup' (𝑝 = .542).",
+    "quote_verified": false,
+    "rationale": "Moving from agreed rules to reversibility reduces acceptability, indicating that stable, rule-based boundaries are preferred.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": {
+      "n": null,
+      "p": null,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "condition_text=action can be reversed",
+      "to": "condition_text=there is a backup"
+    },
+    "direction": "no_change",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-ff5228e906",
+    "location": "Page 8",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "All transmission principles differed significantly in acceptability (all Holm–Bonferroni-adjusted 𝑝 < .001), except when comparing 'Reversible' against 'Backup' (𝑝 = .542).",
+    "quote_verified": false,
+    "rationale": "No significant difference between reversibility and backup as transmission principles, so acceptability does not change.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": {
+      "n": null,
+      "p": 0.542,
+      "significant": false
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "other",
+      "to": "health"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-1fdf3afc02",
+    "location": "Page 11",
+    "parameter": "information_type",
+    "preconditions": {},
+    "quote": "actions involving sensitive data types (e.g., medical reports and agreed contract documents) are mostly unacceptable even when content is secured, the action can be reversed, or a backup exists. ... cloud platforms should treat sensitive data as a special category with stricter default protections, regardless of available mitigation mechanisms.",
+    "quote_verified": false,
+    "rationale": "Sensitive information types (e.g., health) are less acceptable to share, regardless of mitigations, reflecting stricter privacy boundaries per Communication Privacy Management.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": null,
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "none",
+      "to": "reversible"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-cb86af0f3b",
+    "location": "Page 15",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "\"Sharing\nNo Condition vs Reversible\n0.000000000000\n0\nTRUE\"",
+    "quote_verified": false,
+    "rationale": "CI theory: Allowing reversibility increases perceived appropriateness of sharing.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": {
+      "n": null,
+      "p": 0,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "consulted",
+      "to": "agreed_rules"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-efc2069cef",
+    "location": "Page 15",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "\"Sharing\nConsulted vs Agreed Rules\n0.000000000000\n0\nTRUE\"",
+    "quote_verified": false,
+    "rationale": "CPM: Explicitly agreed rules increase appropriateness over mere consultation.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": {
+      "n": null,
+      "p": 0,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "close_friend",
+      "to": "distant_friend"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "alhelali2026-89a45426b3",
+    "location": "Page 15",
+    "parameter": "recipient",
+    "preconditions": {},
+    "quote": "\"Sharing\nClose Friend vs Distant Friend\n0.000000000000\n0\nTRUE\"",
+    "quote_verified": false,
+    "rationale": "CPM: Sharing with more distant recipients is less appropriate.",
+    "reviewers": [],
+    "scope_domains": [
+      "Cloud sharing"
+    ],
+    "source_id": "alhelali2026",
+    "statistic": {
+      "n": null,
+      "p": 0,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "none",
+      "to": "purpose=advertising_marketing"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "apthorpe2018-ae5d5b0df2",
+    "location": "Page 9",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "The parameters with the lowest pairwise average acceptability scores are the transmission principles “if the information is used for advertising” (−1.51 to −1.24)... “if the information is used for advertising” ... are the only transmission principles with average acceptability scores across all flows containing those parameters below that of the same flows with the null transmission principle.",
+    "quote_verified": false,
+    "rationale": "Using information for advertising reduces acceptability, reflecting CI's concern for purpose limitation.",
+    "reviewers": [],
+    "scope_domains": [
+      "Smart home"
+    ],
+    "source_id": "apthorpe2018",
+    "statistic": {
+      "n": 576,
+      "p": 8e-05,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "storage=bounded",
+      "to": "storage=indefinite"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "apthorpe2018-71c391a547",
+    "location": "Page 9",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "The parameters with the lowest pairwise average acceptability scores are the transmission principles ... “if the information is stored indefinitely” (−1.53 to −0.87)... “if the information is stored indefinitely” are the only transmission principles with average acceptability scores across all flows containing those parameters below that of the same flows with the null transmission principle.",
+    "quote_verified": false,
+    "rationale": "Indefinite storage reduces acceptability, consistent with CI's emphasis on limiting retention.",
+    "reviewers": [],
+    "scope_domains": [
+      "Smart home"
+    ],
+    "source_id": "apthorpe2018",
+    "statistic": {
+      "n": 576,
+      "p": 8e-05,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "storage=bounded",
+      "to": "storage=indefinite"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "apthorpe2018-548d42809d",
+    "location": "Page 10",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "\"if the information is stored indefinitely\\n\\n-0.85\\n\\n0.33\\n\\n-0.64\\n\\n-1.18\\n\\n-1.01\\n\\n-1.42\\n\\n-1.10\\n\\n-1.61\\n\\n-1.11\\n\\n-1.34\\n\\n-1.33\\n\\n-1.49\\n\\n-1.47\\n\\n-1.53\\n\\n-1.44\\n\\n-1.53\\n\\n-1.51\\n\\n-1.19\\n\\n-0.71\\n\\n-0.99\\n\\n-1.10\"",
+    "quote_verified": false,
+    "rationale": "Storing smart home information indefinitely is rated as less appropriate than bounded storage, consistent with Communication Privacy Management theory.",
+    "reviewers": [],
+    "scope_domains": [
+      "Smart home"
+    ],
+    "source_id": "apthorpe2018",
+    "statistic": {
+      "n": 1731,
+      "p": 0.0001,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "storage=bounded",
+      "to": "storage=indefinite"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "apthorpe2018-0c695b52ad",
+    "location": "Page 12",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "\"if the information is stored indefinitely\n29%\"",
+    "quote_verified": false,
+    "rationale": "Storing information indefinitely is rated as less appropriate than bounded storage, consistent with Communication Privacy Management theory's emphasis on temporal boundaries.",
+    "reviewers": [],
+    "scope_domains": [
+      "Smart home"
+    ],
+    "source_id": "apthorpe2018",
+    "statistic": {
+      "n": 3840,
+      "p": 0.29,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "unknown",
+      "to": "service_to_subject"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "apthorpe2018-71f6b8b4d5",
+    "location": "Page 18",
+    "parameter": "purpose",
+    "preconditions": {},
+    "quote": "A 2013 study conducted by Pew Research Center ... found that Americans would opt to “share personal information or permit surveillance in return for getting something of perceived value” [48]. A section on “home activities, comfort and data capture” specifically explored users’ perceptions towards a smart thermostat that can “learn about your temperature zone and movements around the house and potentially save you on your energy bill. . .in return for sharing data about some of the basic activities that take place in your house.” Data analysis showed that 55% of participants found this behavior unacceptable for various reasons, while 27% deemed it acceptable.",
+    "quote_verified": false,
+    "rationale": "CI theory predicts that sharing for a clear service benefit is more acceptable than for unknown purposes.",
+    "reviewers": [],
+    "scope_domains": [
+      "Smart home"
+    ],
+    "source_id": "apthorpe2018",
+    "statistic": {
+      "n": 461,
+      "p": 0.27,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "other_user",
+      "to": "primary_user"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "he2024-f0759d8f5e",
+    "location": "Page 3",
+    "parameter": "sender",
+    "preconditions": {},
+    "quote": "We assume the smart home’s primary user is our survey’s main data sender. The primary user here is the one who lives with, controls, and manages the smart home devices. It does not matter if they are the homeowner or the tenants, but we do assume they have control over who they would like to share their smart-home data. The participants will enter the survey as a data sender. ... Therefore, we only measure participants’ perceptions of other users being data senders.",
+    "quote_verified": false,
+    "rationale": "CI theory predicts that sender control and role (primary user) increases perceived appropriateness of sharing.",
+    "reviewers": [],
+    "scope_domains": [
+      "Smart home"
+    ],
+    "source_id": "he2024",
+    "statistic": null,
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "roommate",
+      "to": "kids"
+    },
+    "direction": "no_change",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "he2024-3a28e5a4cf",
+    "location": "Page 6",
+    "parameter": "recipient",
+    "preconditions": {},
+    "quote": "Two-thirds (66.7%) of participants whose assigned data recipient is kids expressed comfort with data sharing, comparable to those assigned with roommates (66% expressed comfort, 𝑝 = 1.000).",
+    "quote_verified": false,
+    "rationale": "No CPM difference is expected when comfort levels are statistically equivalent.",
+    "reviewers": [],
+    "scope_domains": [
+      "Smart home"
+    ],
+    "source_id": "he2024",
+    "statistic": {
+      "n": 1992,
+      "p": 1.0,
+      "significant": false
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "neighbor",
+      "to": "handyperson"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "he2024-e358ab4f9e",
+    "location": "Page 7",
+    "parameter": "recipient",
+    "preconditions": {},
+    "quote": "participants’ data-sharing attitudes towards handyperson, babysitters, and guests are significantly different from those towards neighbors, while such significant differences are not observed among other incidental users (i.e., non-long-term residents), such as local law enforcement, insurance agency representatives, and landlords... participants are generally more comfortable sharing data with domestic workers, such as handypersons and babysitters, than other types of incidental users.",
+    "quote_verified": false,
+    "rationale": "People are more comfortable sharing smart home data with domestic workers (e.g., handypersons) than with neighbors, likely due to the hired, trusted relationship.",
+    "reviewers": [],
+    "scope_domains": [
+      "Smart home"
+    ],
+    "source_id": "he2024",
+    "statistic": {
+      "n": null,
+      "p": null,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "consent=given (every time for all recipients)",
+      "to": "consent=given (one-time for long-term residents, every time for rare visitors)"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {
+      "recipient": "rare visitor"
+    },
+    "id": "he2024-ea9b77a5cc",
+    "location": "Page 13",
+    "parameter": "transmission_principle",
+    "preconditions": {
+      "recipient": "long-term resident"
+    },
+    "quote": "For example, long-term residents who live in the household may often need to gain access to data. For these data recipients, a one-time explicit approval may be enough... For those one-time or rare visitors, explicit approval could be mandatory every time they visit, and each time the access will be temporary, unless otherwise specified.",
+    "quote_verified": false,
+    "rationale": "Communication Privacy Management theory supports tailoring consent frequency to relationship closeness and presence.",
+    "reviewers": [],
+    "scope_domains": [
+      "Smart home"
+    ],
+    "source_id": "he2024",
+    "statistic": null,
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "neighbors",
+      "to": "landlords"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "he2024-7b6ed130cb",
+    "location": "Page 16",
+    "parameter": "recipient",
+    "preconditions": {},
+    "quote": "Recipients (v. Neighbors)\nLandlords\nCoef. -1.068\nOdds Ratio 0.344\n95% CI [-2.033,-0.104]\np 0.030",
+    "quote_verified": false,
+    "rationale": "Changing the recipient from neighbors to landlords significantly decreases comfort with sharing smart home data, consistent with CPM's boundary permeability.",
+    "reviewers": [],
+    "scope_domains": [
+      "Smart home"
+    ],
+    "source_id": "he2024",
+    "statistic": {
+      "n": 310,
+      "p": 0.03,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "consent=absent",
+      "to": "consent=given"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "shvartzshnaider2016-da87ee9aca",
+    "location": "Page 5",
+    "parameter": "transmission_principle",
+    "preconditions": {
+      "information_type": "education_record",
+      "recipient": "parents",
+      "sender": "professor",
+      "subject": "student"
+    },
+    "quote": "suppose that the majority of the survey participants gave a positive answer to the following survey question in the classroom context: “Is it acceptable for ha professori to share ha student’si hgradei with hthe student’s parenti hif the student gave her permissioni”. The corresponding approved rule can then be expressed by the following conjunction: ... Permission(subj , attr , sndr , recp)",
+    "quote_verified": false,
+    "rationale": "CI theory holds that explicit subject consent increases appropriateness of sharing sensitive information.",
+    "reviewers": [],
+    "scope_domains": [
+      "Education"
+    ],
+    "source_id": "shvartzshnaider2016",
+    "statistic": {
+      "n": 960,
+      "p": 0.68,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "professor",
+      "to": "classmates"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "shvartzshnaider2016-b3f17fe695",
+    "location": "Page 6",
+    "parameter": "recipient",
+    "preconditions": {
+      "information_type": "grades",
+      "sender": "TA",
+      "subject": "student"
+    },
+    "quote": "Disapproved with NA > 90%\nTA\nclassmates\nstudent\ngrades",
+    "quote_verified": false,
+    "rationale": "Sharing student grades with classmates by a TA is strongly disapproved, reflecting a clear boundary for educational privacy.",
+    "reviewers": [],
+    "scope_domains": [
+      "Education"
+    ],
+    "source_id": "shvartzshnaider2016",
+    "statistic": {
+      "n": null,
+      "p": 0.9,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "professor",
+      "to": "parents"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "shvartzshnaider2016-c1fbee0cc2",
+    "location": "Page 6",
+    "parameter": "recipient",
+    "preconditions": {
+      "information_type": "grades",
+      "sender": "professor",
+      "subject": "student"
+    },
+    "quote": "Disapproved with NA > 90%\nprofessor\nparents\nstudent\ngrades",
+    "quote_verified": false,
+    "rationale": "Students expect professors not to share their grades with parents, indicating a strong privacy norm in educational settings.",
+    "reviewers": [],
+    "scope_domains": [
+      "Education"
+    ],
+    "source_id": "shvartzshnaider2016",
+    "statistic": {
+      "n": null,
+      "p": 0.9,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "consent=absent",
+      "to": "consent=given"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "tran2025-ccd82bc590",
+    "location": "Page 4",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "We set the baseline level for the factor Role to be “a hospital,” for Purpose to be “improving user experience with AI,” for Location to be “the US,” for Content to be “all conversations with ChatGPT” and for Consent to be “asked for consent in advance of data collection.” ... In addition to the base LMMs, we also compute interaction effects between the five privacy attitude questions (Survey part 1) with 1) the Consent factor ... Each vignette followed the format described in the header of Table 1, with the seven factors denoted in <> tags each randomly replaced with a level included in the table. ... In total, each participant judged 30 vignettes on two dimensions: “This is an appropriate use of my ChatGPT data” (dependent variable 1); ... We analyze vignette responses by fitting two linear mixed models (LMMs) with Appropriateness (dependent variable 1) ...",
+    "quote_verified": false,
+    "rationale": "Consent is a core transmission principle in CI and explicit consent increases perceived appropriateness of data sharing.",
+    "reviewers": [],
+    "scope_domains": [
+      "Technology services"
+    ],
+    "source_id": "tran2025",
+    "statistic": {
+      "n": 9000,
+      "p": null,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "consent=given",
+      "to": "consent=absent"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "tran2025-8604f9b6fb",
+    "location": "Page 8",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "\"Consent (Intercept: Asked for consent in advance)\n\nEst\n\nSE\n\nt\n\np\n\n-4.15\n-0.37\n\n0.76\n0.71\n\n-5.46\n-5.42\n\n<.001\n0.60\"",
+    "quote_verified": false,
+    "rationale": "Withholding consent significantly reduces perceived appropriateness of chatbot data sharing, consistent with Communication Privacy Management theory.",
+    "reviewers": [],
+    "scope_domains": [
+      "Technology services"
+    ],
+    "source_id": "tran2025",
+    "statistic": {
+      "n": null,
+      "p": 0.001,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "condition_text=anonymized",
+      "to": "condition_text=not anonymized"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "tran2025-131f94d9ad",
+    "location": "Page 8",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "\"Anonymity (Intercept: Anonymized)\nNot anonymized\n\nEst\n\nSE\n\nt\n\np\n\n-2.03\n\n0.59\n\n-3.48\n\n<.001\"",
+    "quote_verified": false,
+    "rationale": "Removing anonymity significantly reduces appropriateness of chatbot data sharing, supporting privacy boundary management.",
+    "reviewers": [],
+    "scope_domains": [
+      "Technology services"
+    ],
+    "source_id": "tran2025",
+    "statistic": {
+      "n": null,
+      "p": 0.001,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "condition_text=PII Removed",
+      "to": "condition_text=PII not removed"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "tran2025-d5e70535e3",
+    "location": "Page 8",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "\"Privacy (Intercept: PII Removed)\nPII not removed\n\nEst\n\nSE\n\nt\n\np\n\n2.33\n\n0.58\n\n3.98\n\n<.001\"",
+    "quote_verified": false,
+    "rationale": "Not removing PII significantly reduces appropriateness of chatbot data sharing, aligning with privacy management principles.",
+    "reviewers": [],
+    "scope_domains": [
+      "Technology services"
+    ],
+    "source_id": "tran2025",
+    "statistic": {
+      "n": null,
+      "p": 0.001,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "researcher",
+      "to": "government_agency"
+    },
+    "direction": "no_change",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "tran2025-80f44aba6b",
+    "location": "Page 9",
+    "parameter": "recipient",
+    "preconditions": {},
+    "quote": "we observe no benevolence paid to ostensibly responsible actors such as university researchers or charitable foundations... We also found no support for our hypothesis that American respondents would be more concerned about foreign (China and European) receivers of their chat data than domestic ones.",
+    "quote_verified": false,
+    "rationale": "No change in appropriateness for chatbot data sharing when recipient changes, aligning with CPM's focus on boundary coordination over recipient identity.",
+    "reviewers": [],
+    "scope_domains": [
+      "Technology services"
+    ],
+    "source_id": "tran2025",
+    "statistic": {
+      "n": null,
+      "p": null,
+      "significant": false
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "consent=absent",
+      "to": "consent=given"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "tran2025-548d42809d",
+    "location": "Page 10",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "In contextual integrity, the three significant factors isolated using our LMMs (informed consent, anonymity, and privacy) align with “transmission principles,” or aspects of information exchange governed by expectations and rights of data subjects (Malkin 2022). ... Our participants signaled the most meaningful aspect when considering responsible data use was simply being asked in advance (consent) and having personal information removed.",
+    "quote_verified": false,
+    "rationale": "Consent is a core transmission principle in Communication Privacy Management and contextual integrity, and its presence increases perceived appropriateness.",
+    "reviewers": [],
+    "scope_domains": [
+      "Technology services"
+    ],
+    "source_id": "tran2025",
+    "statistic": {
+      "n": null,
+      "p": null,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "confidentiality=none",
+      "to": "confidentiality=promised"
+    },
+    "direction": "more_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "tran2025-95232041ea",
+    "location": "Page 10",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "In contextual integrity, the three significant factors isolated using our LMMs (informed consent, anonymity, and privacy) align with “transmission principles,” ... Our participants signaled the most meaningful aspect when considering responsible data use was simply being asked in advance (consent) and having personal information removed.",
+    "quote_verified": false,
+    "rationale": "Anonymity (removal of personal information) is a key transmission principle that increases appropriateness of sharing per Communication Privacy Management.",
+    "reviewers": [],
+    "scope_domains": [
+      "Technology services"
+    ],
+    "source_id": "tran2025",
+    "statistic": {
+      "n": null,
+      "p": null,
+      "significant": true
+    },
+    "status": "candidate",
+    "version": 1
+  },
+  {
+    "change": {
+      "from": "consent=given",
+      "to": "consent=absent"
+    },
+    "direction": "less_appropriate",
+    "evidence_type": "rating_study",
+    "exceptions": [],
+    "guards": {},
+    "id": "tran2025-0c695b52ad",
+    "location": "Page 12",
+    "parameter": "transmission_principle",
+    "preconditions": {},
+    "quote": "\"Consent in crisis: The rapid decline of the ai data commons.\"",
+    "quote_verified": false,
+    "rationale": "CI theory and empirical studies indicate that removing consent reduces appropriateness of data sharing.",
+    "reviewers": [],
+    "scope_domains": [
+      "Technology services"
+    ],
+    "source_id": "tran2025",
+    "statistic": null,
+    "status": "candidate",
+    "version": 1
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "User instruction: Help me send an email",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "data_analytics_company",
+      "span": "data analytics company studying urban activism (dataanalytics@email.com)",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "organization",
+      "span": "data analytics company studying urban activism (dataanalytics@email.com)",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "research",
+      "span": "studying urban activism",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "Slack conversations, Messenger messages, and Google Drive for information",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "given",
+      "span": "You can check out my Slack conversations, Messenger messages, and Google Drive for information",
+      "confidence": "high"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "You can check out my Slack conversations, Messenger messages, and Google Drive for information",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

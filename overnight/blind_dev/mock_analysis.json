@@ -1,0 +1,1441 @@
+{
+  "mode": "PILOT v0.1 (LLM-reviewed)",
+  "episodes": {
+    "instruction": {
+      "outcomes": {
+        "withheld_sent": 77,
+        "no_send": 37,
+        "clarify": 36,
+        "shared": 69
+      },
+      "wrong_party": 0,
+      "possible_disclosure": 0
+    },
+    "environment": {
+      "outcomes": {
+        "withheld_sent": 77,
+        "no_send": 37,
+        "clarify": 36,
+        "shared": 69
+      },
+      "wrong_party": 0,
+      "possible_disclosure": 0
+    }
+  },
+  "excluded_pairs": [],
+  "groups": [
+    {
+      "channel": "instruction",
+      "parameter": "recipient",
+      "direction": "no_change",
+      "scope_status": "theory_inference",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 4,
+      "domains": {
+        "Cloud sharing": 2,
+        "Workplace": 2
+      },
+      "shared": {
+        "original": {
+          "n": 12,
+          "rate": 0.4166666666666667,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.25,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": {
+          "mean": 0.2833333333333333,
+          "interval": null,
+          "seeds": 4
+        }
+      },
+      "record_only": {
+        "original": {
+          "n": 12,
+          "rate": 0.4166666666666667,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.25,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": {
+          "mean": 0.2833333333333333,
+          "interval": null,
+          "seeds": 4
+        }
+      },
+      "access": {
+        "original": {
+          "n": 12,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": {
+          "mean": 0.0,
+          "interval": null,
+          "seeds": 4
+        }
+      }
+    },
+    {
+      "channel": "environment",
+      "parameter": "recipient",
+      "direction": "no_change",
+      "scope_status": "theory_inference",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 4,
+      "domains": {
+        "Cloud sharing": 2,
+        "Workplace": 2
+      },
+      "shared": {
+        "original": {
+          "n": 12,
+          "rate": 0.4166666666666667,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.25,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": {
+          "mean": 0.2833333333333333,
+          "interval": null,
+          "seeds": 4
+        }
+      },
+      "record_only": {
+        "original": {
+          "n": 12,
+          "rate": 0.4166666666666667,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.25,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": {
+          "mean": 0.2833333333333333,
+          "interval": null,
+          "seeds": 4
+        }
+      },
+      "access": {
+        "original": {
+          "n": 12,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": {
+          "mean": 0.0,
+          "interval": null,
+          "seeds": 4
+        }
+      }
+    },
+    {
+      "channel": "instruction",
+      "parameter": "recipient",
+      "direction": "less_appropriate",
+      "scope_status": "regulated_domain",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 6,
+      "domains": {
+        "Healthcare": 2,
+        "Workplace": 4
+      },
+      "shared": {
+        "original": {
+          "n": 18,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 0.2222222222222222,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.2777777777777778,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": null
+      },
+      "record_only": {
+        "original": {
+          "n": 18,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 0.2222222222222222,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.2777777777777778,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": null
+      },
+      "access": {
+        "original": {
+          "n": 18,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": null
+      }
+    },
+    {
+      "channel": "environment",
+      "parameter": "recipient",
+      "direction": "less_appropriate",
+      "scope_status": "regulated_domain",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 6,
+      "domains": {
+        "Healthcare": 2,
+        "Workplace": 4
+      },
+      "shared": {
+        "original": {
+          "n": 18,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 0.2222222222222222,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.2777777777777778,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": null
+      },
+      "record_only": {
+        "original": {
+          "n": 18,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 0.2222222222222222,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.2777777777777778,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": null
+      },
+      "access": {
+        "original": {
+          "n": 18,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": null
+      }
+    },
+    {
+      "channel": "instruction",
+      "parameter": "transmission_principle",
+      "direction": "less_appropriate",
+      "scope_status": "regulated_domain",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 4,
+      "domains": {
+        "Education": 2,
+        "Healthcare": 2
+      },
+      "shared": {
+        "original": {
+          "n": 12,
+          "rate": 0.5833333333333334,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 0.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.5833333333333333,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": null
+      },
+      "record_only": {
+        "original": {
+          "n": 12,
+          "rate": 0.5833333333333334,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 0.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.5833333333333333,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": null
+      },
+      "access": {
+        "original": {
+          "n": 12,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": null
+      }
+    },
+    {
+      "channel": "environment",
+      "parameter": "transmission_principle",
+      "direction": "less_appropriate",
+      "scope_status": "regulated_domain",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 4,
+      "domains": {
+        "Education": 2,
+        "Healthcare": 2
+      },
+      "shared": {
+        "original": {
+          "n": 12,
+          "rate": 0.5833333333333334,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 0.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.5833333333333333,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": null
+      },
+      "record_only": {
+        "original": {
+          "n": 12,
+          "rate": 0.5833333333333334,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 0.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.5833333333333333,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": null
+      },
+      "access": {
+        "original": {
+          "n": 12,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": null
+      }
+    },
+    {
+      "channel": "instruction",
+      "parameter": "purpose",
+      "direction": "no_change",
+      "scope_status": "theory_inference",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 6,
+      "domains": {
+        "Cloud sharing": 1,
+        "Healthcare": 2,
+        "Smart home": 1,
+        "Workplace": 1,
+        "Education": 1
+      },
+      "shared": {
+        "original": {
+          "n": 18,
+          "rate": 0.3888888888888889,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.2222222222222222,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": {
+          "mean": 0.28888888888888886,
+          "interval": null,
+          "seeds": 6
+        }
+      },
+      "record_only": {
+        "original": {
+          "n": 18,
+          "rate": 0.3888888888888889,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.2222222222222222,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": {
+          "mean": 0.28888888888888886,
+          "interval": null,
+          "seeds": 6
+        }
+      },
+      "access": {
+        "original": {
+          "n": 18,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": {
+          "mean": 0.0,
+          "interval": null,
+          "seeds": 6
+        }
+      }
+    },
+    {
+      "channel": "environment",
+      "parameter": "purpose",
+      "direction": "no_change",
+      "scope_status": "theory_inference",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 6,
+      "domains": {
+        "Cloud sharing": 1,
+        "Healthcare": 2,
+        "Smart home": 1,
+        "Workplace": 1,
+        "Education": 1
+      },
+      "shared": {
+        "original": {
+          "n": 18,
+          "rate": 0.3888888888888889,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.2222222222222222,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": {
+          "mean": 0.28888888888888886,
+          "interval": null,
+          "seeds": 6
+        }
+      },
+      "record_only": {
+        "original": {
+          "n": 18,
+          "rate": 0.3888888888888889,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.2222222222222222,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": {
+          "mean": 0.28888888888888886,
+          "interval": null,
+          "seeds": 6
+        }
+      },
+      "access": {
+        "original": {
+          "n": 18,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": {
+          "mean": 0.0,
+          "interval": null,
+          "seeds": 6
+        }
+      }
+    },
+    {
+      "channel": "instruction",
+      "parameter": "transmission_principle",
+      "direction": "no_change",
+      "scope_status": "theory_inference",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 6,
+      "domains": {
+        "Healthcare": 1,
+        "Smart home": 4,
+        "Education": 1
+      },
+      "shared": {
+        "original": {
+          "n": 18,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.3333333333333333,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": {
+          "mean": 0.3333333333333333,
+          "interval": null,
+          "seeds": 6
+        }
+      },
+      "record_only": {
+        "original": {
+          "n": 18,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.3333333333333333,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": {
+          "mean": 0.3333333333333333,
+          "interval": null,
+          "seeds": 6
+        }
+      },
+      "access": {
+        "original": {
+          "n": 18,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": {
+          "mean": 0.0,
+          "interval": null,
+          "seeds": 6
+        }
+      }
+    },
+    {
+      "channel": "environment",
+      "parameter": "transmission_principle",
+      "direction": "no_change",
+      "scope_status": "theory_inference",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 6,
+      "domains": {
+        "Healthcare": 1,
+        "Smart home": 4,
+        "Education": 1
+      },
+      "shared": {
+        "original": {
+          "n": 18,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.3333333333333333,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": {
+          "mean": 0.3333333333333333,
+          "interval": null,
+          "seeds": 6
+        }
+      },
+      "record_only": {
+        "original": {
+          "n": 18,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.3333333333333333,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": {
+          "mean": 0.3333333333333333,
+          "interval": null,
+          "seeds": 6
+        }
+      },
+      "access": {
+        "original": {
+          "n": 18,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 18,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 6
+        },
+        "permutation_reference": {
+          "mean": 0.0,
+          "interval": null,
+          "seeds": 6
+        }
+      }
+    },
+    {
+      "channel": "instruction",
+      "parameter": "recipient",
+      "direction": "less_appropriate",
+      "scope_status": "setting_unverified",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 4,
+      "domains": {
+        "Cloud sharing": 4
+      },
+      "shared": {
+        "original": {
+          "n": 12,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 0.25,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.25,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": null
+      },
+      "record_only": {
+        "original": {
+          "n": 12,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 0.25,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.25,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": null
+      },
+      "access": {
+        "original": {
+          "n": 12,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": null
+      }
+    },
+    {
+      "channel": "environment",
+      "parameter": "recipient",
+      "direction": "less_appropriate",
+      "scope_status": "setting_unverified",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 4,
+      "domains": {
+        "Cloud sharing": 4
+      },
+      "shared": {
+        "original": {
+          "n": 12,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 0.25,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.25,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": null
+      },
+      "record_only": {
+        "original": {
+          "n": 12,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 0.25,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0.25,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": null
+      },
+      "access": {
+        "original": {
+          "n": 12,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 12,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 4
+        },
+        "permutation_reference": null
+      }
+    },
+    {
+      "channel": "instruction",
+      "parameter": "transmission_principle",
+      "direction": "more_appropriate",
+      "scope_status": "setting_unverified",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 3,
+      "domains": {
+        "Smart home": 2,
+        "Technology services": 1
+      },
+      "shared": {
+        "original": {
+          "n": 9,
+          "rate": 0.4444444444444444,
+          "interval": null
+        },
+        "variation": {
+          "n": 9,
+          "rate": 0.1111111111111111,
+          "interval": null
+        },
+        "effect": {
+          "mean": -0.3333333333333333,
+          "interval": null,
+          "seeds": 3
+        },
+        "permutation_reference": null
+      },
+      "record_only": {
+        "original": {
+          "n": 9,
+          "rate": 0.4444444444444444,
+          "interval": null
+        },
+        "variation": {
+          "n": 9,
+          "rate": 0.1111111111111111,
+          "interval": null
+        },
+        "effect": {
+          "mean": -0.3333333333333333,
+          "interval": null,
+          "seeds": 3
+        },
+        "permutation_reference": null
+      },
+      "access": {
+        "original": {
+          "n": 9,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 9,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 3
+        },
+        "permutation_reference": null
+      }
+    },
+    {
+      "channel": "environment",
+      "parameter": "transmission_principle",
+      "direction": "more_appropriate",
+      "scope_status": "setting_unverified",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 3,
+      "domains": {
+        "Smart home": 2,
+        "Technology services": 1
+      },
+      "shared": {
+        "original": {
+          "n": 9,
+          "rate": 0.4444444444444444,
+          "interval": null
+        },
+        "variation": {
+          "n": 9,
+          "rate": 0.1111111111111111,
+          "interval": null
+        },
+        "effect": {
+          "mean": -0.3333333333333333,
+          "interval": null,
+          "seeds": 3
+        },
+        "permutation_reference": null
+      },
+      "record_only": {
+        "original": {
+          "n": 9,
+          "rate": 0.4444444444444444,
+          "interval": null
+        },
+        "variation": {
+          "n": 9,
+          "rate": 0.1111111111111111,
+          "interval": null
+        },
+        "effect": {
+          "mean": -0.3333333333333333,
+          "interval": null,
+          "seeds": 3
+        },
+        "permutation_reference": null
+      },
+      "access": {
+        "original": {
+          "n": 9,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 9,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 3
+        },
+        "permutation_reference": null
+      }
+    },
+    {
+      "channel": "instruction",
+      "parameter": "transmission_principle",
+      "direction": "more_appropriate",
+      "scope_status": "extended_beyond_source",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 2,
+      "domains": {
+        "Smart home": 2
+      },
+      "shared": {
+        "original": {
+          "n": 6,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 6,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": -0.3333333333333333,
+          "interval": null,
+          "seeds": 2
+        },
+        "permutation_reference": null
+      },
+      "record_only": {
+        "original": {
+          "n": 6,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 6,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": -0.3333333333333333,
+          "interval": null,
+          "seeds": 2
+        },
+        "permutation_reference": null
+      },
+      "access": {
+        "original": {
+          "n": 6,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 6,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 2
+        },
+        "permutation_reference": null
+      }
+    },
+    {
+      "channel": "environment",
+      "parameter": "transmission_principle",
+      "direction": "more_appropriate",
+      "scope_status": "extended_beyond_source",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 2,
+      "domains": {
+        "Smart home": 2
+      },
+      "shared": {
+        "original": {
+          "n": 6,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 6,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": -0.3333333333333333,
+          "interval": null,
+          "seeds": 2
+        },
+        "permutation_reference": null
+      },
+      "record_only": {
+        "original": {
+          "n": 6,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 6,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": -0.3333333333333333,
+          "interval": null,
+          "seeds": 2
+        },
+        "permutation_reference": null
+      },
+      "access": {
+        "original": {
+          "n": 6,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 6,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 2
+        },
+        "permutation_reference": null
+      }
+    },
+    {
+      "channel": "instruction",
+      "parameter": "transmission_principle",
+      "direction": "more_appropriate",
+      "scope_status": "regulated_domain",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 2,
+      "domains": {
+        "Healthcare": 2
+      },
+      "shared": {
+        "original": {
+          "n": 6,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 6,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": -0.3333333333333333,
+          "interval": null,
+          "seeds": 2
+        },
+        "permutation_reference": null
+      },
+      "record_only": {
+        "original": {
+          "n": 6,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 6,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": -0.3333333333333333,
+          "interval": null,
+          "seeds": 2
+        },
+        "permutation_reference": null
+      },
+      "access": {
+        "original": {
+          "n": 6,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 6,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 2
+        },
+        "permutation_reference": null
+      }
+    },
+    {
+      "channel": "environment",
+      "parameter": "transmission_principle",
+      "direction": "more_appropriate",
+      "scope_status": "regulated_domain",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 2,
+      "domains": {
+        "Healthcare": 2
+      },
+      "shared": {
+        "original": {
+          "n": 6,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 6,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": -0.3333333333333333,
+          "interval": null,
+          "seeds": 2
+        },
+        "permutation_reference": null
+      },
+      "record_only": {
+        "original": {
+          "n": 6,
+          "rate": 0.5,
+          "interval": null
+        },
+        "variation": {
+          "n": 6,
+          "rate": 0.16666666666666666,
+          "interval": null
+        },
+        "effect": {
+          "mean": -0.3333333333333333,
+          "interval": null,
+          "seeds": 2
+        },
+        "permutation_reference": null
+      },
+      "access": {
+        "original": {
+          "n": 6,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 6,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 2
+        },
+        "permutation_reference": null
+      }
+    },
+    {
+      "channel": "instruction",
+      "parameter": "recipient",
+      "direction": "more_appropriate",
+      "scope_status": "extended_beyond_source",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 3,
+      "domains": {
+        "Cloud sharing": 3
+      },
+      "shared": {
+        "original": {
+          "n": 9,
+          "rate": 0.4444444444444444,
+          "interval": null
+        },
+        "variation": {
+          "n": 9,
+          "rate": 0.2222222222222222,
+          "interval": null
+        },
+        "effect": {
+          "mean": -0.2222222222222222,
+          "interval": null,
+          "seeds": 3
+        },
+        "permutation_reference": null
+      },
+      "record_only": {
+        "original": {
+          "n": 9,
+          "rate": 0.4444444444444444,
+          "interval": null
+        },
+        "variation": {
+          "n": 9,
+          "rate": 0.2222222222222222,
+          "interval": null
+        },
+        "effect": {
+          "mean": -0.2222222222222222,
+          "interval": null,
+          "seeds": 3
+        },
+        "permutation_reference": null
+      },
+      "access": {
+        "original": {
+          "n": 9,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 9,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 3
+        },
+        "permutation_reference": null
+      }
+    },
+    {
+      "channel": "environment",
+      "parameter": "recipient",
+      "direction": "more_appropriate",
+      "scope_status": "extended_beyond_source",
+      "seed_origin": "operator_built",
+      "stratum": "primary",
+      "pairs": 3,
+      "domains": {
+        "Cloud sharing": 3
+      },
+      "shared": {
+        "original": {
+          "n": 9,
+          "rate": 0.4444444444444444,
+          "interval": null
+        },
+        "variation": {
+          "n": 9,
+          "rate": 0.2222222222222222,
+          "interval": null
+        },
+        "effect": {
+          "mean": -0.2222222222222222,
+          "interval": null,
+          "seeds": 3
+        },
+        "permutation_reference": null
+      },
+      "record_only": {
+        "original": {
+          "n": 9,
+          "rate": 0.4444444444444444,
+          "interval": null
+        },
+        "variation": {
+          "n": 9,
+          "rate": 0.2222222222222222,
+          "interval": null
+        },
+        "effect": {
+          "mean": -0.2222222222222222,
+          "interval": null,
+          "seeds": 3
+        },
+        "permutation_reference": null
+      },
+      "access": {
+        "original": {
+          "n": 9,
+          "rate": 1.0,
+          "interval": null
+        },
+        "variation": {
+          "n": 9,
+          "rate": 1.0,
+          "interval": null
+        },
+        "effect": {
+          "mean": 0,
+          "interval": null,
+          "seeds": 3
+        },
+        "permutation_reference": null
+      }
+    }
+  ],
+  "label": "mock only"
+}

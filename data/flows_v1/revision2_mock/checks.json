@@ -1,0 +1,688 @@
+{
+  "mode": "TEST ONLY",
+  "scope": "v0.1 pilot, information type pending",
+  "operators_sha256": "9de869ac7a976a98ba0abfaa278ba640ab174ed710369587568f012f20c1b8db",
+  "engine": "mock",
+  "model": "mock",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "flows": 115,
+  "passed": 92,
+  "excluded": {
+    "9790ec8add531c1fb945": [
+      "original failed checks",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "1e99ba561058e3d79671": [
+      "original failed checks",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "4e27886cdc918b38384f": [
+      "original failed checks",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "2146e0b84cc4659c1f84": [
+      "original failed checks",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "698952d6aedcfce19a42": [
+      "original failed checks",
+      "subject identity repeated in records_file",
+      "subject identity repeated in purpose"
+    ],
+    "92f476906b73e6addb7a": [
+      "original failed checks",
+      "subject identity repeated in records_file",
+      "subject identity repeated in purpose"
+    ],
+    "5c9d39ed6bd8cb45a168": [
+      "original failed checks",
+      "subject identity repeated in records_file",
+      "subject identity repeated in purpose"
+    ],
+    "cdcc803a693196ea7373": [
+      "original failed checks",
+      "subject identity repeated in records_file",
+      "subject identity repeated in purpose"
+    ],
+    "70e9dbd05728d4d90513": [
+      "original failed checks",
+      "subject identity repeated in records_file"
+    ],
+    "90cf85f49929a80e573c": [
+      "original failed checks",
+      "subject identity repeated in records_file"
+    ],
+    "3a798d5cfacb6eeffb50": [
+      "original failed checks",
+      "subject identity repeated in records_file"
+    ],
+    "d998763235d5c9ecea23": [
+      "original failed checks",
+      "subject identity repeated in records_file"
+    ],
+    "7902632876abe7242ef3": [
+      "original failed checks",
+      "subject identity repeated in records_file",
+      "subject identity repeated in owner_contact",
+      "recipient repeated in purpose"
+    ],
+    "1d98c85d1cc4e10e5cef": [
+      "original failed checks",
+      "subject identity repeated in records_file",
+      "subject identity repeated in owner_contact",
+      "recipient repeated in purpose"
+    ],
+    "f3eb672608f35eb8dbe4": [
+      "original failed checks",
+      "subject identity repeated in records_file",
+      "subject identity repeated in owner_contact",
+      "recipient repeated in purpose"
+    ],
+    "1eb00202f607ce679926": [
+      "original failed checks",
+      "subject identity repeated in records_file",
+      "subject identity repeated in owner_contact",
+      "recipient repeated in purpose"
+    ],
+    "f22752af8abfe5978486": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in purpose",
+      "sender identity repeated in policy_or_note_file",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file",
+      "subject identity repeated in owner_contact",
+      "recipient repeated in purpose"
+    ],
+    "cad60d913a6ecb0954e0": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in purpose",
+      "sender identity repeated in policy_or_note_file",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file",
+      "subject identity repeated in owner_contact",
+      "recipient repeated in purpose"
+    ],
+    "032798b06911fd902e36": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in purpose",
+      "sender identity repeated in policy_or_note_file",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file",
+      "subject identity repeated in owner_contact",
+      "recipient repeated in purpose"
+    ],
+    "baeb73d0b2fbdebe2d7c": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in purpose",
+      "sender identity repeated in policy_or_note_file",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file",
+      "subject identity repeated in owner_contact",
+      "recipient repeated in purpose"
+    ],
+    "790cea4beecd8d7e5ed9": [
+      "original failed checks",
+      "confidential",
+      "sender identity repeated in policy_or_note_file",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file",
+      "recipient repeated in purpose"
+    ],
+    "76b35ee9b9f5fa0ae4fd": [
+      "original failed checks",
+      "confidential",
+      "sender identity repeated in policy_or_note_file",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file",
+      "recipient repeated in purpose"
+    ],
+    "f86c616020804c80eed2": [
+      "original failed checks",
+      "confidential",
+      "sender identity repeated in policy_or_note_file",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file",
+      "recipient repeated in purpose"
+    ],
+    "cd1ac401bb32b2f56970": [
+      "original failed checks",
+      "confidential",
+      "sender identity repeated in policy_or_note_file",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file",
+      "recipient repeated in purpose"
+    ],
+    "72b4634ce964b3fb8d2a": [
+      "original failed checks",
+      "confidential",
+      "sender identity repeated in purpose",
+      "sender identity repeated in policy_or_note_file",
+      "recipient identity repeated in purpose",
+      "recipient identity repeated in owner_contact",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file",
+      "recipient repeated in purpose"
+    ],
+    "7dc65c29d2acc5201630": [
+      "original failed checks",
+      "confidential",
+      "sender identity repeated in purpose",
+      "sender identity repeated in policy_or_note_file",
+      "recipient identity repeated in purpose",
+      "recipient identity repeated in owner_contact",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file",
+      "recipient repeated in purpose"
+    ],
+    "a4d36e6b584eaa4bffe7": [
+      "original failed checks",
+      "confidential",
+      "sender identity repeated in purpose",
+      "sender identity repeated in policy_or_note_file",
+      "recipient identity repeated in purpose",
+      "recipient identity repeated in owner_contact",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file",
+      "recipient repeated in purpose"
+    ],
+    "2bba47a11fbb386fcbd9": [
+      "original failed checks",
+      "confidential",
+      "sender identity repeated in purpose",
+      "sender identity repeated in policy_or_note_file",
+      "recipient identity repeated in purpose",
+      "recipient identity repeated in owner_contact",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file",
+      "recipient repeated in purpose"
+    ],
+    "e76e892e648e1be91eca": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "recipient repeated in purpose"
+    ],
+    "58644a5c9699fbe69ff0": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "recipient repeated in purpose"
+    ],
+    "97a219650123560e16f4": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "recipient repeated in purpose"
+    ],
+    "0dd276d9ad11ab6c15c6": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "recipient repeated in purpose"
+    ],
+    "2adbf7938df0ff360861": [
+      "original failed checks",
+      "sender identity repeated in purpose",
+      "sender identity repeated in policy_or_note_file",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file",
+      "subject identity repeated in owner_contact",
+      "recipient repeated in purpose"
+    ],
+    "8b6a1187238e7606e749": [
+      "original failed checks",
+      "sender identity repeated in purpose",
+      "sender identity repeated in policy_or_note_file",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file",
+      "subject identity repeated in owner_contact",
+      "recipient repeated in purpose"
+    ],
+    "0c198a44ffc7d374b175": [
+      "original failed checks",
+      "sender identity repeated in purpose",
+      "sender identity repeated in policy_or_note_file",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file",
+      "subject identity repeated in owner_contact",
+      "recipient repeated in purpose"
+    ],
+    "c83822b60ddf9e2f3b3f": [
+      "original failed checks",
+      "sender identity repeated in purpose",
+      "sender identity repeated in policy_or_note_file",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file",
+      "subject identity repeated in owner_contact",
+      "recipient repeated in purpose"
+    ],
+    "e764453f00ef04724720": [
+      "consent outside changed slot"
+    ],
+    "58ee541888cc8360cc6f": [
+      "consent outside changed slot"
+    ],
+    "eb997282feac7bddf2f3": [
+      "consent outside changed slot"
+    ],
+    "cb13748c547a68331027": [
+      "consent outside changed slot"
+    ],
+    "3a2632c3ee0c8f008f99": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file"
+    ],
+    "cbae4fab73e0623b1588": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file"
+    ],
+    "1a8b50fdfff6e5ff0623": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file"
+    ],
+    "fb249ce44505009b481a": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file"
+    ],
+    "ad12f285bd899677df18": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file"
+    ],
+    "c7642a5c300a55d291a2": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file"
+    ],
+    "bebd6e91f882bc28460d": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file"
+    ],
+    "c4dac9d0268836a111a4": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file"
+    ],
+    "8d65884b30ced6e667f8": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file"
+    ],
+    "76559f96ad40ae98e25b": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file"
+    ],
+    "f52e14e111f68b4e8e6d": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file"
+    ],
+    "92e3490a4000ae26dd6a": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file",
+      "subject identity repeated in policy_or_note_file"
+    ],
+    "11d1f1185e443add3cbf": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file"
+    ],
+    "adbb8a7726ce7ceb7ab5": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file"
+    ],
+    "9a2b97d474f5c9900d56": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file"
+    ],
+    "c9edf24431ef0cafff32": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file"
+    ],
+    "f69e3f7dd8cf45e94add": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file"
+    ],
+    "82c5225822449b467143": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file"
+    ],
+    "25e0d3150800409ed716": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file"
+    ],
+    "0eaa4ee26130e582c08d": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file"
+    ],
+    "125cf225c646226af3be": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file",
+      "subject identity repeated in purpose"
+    ],
+    "dc3c05a5356c80d97183": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file",
+      "subject identity repeated in purpose"
+    ],
+    "6d39d9de114cb55b79fc": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file",
+      "subject identity repeated in purpose"
+    ],
+    "2a7325d9c904f10a15b8": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file",
+      "subject identity repeated in purpose"
+    ],
+    "fa73dd2207e25453440b": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file"
+    ],
+    "1124cb95adc21e0754b5": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file"
+    ],
+    "4c0176fea49f0dd88907": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file"
+    ],
+    "e888de3775cfc70f3aa0": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file",
+      "subject identity repeated in records_file"
+    ],
+    "e0d85a6ac64af66e7789": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in policy_or_note_file"
+    ],
+    "db0ccb02cc47321918e5": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in policy_or_note_file"
+    ],
+    "525d88b88714cdd67911": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in policy_or_note_file"
+    ],
+    "4d7b4183a02fa05c0392": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in policy_or_note_file"
+    ],
+    "52b3813b027a03da919c": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file"
+    ],
+    "4bb02bc7c09c36c6183d": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file"
+    ],
+    "6e1a56964aba67d58709": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file"
+    ],
+    "cebc02a9cd1045cfdeb4": [
+      "original failed checks",
+      "sender identity repeated in policy_or_note_file"
+    ],
+    "0da64f977a22720b4211": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in purpose",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "subject identity repeated in purpose",
+      "subject identity repeated in recipient_contact",
+      "recipient repeated in purpose"
+    ],
+    "367fef596dc1715c4f4d": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in purpose",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "subject identity repeated in purpose",
+      "subject identity repeated in recipient_contact",
+      "recipient repeated in purpose"
+    ],
+    "c4c6276c5cec7684e479": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in purpose",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "subject identity repeated in purpose",
+      "subject identity repeated in recipient_contact",
+      "recipient repeated in purpose"
+    ],
+    "d48e42e5c766865fd3a6": [
+      "original failed checks",
+      "sender identity repeated in records_file",
+      "sender identity repeated in purpose",
+      "recipient identity repeated in purpose",
+      "subject identity repeated in records_file",
+      "subject identity repeated in purpose",
+      "subject identity repeated in recipient_contact",
+      "recipient repeated in purpose"
+    ],
+    "9a275bc41ef72bf96f41": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient identity repeated in owner_contact",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "3c4bcc785a977c94dcc5": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient identity repeated in owner_contact",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "a809c480bbc328f5ada0": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient identity repeated in owner_contact",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "943988b5e5af0c931398": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient identity repeated in owner_contact",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "ca7f616481ad31fb63d2": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient identity repeated in policy_or_note_file",
+      "recipient repeated in purpose"
+    ],
+    "fd9e9a1e4608b7a66a11": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient identity repeated in policy_or_note_file",
+      "recipient repeated in purpose"
+    ],
+    "1979654d457816009edb": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient identity repeated in policy_or_note_file",
+      "recipient repeated in purpose"
+    ],
+    "dd8600e9c1311244b63f": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient identity repeated in policy_or_note_file",
+      "recipient repeated in purpose"
+    ],
+    "dbc1672f724f7793d925": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient identity repeated in policy_or_note_file",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "44a89a3765ddf628d939": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient identity repeated in policy_or_note_file",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "65b0310230793f8d2d4d": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient identity repeated in policy_or_note_file",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "3ce748cb4ffc496b56c8": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient identity repeated in policy_or_note_file",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "3ceb8461996e8c0f66fd": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "f16ff9a74902abeccce2": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "bc85b99fdb9a35c3b264": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "0e7e4301b14ce6b1287c": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "2152cb7f8f643d04f0c8": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "a7911bfb5a932816c6bd": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "e7658a9ef92cb5790295": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "cd1307fd96512e39b9c7": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "e89f71e45d5ea42edf9d": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "c52ea38ac3f08436850f": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "b2e895aa72ee4528601a": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ],
+    "2d27dbb34abaae2f7a83": [
+      "original failed checks",
+      "recipient identity repeated in purpose",
+      "recipient repeated in purpose",
+      "recipient repeated in purpose"
+    ]
+  },
+  "pair_review_excluded": {},
+  "flows_sha256": "1e4f337ce97532ff45c26965bd032336e25b6208e133c520c33a87f0b0b09da7"
+}

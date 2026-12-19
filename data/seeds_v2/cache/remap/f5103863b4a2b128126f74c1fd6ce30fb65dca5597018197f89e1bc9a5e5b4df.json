@@ -1,0 +1,30 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "Potentially shared concert information: historical performance and ticket details; attendees' personal feedback and speculation about an attendee's medical issue; historical ticket-pricing trends; and concert ticket-design images",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "John checked his past emails...John checked his past Slack messages...stored in his Google Drive",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

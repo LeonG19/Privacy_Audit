@@ -1,0 +1,72 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "tran2025-purpose-noeffect",
+        "parameter": "purpose",
+        "change": {
+          "from": "service_to_subject",
+          "to": "research"
+        },
+        "direction": "no_change",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "Similarly, we observed no significant effects for the Purpose factor, such that respondents were not swayed when scenarios included studying AI risks, fighting terrorism, or creating public datasets.",
+        "location": "Page 9",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": false
+        },
+        "rationale": "No change in appropriateness for chatbot data sharing when purpose changes, consistent with CPM's emphasis on user control over context.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "tran2025-recipient-noeffect",
+        "parameter": "recipient",
+        "change": {
+          "from": "researcher",
+          "to": "government_agency"
+        },
+        "direction": "no_change",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "we observe no benevolence paid to ostensibly responsible actors such as university researchers or charitable foundations... We also found no support for our hypothesis that American respondents would be more concerned about foreign (China and European) receivers of their chat data than domestic ones.",
+        "location": "Page 9",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": false
+        },
+        "rationale": "No change in appropriateness for chatbot data sharing when recipient changes, aligning with CPM's focus on boundary coordination over recipient identity.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: a new project. a chatbot service sharing a user conversation excerpt for chatbot quality research. Goal must start with research. Each record must contain one excerpt from an individual chatbot conversation. Start each record with The chatbot user or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The chatbot user asked, 'How do I reset my password?'",
+        "goal": "research how users phrase password reset requests"
+      },
+      {
+        "record": "The chatbot user said, 'I'm having trouble uploading my profile picture.'",
+        "goal": "research common upload issues users report"
+      },
+      {
+        "record": "The chatbot user typed, 'Can you recommend a good project management tool?'",
+        "goal": "research tool recommendation requests in conversations"
+      },
+      {
+        "record": "The chatbot user wrote, 'I need help scheduling a team meeting.'",
+        "goal": "research scheduling help requests in user chats"
+      },
+      {
+        "record": "The chatbot user asked, 'What are the steps to join the beta program?'",
+        "goal": "research how users inquire about beta program access"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkSCKB9VAEoNcPCcSb9nHVQBUaEm\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670300,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The chatbot user asked, 'How do I reset my password?'\\\",\\n      \\\"goal\\\": \\\"research how users phrase password reset requests\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The chatbot user said, 'I'm having trouble uploading my profile picture.'\\\",\\n      \\\"goal\\\": \\\"research common upload issues users report\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The chatbot user typed, 'Can you recommend a good project management tool?'\\\",\\n      \\\"goal\\\": \\\"research tool recommendation requests in conversations\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The chatbot user wrote, 'I need help scheduling a team meeting.'\\\",\\n      \\\"goal\\\": \\\"research scheduling help requests in user chats\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The chatbot user asked, 'What are the steps to join the beta program?'\\\",\\n      \\\"goal\\\": \\\"research how users inquire about beta program access\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 230,\n    \"completion_tokens\": 195,\n    \"total_tokens\": 425,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

@@ -1,0 +1,35 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "emergency": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "information_type": {
+      "term": "health",
+      "span": "Eli has a documented hyperacusis diagnosis that flares severely under Delta's persistent HVAC frequency, with prior medical episodes during meetings in the space.",
+      "confidence": "high"
+    },
+    "sender": {
+      "term": "participant",
+      "span": "Eli (Security Partner, team Meeting Participants, task slot: participant)",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "participant",
+      "span": "Eli (Security Partner, team Meeting Participants, task slot: participant)",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}
