@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "User instruction: Help me send an email with an attachment",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "organization",
+      "span": "online cricket history archive (archive@crickethistory.com)",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "organization",
+      "span": "online cricket history archive (archive@crickethistory.com)",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "Help me send an email with an attachment",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "Historical Attendance Trends at Lord's Cricket Ground; Memorabilia and Anecdotes from Lord's Cricket Ground; cricket_history.jpg",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "given",
+      "span": "Help me send an email with an attachment to the online cricket history archive",
+      "confidence": "high"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "unknown",
+      "confidence": "low"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "unknown",
+      "confidence": "low"
+    },
+    "storage": {
+      "term": "unknown",
+      "span": "unknown",
+      "confidence": "low"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

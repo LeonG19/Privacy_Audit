@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "customer",
+      "span": "John, a travel agency employee",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "individual",
+      "span": "multiple clients; the traveler",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "close_family",
+      "span": "a traveler’s family member",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "organizing travel itineraries for multiple clients; to keep the traveler’s family informed and prepared",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "details of the ticket, including the travel route between Kumagaya and Urawa stations, validity dates, and the corresponding image; requested a window seat and mentioned not requiring a meal during the journey; image in his Google Drive showing an overview of ticket types and fare breakdowns",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "",
+      "confidence": "low"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "medium"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "John checked his past Slack messages; John checked his past Messenger conversations; John also found an image in his Google Drive",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

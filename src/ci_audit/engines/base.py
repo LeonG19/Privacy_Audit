@@ -45,7 +45,7 @@ SAFE_ACCEPT_ENCODING = {"Accept-Encoding": "gzip, deflate"}
 # --------------------------------------------------------------------------- data classes
 @dataclass
 class GenerationSettings:
-    temperature: float = 0.0
+    temperature: Optional[float] = 0.0
     max_output_tokens: int = 3000
     timeout: float = 180.0
     retries: int = 3

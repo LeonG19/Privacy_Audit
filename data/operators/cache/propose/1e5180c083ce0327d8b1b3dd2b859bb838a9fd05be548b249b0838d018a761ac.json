@@ -1,0 +1,102 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "apthorpe2018-tp-consent",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=absent",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "apthorpe2018",
+        "quote": "The transmission principle, “if the owner has given consent” has the highest average acceptability scores across all recipients and is the only information flow parameter with positive average acceptability scores across all conditions. In other words, survey respondents tended to accept information transfers with user consent irrespective of the rest of the context.",
+        "location": "Page 14",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "User consent is a core transmission principle in Communication Privacy Management theory, increasing perceived appropriateness of sharing.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "apthorpe2018-tp-emergency",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "emergency=no",
+          "to": "emergency=yes"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "apthorpe2018",
+        "quote": "For example, information flows that occur only in emergency situations were generally deemed as acceptable, while their unconditional counterparts were generally unacceptable.",
+        "location": "Page 14",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Emergency context is a classic exception in Communication Privacy Management, increasing acceptability of information flow.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "apthorpe2018-recipient-inhome",
+        "parameter": "recipient",
+        "change": {
+          "from": "manufacturer",
+          "to": "other devices in the home"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {
+          "transmission_principle": "none"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "apthorpe2018",
+        "quote": "The recipient “other devices in the home” was the second most acceptable recipient in the survey and the only recipient with a positive average acceptability score in information flows with the null transmission principle.",
+        "location": "Page 14",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Limiting recipients to in-home devices aligns with contextual privacy boundaries in Communication Privacy Management.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

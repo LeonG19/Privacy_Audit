@@ -1,0 +1,74 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "shvartzshnaider2016-edu-ta-professor-chair-role-overlap",
+        "parameter": "sender",
+        "change": {
+          "from": "professor",
+          "to": "department_chair"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Education"
+        ],
+        "exceptions": [],
+        "source_id": "shvartzshnaider2016",
+        "quote": "we may have situations where a specific flow is approved if the sender is a professor but disapproved if the sender is a department chair. Such inconsistencies hint at hidden assumptions of the survey participants that are not adequately reflected by the formal privacy rules.",
+        "location": "Page 8",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 1411,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Changing the sender from professor to department chair can make sharing less appropriate due to role-based privacy expectations.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "shvartzshnaider2016-edu-ta-student-role-overlap",
+        "parameter": "recipient",
+        "change": {
+          "from": "TA",
+          "to": "student"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {
+          "sender": "professor"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Education"
+        ],
+        "exceptions": [],
+        "source_id": "shvartzshnaider2016",
+        "quote": "one of the violated disapproved norms pertained to a professor sharing a student’s test result with other students. Such an information flow was permitted by one of the approved norms, which allowed a professor to share a test result with a TA. Since a TA may also be a student, the disapproved norm was indeed violated.",
+        "location": "Page 8",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 1096,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "CI theory: Overlapping roles (TA/student) can lead to less appropriate sharing when the recipient is a student rather than a TA.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

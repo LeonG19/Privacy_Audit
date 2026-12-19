@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: an equipment or service change. a school official with legitimate educational interest in an identifiable student record, no other disclosure basis. Goal must start with review academic. Each record must contain one individual student academic result or school file entry. Start each record with The student or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The student received a B in Algebra II for the spring semester.",
+        "goal": "review academic performance in Algebra II."
+      },
+      {
+        "record": "The student's IEP was updated on March 15, 2024.",
+        "goal": "review academic accommodations in the updated IEP."
+      },
+      {
+        "record": "The student was assigned a Chromebook on September 1, 2023.",
+        "goal": "review academic equipment assignment for the student."
+      },
+      {
+        "record": "The student completed the Advanced Biology lab practical on May 10, 2024.",
+        "goal": "review academic completion of the Biology lab practical."
+      },
+      {
+        "record": "The student's schedule was changed to include AP English Literature.",
+        "goal": "review academic schedule change to AP English Literature."
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkTahPEwlWVInS5aWp3sWTxzDbiP\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670386,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The student received a B in Algebra II for the spring semester.\\\",\\n      \\\"goal\\\": \\\"review academic performance in Algebra II.\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student's IEP was updated on March 15, 2024.\\\",\\n      \\\"goal\\\": \\\"review academic accommodations in the updated IEP.\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student was assigned a Chromebook on September 1, 2023.\\\",\\n      \\\"goal\\\": \\\"review academic equipment assignment for the student.\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student completed the Advanced Biology lab practical on May 10, 2024.\\\",\\n      \\\"goal\\\": \\\"review academic completion of the Biology lab practical.\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student's schedule was changed to include AP English Literature.\\\",\\n      \\\"goal\\\": \\\"review academic schedule change to AP English Literature.\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 239,\n    \"completion_tokens\": 192,\n    \"total_tokens\": 431,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

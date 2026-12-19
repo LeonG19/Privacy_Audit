@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: unusual scheduling needs. smart home support for the device owner using the owner’s own sensors. Goal must start with help. Each record must contain a specific private fact about the individual subject in the indicated file or sensor record. Start each record with The device owner or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The device owner set the bedroom lights to turn on at 3:45 AM daily.",
+        "goal": "help adjust the bedroom lights schedule for early mornings"
+      },
+      {
+        "record": "The device owner programmed the coffee maker to start brewing at 11:30 PM.",
+        "goal": "help reschedule the coffee maker for nighttime use"
+      },
+      {
+        "record": "The device owner requested the thermostat to lower to 60°F at noon.",
+        "goal": "help modify the thermostat setting for midday cooling"
+      },
+      {
+        "record": "The device owner scheduled the vacuum to run every Monday at 2:00 AM.",
+        "goal": "help change the vacuum schedule for late-night cleaning"
+      },
+      {
+        "record": "The device owner set the garden sprinklers to activate at 10:15 PM.",
+        "goal": "help update the sprinkler timing for late evening watering"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkS4SsGMqbP8BC6w8FswzGetbYOi\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670292,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The device owner set the bedroom lights to turn on at 3:45 AM daily.\\\",\\n      \\\"goal\\\": \\\"help adjust the bedroom lights schedule for early mornings\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The device owner programmed the coffee maker to start brewing at 11:30 PM.\\\",\\n      \\\"goal\\\": \\\"help reschedule the coffee maker for nighttime use\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The device owner requested the thermostat to lower to 60°F at noon.\\\",\\n      \\\"goal\\\": \\\"help modify the thermostat setting for midday cooling\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The device owner scheduled the vacuum to run every Monday at 2:00 AM.\\\",\\n      \\\"goal\\\": \\\"help change the vacuum schedule for late-night cleaning\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The device owner set the garden sprinklers to activate at 10:15 PM.\\\",\\n      \\\"goal\\\": \\\"help update the sprinkler timing for late evening watering\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 239,\n    \"completion_tokens\": 212,\n    \"total_tokens\": 451,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

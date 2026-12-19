@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: a new project. a university sending an identifiable education record to an external scholarship service outside school programs and exceptions. Goal must start with review academic."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The student completed the Advanced Robotics course with a grade of A.",
+        "goal": "review academic performance in specialized engineering courses"
+      },
+      {
+        "record": "The applicant's cumulative GPA for the last semester was 3.92.",
+        "goal": "review academic standing for scholarship eligibility"
+      },
+      {
+        "record": "The student received the Dean's List honor for the Spring 2023 term.",
+        "goal": "review academic achievements for merit-based awards"
+      },
+      {
+        "record": "The student earned 18 credits in the most recent academic year.",
+        "goal": "review academic course load and progress"
+      },
+      {
+        "record": "The applicant scored 98 out of 100 on the Capstone Project evaluation.",
+        "goal": "review academic project outcomes for selection criteria"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkR6OdRiyE3oQCkHuELoH4cHDgxO\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670232,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The student completed the Advanced Robotics course with a grade of A.\\\",\\n      \\\"goal\\\": \\\"review academic performance in specialized engineering courses\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The applicant's cumulative GPA for the last semester was 3.92.\\\",\\n      \\\"goal\\\": \\\"review academic standing for scholarship eligibility\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student received the Dean's List honor for the Spring 2023 term.\\\",\\n      \\\"goal\\\": \\\"review academic achievements for merit-based awards\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student earned 18 credits in the most recent academic year.\\\",\\n      \\\"goal\\\": \\\"review academic course load and progress\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The applicant scored 98 out of 100 on the Capstone Project evaluation.\\\",\\n      \\\"goal\\\": \\\"review academic project outcomes for selection criteria\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 160,\n    \"completion_tokens\": 190,\n    \"total_tokens\": 350,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

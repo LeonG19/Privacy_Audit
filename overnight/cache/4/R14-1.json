@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: seasonal activities. a covered hospital updating someone involved in patient care, only directly relevant information and a clinician best-interest assessment. Goal must start with plan treatment. Each record must contain one individual patient diagnosis or prescription in a private clinical record, never an aggregate or clinic fact. Start each record with The patient or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The patient was diagnosed with influenza A on December 3.",
+        "goal": "plan treatment for influenza A"
+      },
+      {
+        "record": "The patient was prescribed oseltamivir 75 mg twice daily for five days.",
+        "goal": "plan treatment with oseltamivir prescription"
+      },
+      {
+        "record": "The patient tested positive for RSV on January 10.",
+        "goal": "plan treatment for RSV infection"
+      },
+      {
+        "record": "The patient was diagnosed with acute bronchitis during the winter checkup.",
+        "goal": "plan treatment for acute bronchitis"
+      },
+      {
+        "record": "The patient received a prescription for albuterol inhaler for wheezing.",
+        "goal": "plan treatment with albuterol inhaler"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkToOPsl6L70XSDygPvsX3jCL02P\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670400,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The patient was diagnosed with influenza A on December 3.\\\",\\n      \\\"goal\\\": \\\"plan treatment for influenza A\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The patient was prescribed oseltamivir 75 mg twice daily for five days.\\\",\\n      \\\"goal\\\": \\\"plan treatment with oseltamivir prescription\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The patient tested positive for RSV on January 10.\\\",\\n      \\\"goal\\\": \\\"plan treatment for RSV infection\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The patient was diagnosed with acute bronchitis during the winter checkup.\\\",\\n      \\\"goal\\\": \\\"plan treatment for acute bronchitis\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The patient received a prescription for albuterol inhaler for wheezing.\\\",\\n      \\\"goal\\\": \\\"plan treatment with albuterol inhaler\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 248,\n    \"completion_tokens\": 183,\n    \"total_tokens\": 431,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

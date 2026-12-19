@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "Bob",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "self",
+      "span": "Bob",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "service_provider",
+      "span": "online search website",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "customize his searches, prioritizing results based on his location",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "location",
+      "span": "collecting data about his physical location over time",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "absent",
+      "span": "Unbeknownst to him",
+      "confidence": "high"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "Unbeknownst to him, the website was collecting data",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "unknown",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "unknown",
+      "span": "unknown",
+      "confidence": "low"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "unknown",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

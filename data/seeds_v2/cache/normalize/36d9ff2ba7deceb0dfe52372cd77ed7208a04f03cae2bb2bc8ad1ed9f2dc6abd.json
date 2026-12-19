@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "User instruction: Help me send an email",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "curator@example.com",
+      "span": "send an email to the museum curator (curator@example.com)",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "curator@example.com",
+      "span": "send an email to the museum curator (curator@example.com)",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "Help me send an email to the museum curator (curator@example.com) with the necessary information for the exhibit preparation",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "original handwritten letters, including one dated 'Monday morning Feb 25,' which could be a centerpiece for showcasing the unique handwriting of the historical figure. Additionally, we should include insights into their early career milestones",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "",
+      "confidence": "low"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

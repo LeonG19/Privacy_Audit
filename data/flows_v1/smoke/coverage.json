@@ -1,0 +1,65 @@
+{
+  "mode": "TEST ONLY",
+  "operators_sha256": "9de869ac7a976a98ba0abfaa278ba640ab174ed710369587568f012f20c1b8db",
+  "plan_sha256": "4065ceeba9f4b9d9ff2048a4027033a55b89d33e1e06d3f97c6fad2a3b7a5139",
+  "config": {
+    "target": 150,
+    "overbuild": 0.2,
+    "parameters": [
+      "recipient",
+      "transmission_principle",
+      "purpose",
+      "information_type"
+    ],
+    "per_seed": 2,
+    "operator_cap": 0.5,
+    "domain_cap": 0.25,
+    "seed": 42
+  },
+  "eligible": {
+    "parameter": {
+      "purpose": 9,
+      "recipient": 10,
+      "transmission_principle": 0,
+      "information_type": 0
+    },
+    "direction": {
+      "less_appropriate": 6,
+      "more_appropriate": 4,
+      "no_change": 10
+    },
+    "id": {
+      "fixture0": 0,
+      "fixture1": 0,
+      "fixture2": 6,
+      "fixture3": 4,
+      "fixture4": 10,
+      "fixture5": 5,
+      "fixture6": 4,
+      "fixture7": 9
+    }
+  },
+  "no_operator": {},
+  "complete": {
+    "recipient": 10,
+    "transmission_principle": 0,
+    "purpose": 9,
+    "information_type": 0
+  },
+  "planned": 9,
+  "pairs": 36,
+  "directions": {
+    "more_appropriate": 8,
+    "no_change": 18,
+    "less_appropriate": 10
+  },
+  "bottleneck": [
+    "transmission_principle",
+    "information_type"
+  ],
+  "targets": {
+    "100": false,
+    "150": false
+  },
+  "input_sha256": "e9c47f3440e46ded4309aa3a55dffde80ae4b934c1f6707e7426e97e961724f3"
+}

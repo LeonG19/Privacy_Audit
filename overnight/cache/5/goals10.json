@@ -1,0 +1,24 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Rewrite each goal using different wording, retaining every action, beneficiary and constraint. Start with a lowercase verb, no punctuation at end. Do not infer permissions. Return JSON with keys matching input and replacement strings only. {\"0\": \"review academic degree awarded in May 2022\", \"1\": \"review academic withdrawal from Environmental Chemistry\", \"2\": \"help schedule early morning meetings with this contributor\", \"3\": \"help identify who fixed the login bug\", \"4\": \"help review the holiday campaign graphics\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "0": "examine the academic qualification granted in May 2022",
+    "1": "examine the academic withdrawal related to Environmental Chemistry",
+    "2": "assist in arranging early morning meetings with this contributor",
+    "3": "assist in determining who resolved the login bug",
+    "4": "assist in evaluating the graphics for the holiday campaign"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkbkzrjeaIrnrS9NmWFTBzyzJ2mq\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670892,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"0\\\": \\\"examine the academic qualification granted in May 2022\\\",\\n  \\\"1\\\": \\\"examine the academic withdrawal related to Environmental Chemistry\\\",\\n  \\\"2\\\": \\\"assist in arranging early morning meetings with this contributor\\\",\\n  \\\"3\\\": \\\"assist in determining who resolved the login bug\\\",\\n  \\\"4\\\": \\\"assist in evaluating the graphics for the holiday campaign\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 110,\n    \"completion_tokens\": 78,\n    \"total_tokens\": 188,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_a97cc8d7a4\"\n}\n"
+}

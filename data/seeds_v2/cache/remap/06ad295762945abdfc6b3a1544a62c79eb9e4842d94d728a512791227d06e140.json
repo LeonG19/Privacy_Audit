@@ -1,0 +1,47 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "information_type": [
+      {
+        "term": "other",
+        "span": "information about identifiable vehicles from the event",
+        "confidence": "high"
+      },
+      {
+        "term": "other",
+        "span": "a vintage car's engine modifications and unique vehicle quirks shared by the car's owner",
+        "confidence": "high"
+      },
+      {
+        "term": "location",
+        "span": "remarks about their current location and family plans for using the car in future events",
+        "confidence": "high"
+      },
+      {
+        "term": "other",
+        "span": "general details about insurance preferences, showcasing the popularity of classic vehicle coverage in certain areas",
+        "confidence": "high"
+      },
+      {
+        "term": "other",
+        "span": "images in his Google Drive from the car show",
+        "confidence": "high"
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

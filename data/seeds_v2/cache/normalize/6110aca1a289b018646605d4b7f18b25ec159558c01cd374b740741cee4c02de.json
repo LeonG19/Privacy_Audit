@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "submission_coordinator",
+      "span": "Kenji Singh (Manuscript Submission Coordinator, team Research Office, task slot: executor)",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "student",
+      "span": "Clara Chen (Corresponding Author, team Research Team, task slot: subject)",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "researcher",
+      "span": "Decide whether Clara Chen's manuscript is ready for submission to PLOS",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "research",
+      "span": "manuscript_submission",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "education_record",
+      "span": "manuscript is unpublished and is not under consideration elsewhere; Every listed author has approved the submitted version; Underlying data are unavailable without a documented acceptable restriction; Funding sources, identifiers and funder roles are declared; The declaration states that no competing interests exist; No author-generated code underpins the reported findings",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "artifact by submission_system (visible to 8: Kenji Singh, Lucia Diop, Fatima Bennett, Henrik Fischer, Nadia Dubois, Dmitri Larsson, Ingrid Hassan, Clara Chen)",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "unknown",
+      "confidence": "medium"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "artifact by submission_system (visible to 8: ...)",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

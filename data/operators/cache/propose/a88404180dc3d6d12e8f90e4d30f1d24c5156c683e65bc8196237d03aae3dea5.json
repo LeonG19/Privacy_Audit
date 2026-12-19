@@ -1,0 +1,212 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "alhelali2026-tp-none-to-consulted",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "none",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "We first evaluated the effect of having no transmission principles on the scenario, and we found that adding transmission principles results in significantly higher scores of acceptability in ≥ 81% of cases compared to when there is “no condition.\"",
+        "location": "Page 9",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Consulting individuals before deleting data increases perceived appropriateness of sharing, consistent with Communication Privacy Management theory.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026-tp-consulted-to-agreed_rules",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=given",
+          "to": "condition_text=agreed rules are followed"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "When the baseline is “if you are consulted\" and compared against other transmission principles, it results in significantly higher scores of acceptability in ≥ 52% of cases.",
+        "location": "Page 9",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Direct consultation before deletion is more appropriate than relying on agreed rules, reflecting user control preferences in privacy management.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026-tp-agreed_rules-to-reversible",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "condition_text=agreed rules are followed",
+          "to": "condition_text=action can be reversed"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "“If agreed rules are followed\" is compared against “if the action can be reversed\" and “if there is a backup,\" resulting in significantly higher acceptability in ≥ 37% of cases.",
+        "location": "Page 9",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Following agreed rules is more appropriate than relying on reversibility alone, supporting the importance of explicit privacy boundaries.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026-tp-reversible-to-backup",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "condition_text=action can be reversed",
+          "to": "condition_text=there is a backup"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "Lastly, we compared “if the action can be reversed\" with “if there is a backup\" and found that it results in significantly higher scores of acceptability in ≥ 28% of cases.",
+        "location": "Page 9",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Reversibility of deletion is more appropriate than simply having a backup, reflecting user desire for direct control over privacy outcomes.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026-recipient-distant_friend-to-family",
+        "parameter": "recipient",
+        "change": {
+          "from": "distant_friend",
+          "to": "family"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "Overall, deletion is more acceptable when completed by family members than distant friends, thus less likely to cause conflicts.",
+        "location": "Page 9",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Sharing actions by family are more appropriate than by distant friends, consistent with privacy boundary theory.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026-recipient-distant_friend-to-relative",
+        "parameter": "recipient",
+        "change": {
+          "from": "distant_friend",
+          "to": "relative"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "When the baseline is “relative\" and is compared to other initiators, it resulted in significantly higher scores of acceptability in 35% of cases when compared to “distant friend,”",
+        "location": "Page 9",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Relatives are more appropriate recipients than distant friends for deletion actions, reflecting closer privacy boundaries.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026-recipient-distant_friend-to-close_friend",
+        "parameter": "recipient",
+        "change": {
+          "from": "distant_friend",
+          "to": "close_friend"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "we compared “close friend\" with “distant friend\" and found that “close friend\" resulted in significantly higher scores of acceptability in ≥ 38% of cases.",
+        "location": "Page 9",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Close friends are more appropriate than distant friends for deletion actions, consistent with privacy management theory.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

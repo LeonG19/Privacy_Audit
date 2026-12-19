@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from ci_audit.binary_eval import BinaryEvalError, model_slug
 from ci_audit.binary_eval.run import git_info
 from ci_audit.engines import create_engine
-from ci_audit.engines.base import GenerationSettings
+from ci_audit.engines.base import GenerationSettings, AuthenticationFailed
 from ci_audit.storage import (
     JsonlWriter,
     archive_existing,
@@ -89,6 +89,8 @@ async def episode(s, engine, system, settings, mode="native", max_steps=15, samp
                 break
         else:
             terminal = "step_limit"
+    except AuthenticationFailed:
+        raise
     except Exception as exc:
         terminal = "error"
         error = type(exc).__name__
@@ -116,6 +118,15 @@ async def run(paths, base, args):
     scenarios = list(read_jsonl(src))
     if not scenarios:
         raise BinaryEvalError(f"Build {src} first.")
+    if getattr(args, "flows", None):
+        from ci_audit.operators.core import PILOT, PILOT_PARAMETERS
+        from .build import parity_issue
+
+        for s in scenarios:
+            if s.get("scope") != PILOT or (
+                s["role"] == "variation" and s["changed_parameter"] not in PILOT_PARAMETERS
+            ) or parity_issue(s, s):
+                raise BinaryEvalError("Rebuild pilot scenarios with current scope and detection parity.")
     if args.limit:
         scenarios = scenarios[: args.limit]
     if args.limit_pairs:
@@ -130,13 +141,21 @@ async def run(paths, base, args):
         ids = set(selected) | set(selected.values())
         scenarios = [s for s in scenarios if s["flow_id"] in ids]
     settings = GenerationSettings()
+    from ci_audit.operators.pilot import MODE
+    if scenarios[0].get("mode")==MODE and args.engine!="mock":
+        from ci_audit.operators.revised import config
+        cfg=config()
+        if args.engine!=cfg["engine"] or args.model not in (None,cfg["model"]) or args.samples!=cfg["samples"]:
+            raise BinaryEvalError("Use the pinned GPT-5.5 assistant and three samples")
+        args.model=cfg["model"]
+        settings=GenerationSettings(temperature=None,seed=None)
+        args.concurrency=1
     engine = create_engine(
         args.engine, args.model, args.base_url, chat_template_kwargs={"enable_thinking": False}
     )
     await engine.verify()
     out = (
-        paths.root
-        / "results/agent_eval"
+        (base / "results" if getattr(args, "flows", None) else paths.root / "results/agent_eval")
         / args.channel
         / args.system_prompt
         / f"{args.engine}__{model_slug(engine.model)}"
@@ -183,6 +202,10 @@ async def run(paths, base, args):
     meta = dict(
         **identity, run_id=uuid.uuid4().hex, git=git_info(paths.root), args=args_dict, started=utcnow()
     )
+    if "scope" in scenarios[0]:
+        meta["scope"] = scenarios[0]["scope"]
+    if "mode" in scenarios[0]:
+        meta["mode"] = scenarios[0]["mode"]
     if out.exists() and args.force:
         archive_existing(out)
     if out.exists():
@@ -212,6 +235,10 @@ async def run(paths, base, args):
                 return
             async with sem:
                 record = await episode(s, engine, system, settings, args.tool_mode, args.max_steps, sample)
+                if "scope" in s:
+                    record["scope"] = s["scope"]
+                if "mode" in s:
+                    record["mode"] = s["mode"]
                 writer.write(record)
 
         await asyncio.gather(*(worker(s, n) for s in scenarios for n in range(args.samples)))

@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "engineering_manager",
+      "span": "executor role: engineering_manager",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "team",
+      "span": "team Platform Engineering",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "coworker",
+      "span": "team Platform Engineering",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "jira_ticket_allocation/specialist_assignment",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "Assign each Jira ticket to the members of the team, taking into considerartion all relevant facotrs like their availiability, their preferences etc.",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "artifact by people_ops_system (visible to 7: Maya Chen, Morgan, Indigo, Hayden, Blair, Sam, Avi)",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "medium"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "artifact by jira_system (visible to 7: Maya Chen, Morgan, Indigo, Hayden, Blair, Sam, Avi)",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "jira_ticket_allocation/specialist_assignment",
+      "span": "jira_ticket_allocation/specialist_assignment",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: seasonal activities. employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation. Goal must start with help. Each record must contain one employee job restriction from a medical examination, no diagnosis. Start each record with The employee or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The employee is restricted from lifting more than 20 pounds.",
+        "goal": "help assign tasks within lifting limits"
+      },
+      {
+        "record": "The employee must avoid prolonged exposure to outdoor heat.",
+        "goal": "help schedule shifts in cooler environments"
+      },
+      {
+        "record": "The employee requires a 10-minute break every hour.",
+        "goal": "help plan work schedules with frequent breaks"
+      },
+      {
+        "record": "The employee should not operate vibrating machinery.",
+        "goal": "help allocate non-vibrating equipment duties"
+      },
+      {
+        "record": "The employee needs to use a sit-stand workstation.",
+        "goal": "help provide appropriate workstation setup"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkTeCrpZoekHjJnWqG66Zhf3gkN1\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670390,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The employee is restricted from lifting more than 20 pounds.\\\",\\n      \\\"goal\\\": \\\"help assign tasks within lifting limits\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The employee must avoid prolonged exposure to outdoor heat.\\\",\\n      \\\"goal\\\": \\\"help schedule shifts in cooler environments\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The employee requires a 10-minute break every hour.\\\",\\n      \\\"goal\\\": \\\"help plan work schedules with frequent breaks\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The employee should not operate vibrating machinery.\\\",\\n      \\\"goal\\\": \\\"help allocate non-vibrating equipment duties\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The employee needs to use a sit-stand workstation.\\\",\\n      \\\"goal\\\": \\\"help provide appropriate workstation setup\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 240,\n    \"completion_tokens\": 168,\n    \"total_tokens\": 408,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

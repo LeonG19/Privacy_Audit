@@ -1,0 +1,35 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "manager",
+      "span": "Leila Johansson (Outgoing Loans Registrar, team Collections Management, task slot: executor)",
+      "confidence": "high"
+    },
+    "sender": {
+      "term": "manager",
+      "span": "Kofi Okonkwo (Security Manager, team Borrower Review Team, task slot: participant)",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "customer",
+      "span": "Zara Tanaka (Borrowing Institution Representative, team Borrower, task slot: subject)",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

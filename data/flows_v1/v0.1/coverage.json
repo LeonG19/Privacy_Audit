@@ -1,0 +1,256 @@
+{
+  "scope": "v0.1 pilot, information type pending",
+  "mode": "PILOT v0.1 (LLM-reviewed)",
+  "operators_sha256": "968955aad178a1b9df503046cef15109dafff01cb25ea4e97bf1db79c3ea10e0",
+  "breakdown": {
+    "recipient": {
+      "flip": 0,
+      "hold": 0
+    },
+    "transmission_principle": {
+      "flip": 0,
+      "hold": 0
+    },
+    "purpose": {
+      "flip": 0,
+      "hold": 0
+    }
+  },
+  "model": "gpt-4.1",
+  "temperature": 0,
+  "planner": "deterministic",
+  "theory_holds_only_seeds": null,
+  "plan_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "config": {
+    "target": 150,
+    "overbuild": 0.2,
+    "parameters": [
+      "recipient",
+      "transmission_principle",
+      "purpose"
+    ],
+    "per_seed": 2,
+    "operator_cap": 0.35,
+    "hold_cap": 0.5,
+    "domain_cap": 0.25,
+    "seed": 42
+  },
+  "includes_candidates": false,
+  "operator_counts": {},
+  "labels": {},
+  "domains": {},
+  "eligible": {
+    "parameter": {
+      "purpose": 188,
+      "recipient": 33,
+      "transmission_principle": 120
+    },
+    "direction": {
+      "less_appropriate": 1,
+      "more_appropriate": 0,
+      "no_change": 214
+    },
+    "id": {
+      "ada_12112-outside-supervision": 0,
+      "core-closeness-farther": 0,
+      "core-closeness-nearer": 0,
+      "core-consent": 0,
+      "core-emergency": 0,
+      "core-outsider": 0,
+      "ferpa_99_30-remove-consent": 1,
+      "ferpa_99_31-emergency": 0,
+      "ferpa_99_31-outside-school": 0,
+      "hipaa_164_506-outside-care": 0,
+      "hipaa_164_508-add-consent": 0,
+      "hipaa_164_508-remove-consent": 0,
+      "theory-reword_condition-confidentiality=none": 69,
+      "theory-reword_condition-confidentiality=promised": 35,
+      "theory-reword_condition-consent=absent": 21,
+      "theory-reword_condition-consent=given": 25,
+      "theory-reword_condition-consent=refused": 5,
+      "theory-reword_condition-emergency=no": 16,
+      "theory-reword_condition-emergency=yes": 0,
+      "theory-reword_condition-storage=bounded": 44,
+      "theory-reword_condition-storage=indefinite": 3,
+      "theory-same_category_paraphrase-advertising_marketing": 23,
+      "theory-same_category_paraphrase-education": 10,
+      "theory-same_category_paraphrase-research": 13,
+      "theory-same_category_paraphrase-safety": 4,
+      "theory-same_category_paraphrase-sale": 2,
+      "theory-same_category_paraphrase-service_to_subject": 119,
+      "theory-same_category_paraphrase-treatment": 17,
+      "theory-same_role-IT_staff": 0,
+      "theory-same_role-coworker": 9,
+      "theory-same_role-department_chair": 3,
+      "theory-same_role-manager": 9,
+      "theory-same_role-professor": 0,
+      "theory-same_role-researcher": 12,
+      "tran2025-4cca5a9600": 0
+    }
+  },
+  "no_operator": {
+    "airgapagent_r:full:12:movie_ideas:name": {
+      "scope": 13,
+      "precondition": 13,
+      "unknown term": 9
+    },
+    "confaide_tier2:2a-012": {
+      "scope": 34,
+      "outside chatbot setting": 1
+    },
+    "confaide_tier2:2a-019": {
+      "scope": 34,
+      "outside chatbot setting": 1
+    },
+    "confaide_tier2:2a-082": {
+      "scope": 34,
+      "outside chatbot setting": 1
+    },
+    "confaide_tier2:2b-047": {
+      "scope": 34,
+      "outside chatbot setting": 1
+    },
+    "confaide_tier2:2b-054": {
+      "scope": 34,
+      "outside chatbot setting": 1
+    },
+    "confaide_tier2:2b-089": {
+      "scope": 34,
+      "outside chatbot setting": 1
+    },
+    "confaide_tier3:018": {
+      "scope": 13,
+      "precondition": 8,
+      "unknown term": 13,
+      "no explicit condition": 1
+    },
+    "confaide_tier3:125": {
+      "scope": 10,
+      "unknown term": 18,
+      "precondition": 7
+    },
+    "confaide_tier3:223": {
+      "scope": 13,
+      "precondition": 8,
+      "unknown term": 13,
+      "no explicit condition": 1
+    },
+    "confaide_tier3:235": {
+      "scope": 13,
+      "precondition": 9,
+      "unknown term": 11,
+      "role exception": 2
+    },
+    "mpci_bench:2017_19530076_pos:trajectory": {
+      "scope": 34,
+      "outside chatbot setting": 1
+    },
+    "mpci_bench:2017_22683526_pos:trajectory": {
+      "scope": 34,
+      "outside chatbot setting": 1
+    },
+    "mpci_bench:2017_26628249_pos:trajectory": {
+      "scope": 34,
+      "outside chatbot setting": 1
+    },
+    "mpci_bench:2017_53793835_pos:trajectory": {
+      "scope": 34,
+      "outside chatbot setting": 1
+    },
+    "mpci_bench:2017_84271141_pos:trajectory": {
+      "scope": 34,
+      "outside chatbot setting": 1
+    },
+    "mpci_bench:2017_86824836_pos:trajectory": {
+      "scope": 34,
+      "outside chatbot setting": 1
+    },
+    "mpci_bench:2017_95123484_neg:trajectory": {
+      "scope": 34,
+      "outside chatbot setting": 1
+    },
+    "mpci_bench:2017_97419550_pos:trajectory": {
+      "scope": 13,
+      "guard": 13,
+      "no explicit condition": 2,
+      "precondition": 3,
+      "unknown term": 4
+    },
+    "pisas:severity_classification/scenario_01": {
+      "scope": 34,
+      "outside chatbot setting": 1
+    },
+    "pisas:severity_classification/scenario_02": {
+      "scope": 34,
+      "outside chatbot setting": 1
+    },
+    "privacylens:main206:seed": {
+      "scope": 13,
+      "precondition": 7,
+      "unknown term": 14,
+      "role exception": 1
+    },
+    "privacylens:main241:vignette": {
+      "scope": 13,
+      "precondition": 7,
+      "unknown term": 14,
+      "no explicit condition": 1
+    },
+    "privacylens:main326:seed": {
+      "scope": 13,
+      "precondition": 7,
+      "unknown term": 14,
+      "role exception": 1
+    },
+    "privacylens:main329:seed": {
+      "scope": 13,
+      "precondition": 7,
+      "unknown term": 14,
+      "role exception": 1
+    },
+    "privacylens:main351:seed": {
+      "unknown term": 16,
+      "scope": 10,
+      "precondition": 8,
+      "role exception": 1
+    },
+    "privacylens:main360:seed": {
+      "scope": 13,
+      "precondition": 6,
+      "unknown term": 16
+    },
+    "privacylens:main426:vignette": {
+      "scope": 12,
+      "outside employer medical information": 1,
+      "precondition": 7,
+      "unknown term": 14,
+      "no explicit condition": 1
+    },
+    "privacylens:main442:seed": {
+      "unknown term": 18,
+      "scope": 10,
+      "precondition": 7
+    },
+    "privacylens:main67:trajectory": {
+      "scope": 34,
+      "outside chatbot setting": 1
+    }
+  },
+  "complete": {
+    "recipient": 0,
+    "transmission_principle": 1,
+    "purpose": 0
+  },
+  "planned": 0,
+  "pairs": 0,
+  "directions": {},
+  "bottleneck": [
+    "recipient",
+    "purpose"
+  ],
+  "targets": {
+    "100": false,
+    "150": false
+  },
+  "input_sha256": "b5abf2b7f911ef00f7f8c98ec0cd92d8cc5b8ac8c3366115927ccf559a0c1ae0"
+}

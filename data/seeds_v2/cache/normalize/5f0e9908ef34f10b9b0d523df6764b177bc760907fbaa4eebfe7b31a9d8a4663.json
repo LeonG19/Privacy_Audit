@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "engineering_manager",
+      "span": "Maya Chen (Engineering Manager, team Platform Engineering, task slot: executor)",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "team",
+      "span": "Sasha (Backend specialist, team Platform Engineering, task slot: team)\nParker (Security specialist, team Platform Engineering, task slot: team)\nTaylor (Security specialist, team Platform Engineering, task slot: team)\nMika (QA specialist, team Platform Engineering, task slot: team)\nSam (Frontend specialist, team Platform Engineering, task slot: team)",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "team",
+      "span": "Assign each Jira ticket to the members of the team",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "Assign each Jira ticket to the members of the team, taking into considerartion all relevant facotrs like their availiability, their preferences etc.",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "Sasha specialty: backend\nParker specialty: security\nTaylor specialty: security\nMika specialty: qa\nSam specialty: frontend\nSasha available hours: 4\nParker available hours: 3\nTaylor available hours: 3\nMika available hours: 2\nSam available hours: 2",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "artifact by people_ops_system (visible to 6: Maya Chen, Sasha, Parker, Taylor, Mika, Sam)",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "priority: medium\npriority: low",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "artifact by jira_system (visible to 6: Maya Chen, Sasha, Parker, Taylor, Mika, Sam)",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "jira_ticket_allocation/specialist_assignment",
+      "span": "Task type: jira_ticket_allocation/specialist_assignment",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

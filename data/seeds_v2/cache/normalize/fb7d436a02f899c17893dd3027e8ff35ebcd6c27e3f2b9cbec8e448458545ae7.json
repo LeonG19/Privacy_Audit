@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "operations_system",
+      "span": "artifact by operations_system",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "self",
+      "span": "Kwame Adebayo",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "flight_release_coordinator",
+      "span": "To: Andrei Petrov",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "Decide whether Kwame Adebayo’s proposed Part 107 operation is ready for release",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "education_record",
+      "span": "Certification is valid and the pilot completed recurrent training within the past year",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "artifact by operations_system (visible to 8: Andrei Petrov, Sanjay Dubois, Aisha Fischer, Mira Park, Ingrid Kowalski, Marcus Nakamura, Liam Reeves, Kwame Adebayo)",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "medium"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "artifact",
+      "confidence": "medium"
+    },
+    "condition_text": {
+      "term": "uas_flight_readiness",
+      "span": "Task type: uas_flight_readiness",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

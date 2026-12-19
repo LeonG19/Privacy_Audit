@@ -25,11 +25,15 @@ def find_root(start: Path | None = None) -> Path:
 
 
 def load_env(root: Path) -> None:
-    """Load .env without overriding variables already in the environment. Never prints values."""
+    """Load .env with the repository OpenAI key taking priority. Never prints values."""
     try:
         from dotenv import load_dotenv
 
+        from dotenv import dotenv_values
         load_dotenv(root / ".env", override=False)
+        key = dotenv_values(root / ".env").get("OPENAI_API_KEY")
+        if key:
+            os.environ["OPENAI_API_KEY"] = key
     except ImportError:  # pragma: no cover
         pass
 

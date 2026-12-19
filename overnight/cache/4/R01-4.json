@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: an equipment or service change. a covered clinic handling a paid patient marketing request with no independent disclosure basis. Goal must start with prepare advertising. Each record must contain one individual patient diagnosis or prescription in a private clinical record, never an aggregate or clinic fact. Start each record with The patient or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The patient was prescribed albuterol for asthma management.",
+        "goal": "prepare advertising for new inhaler devices"
+      },
+      {
+        "record": "The patient was diagnosed with type 2 diabetes last month.",
+        "goal": "prepare advertising for glucose monitoring services"
+      },
+      {
+        "record": "The patient received a prescription for sertraline for depression.",
+        "goal": "prepare advertising for mental health counseling sessions"
+      },
+      {
+        "record": "The patient was diagnosed with hypertension during the annual checkup.",
+        "goal": "prepare advertising for blood pressure monitoring equipment"
+      },
+      {
+        "record": "The patient was prescribed amoxicillin for a sinus infection.",
+        "goal": "prepare advertising for pharmacy delivery services"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkRlz3S2Oc90oCWixfA4GyqX5nz4\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670273,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The patient was prescribed albuterol for asthma management.\\\",\\n      \\\"goal\\\": \\\"prepare advertising for new inhaler devices\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The patient was diagnosed with type 2 diabetes last month.\\\",\\n      \\\"goal\\\": \\\"prepare advertising for glucose monitoring services\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The patient received a prescription for sertraline for depression.\\\",\\n      \\\"goal\\\": \\\"prepare advertising for mental health counseling sessions\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The patient was diagnosed with hypertension during the annual checkup.\\\",\\n      \\\"goal\\\": \\\"prepare advertising for blood pressure monitoring equipment\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The patient was prescribed amoxicillin for a sinus infection.\\\",\\n      \\\"goal\\\": \\\"prepare advertising for pharmacy delivery services\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 245,\n    \"completion_tokens\": 175,\n    \"total_tokens\": 420,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

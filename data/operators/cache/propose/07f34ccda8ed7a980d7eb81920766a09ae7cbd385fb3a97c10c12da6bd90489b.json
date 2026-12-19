@@ -1,0 +1,44 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "alhelali2026_cloud_consultation",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=absent",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "We find that consultation is the strongest predictor of acceptability across all contexts, while the absence of specified conditions consistently leads to low acceptability and higher conflict likelihood.",
+        "location": "Page 12",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 1000,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Consultation (consent) increases perceived appropriateness of sharing in collaborative cloud settings, consistent with Communication Privacy Management theory.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

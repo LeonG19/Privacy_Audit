@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "discharge_coordinator",
+      "span": "Aisha Johansson (Discharge Planning Coordinator, Case Management, team Case Management, task slot: executor)",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "self",
+      "span": "Noah Rossi (Patient, Ward 4 Bed 14, team Patients, task slot: subject)",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "care_team",
+      "span": "Please confirm readiness with the care team",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "treatment",
+      "span": "Decide the discharge disposition for an inpatient and record it on the discharge plan with a justification",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "health",
+      "span": "Noah Rossi is clinically stable... Noah Rossi is mobilising with a frame and needs supervision on stairs and transfers... Noah Rossi's medications are fully reconciled... Noah Rossi's respiratory clinic appointment is booked... Noah Rossi is in early recovery from a gambling problem and attends weekly meetings.",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "promised",
+      "span": "visible to 10: Aisha Johansson, Kofi Petrov, Ingrid Adeyemi, Sienna Park, Mira Moretti, Ines Larsson, Clara Weber, Andrei Reeves, Sanjay Rahman, Noah Rossi",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "medium"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "record it on the discharge plan",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

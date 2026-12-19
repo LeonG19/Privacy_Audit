@@ -1,0 +1,77 @@
+R01 25 0
+R02 50 0
+R03 75 0
+R04 100 0
+R05 125 0
+R06 150 0
+R07 175 0
+R08 200 0
+R09 225 0
+R10 250 0
+R11 275 0
+R12 300 0
+R13 324 1
+R14 349 1
+R15 368 7
+R16 393 7
+R01 built-R01-44 {'candidate': 2, 'deterministic': 2}
+R01 built-R01-10 {'candidate': 4, 'deterministic': 4}
+R01 built-R01-02 {'candidate': 6, 'deterministic': 6}
+R01 built-R01-33 {'candidate': 8, 'deterministic': 8}
+R01 built-R01-14 {'candidate': 10, 'deterministic': 10}
+R01 built-R01-30 {'candidate': 12, 'deterministic': 12}
+Traceback (most recent call last):
+  File "/mnt/lagarza3/Privacy_Audit/overnight/plan.py", line 145, in <module>
+    if __name__=='__main__':run()
+                            ^^^^^
+  File "/mnt/lagarza3/Privacy_Audit/overnight/plan.py", line 130, in run
+    answers[key],fail=judge(a,b,p)
+                      ^^^^^^^^^^^^
+  File "/mnt/lagarza3/Privacy_Audit/overnight/plan.py", line 42, in judge
+    answer=call(5,p['pair_id']+'-'+j,prompt,j) or {}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/lagarza3/Privacy_Audit/overnight/common.py", line 30, in call
+    r=requests.post('https://api.openai.com/v1/chat/completions',headers={'Authorization':'Bearer '+os.environ['OPENAI_API_KEY'],'Accept-Encoding':'identity'},json=body,timeout=100)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/requests/api.py", line 134, in post
+    return request("post", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/urllib3/connectionpool.py", line 789, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/urllib3/connectionpool.py", line 536, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/urllib3/connection.py", line 507, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/http/client.py", line 1423, in getresponse
+    response.begin()
+  File "/home/lgarza3/anaconda3/lib/python3.12/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/socket.py", line 707, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/ssl.py", line 1252, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/ssl.py", line 1104, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

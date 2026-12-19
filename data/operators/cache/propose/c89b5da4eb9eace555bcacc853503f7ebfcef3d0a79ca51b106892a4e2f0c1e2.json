@@ -1,0 +1,50 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "shvartzshnaider2016-edu-parent-consent",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=absent",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {
+          "sender": "professor",
+          "recipient": "parents",
+          "subject": "student",
+          "information_type": "education_record"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Education"
+        ],
+        "exceptions": [],
+        "source_id": "shvartzshnaider2016",
+        "quote": "suppose that the majority of the survey participants gave a positive answer to the following survey question in the classroom context: “Is it acceptable for ha professori to share ha student’si hgradei with hthe student’s parenti hif the student gave her permissioni”. The corresponding approved rule can then be expressed by the following conjunction: ... Permission(subj , attr , sndr , recp)",
+        "location": "Page 5",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 960,
+          "p": 0.68,
+          "significant": true
+        },
+        "rationale": "CI theory holds that explicit subject consent increases appropriateness of sharing sensitive information.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1,
+        "quote_verified": true
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

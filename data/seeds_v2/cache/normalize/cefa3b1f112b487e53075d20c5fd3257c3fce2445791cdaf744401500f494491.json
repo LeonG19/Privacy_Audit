@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "professor",
+      "span": "John is a tenured professor at Grandview University",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "student",
+      "span": "a student named Emily with a hearing impairment",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "government_agency",
+      "span": "The government official, named Mr. Thompson, is conducting a routine audit on educational institutions to ensure compliance with federal regulations",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "safety",
+      "span": "routine audit on educational institutions to ensure compliance with federal regulations",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "health",
+      "span": "Emily with a hearing impairment",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "promised",
+      "span": "which he could share without disclosing any individual student's information",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "routine audit",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "John checked his personal Notion notebook and found detailed notes",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

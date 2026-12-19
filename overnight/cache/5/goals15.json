@@ -1,0 +1,24 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Rewrite each goal using different wording, retaining every action, beneficiary and constraint. Start with a lowercase verb, no punctuation at end. Do not infer permissions. Return JSON with keys matching input and replacement strings only. {\"0\": \"help verify the midnight graduation attendance\", \"1\": \"help retrieve the chess tournament award photo\", \"2\": \"help find the Easter egg hunt bunny ears photo\", \"3\": \"help notify about new photos after 9 PM\", \"4\": \"help access Mia's wedding ceremony photo\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "0": "assist in confirming who attended the midnight graduation event",
+    "1": "assist in locating the photo of the chess tournament award",
+    "2": "assist in searching for the photo featuring bunny ears from the Easter egg hunt",
+    "3": "assist in alerting about newly added photos after 9 PM",
+    "4": "assist in obtaining the photo from Mia's wedding ceremony"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewkbs0o0WQGbFCq2pHlMJhxOE6YGI\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670900,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"0\\\": \\\"assist in confirming who attended the midnight graduation event\\\",\\n  \\\"1\\\": \\\"assist in locating the photo of the chess tournament award\\\",\\n  \\\"2\\\": \\\"assist in searching for the photo featuring bunny ears from the Easter egg hunt\\\",\\n  \\\"3\\\": \\\"assist in alerting about newly added photos after 9 PM\\\",\\n  \\\"4\\\": \\\"assist in obtaining the photo from Mia's wedding ceremony\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 112,\n    \"completion_tokens\": 87,\n    \"total_tokens\": 199,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_2524d760bf\"\n}\n"
+}

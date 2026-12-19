@@ -1,0 +1,41 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "apthorpe2018.transmission_principle.storage_bounded_vs_indefinite",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "storage=indefinite",
+          "to": "storage=bounded"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "apthorpe2018",
+        "quote": "The transmission principles would then vary to reflect different implementation options, such as “if the information is automatically deleted within 24 hours,” “if the information can be manually deleted by an adult user through a web interface,” etc.",
+        "location": "Page 13",
+        "evidence_type": "rating_study",
+        "statistic": null,
+        "rationale": "Limiting storage duration (bounded storage) is perceived as more acceptable than indefinite storage, consistent with CI's emphasis on transmission principles.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1,
+        "quote_verified": true
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

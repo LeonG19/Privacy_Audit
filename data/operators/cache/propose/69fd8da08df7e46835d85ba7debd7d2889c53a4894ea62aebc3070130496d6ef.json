@@ -1,0 +1,45 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "alhelali2026_cloud_consultation",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consultation=absent",
+          "to": "consultation=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "we ran a vignette-based survey with 1,000 cloud users ... we quantify the differential impact of specific contextual factors on acceptability, revealing that consultation is the strongest predictor across all actions",
+        "location": "Page 2",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 1000,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Consultation before action increases perceived appropriateness, consistent with CI's emphasis on negotiated boundaries.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1,
+        "adjudicator": ""
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

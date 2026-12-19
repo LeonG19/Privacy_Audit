@@ -1,0 +1,44 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "tran2025-pilot-attentioncheck",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "none",
+          "to": "attention_check=present"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "In the second pilot, we added an attention check requiring that participants spend at least five seconds on each vignette. Surprisingly, this notably increased the amount of time needed by participants to complete the survey, and lowered participants’ approval of the survey. In the remaining pilots, we validated that removing this new attention check restored participant approval of the survey (as measured using CloudResearch Connect’s survey of our respondents)",
+        "location": "Page 13",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 25,
+          "p": null,
+          "significant": false
+        },
+        "rationale": "Adding an attention check (transmission principle) reduced participant approval, indicating less appropriateness for sharing under this condition.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

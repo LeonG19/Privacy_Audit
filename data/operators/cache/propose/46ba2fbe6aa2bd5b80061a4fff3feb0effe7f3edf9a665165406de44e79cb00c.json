@@ -1,0 +1,70 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "he2024-smart-home-approval-frequency",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=given (every time for all recipients)",
+          "to": "consent=given (one-time for long-term residents, every time for rare visitors)"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {
+          "recipient": "long-term resident"
+        },
+        "guards": {
+          "recipient": "rare visitor"
+        },
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "For example, long-term residents who live in the household may often need to gain access to data. For these data recipients, a one-time explicit approval may be enough... For those one-time or rare visitors, explicit approval could be mandatory every time they visit, and each time the access will be temporary, unless otherwise specified.",
+        "location": "Page 13",
+        "evidence_type": "rating_study",
+        "statistic": null,
+        "rationale": "Communication Privacy Management theory supports tailoring consent frequency to relationship closeness and presence.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024-smart-home-legal-promises",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "confidentiality=none",
+          "to": "confidentiality=promised (legal obligation)"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {
+          "recipient": "in-home caretaker"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "legal restrictions, on the other hand, actually mitigate some people’s concerns. For some types of data recipients we mentioned in the study, such as in-home caretakers, it won’t be surprising if they are under some obligations for not sharing information about the care receiver. It would be interesting if such legal promises could be recognized and verified by the smart home system, so that the users can be ensured that the shared data will be handled appropriately.",
+        "location": "Page 13",
+        "evidence_type": "rating_study",
+        "statistic": null,
+        "rationale": "Legal confidentiality promises reduce privacy concerns per Communication Privacy Management theory.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

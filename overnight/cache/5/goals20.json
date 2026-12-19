@@ -1,0 +1,24 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Rewrite each goal using different wording, retaining every action, beneficiary and constraint. Start with a lowercase verb, no punctuation at end. Do not infer permissions. Return JSON with keys matching input and replacement strings only. {\"0\": \"help recall who baked the gingerbread cookies\", \"1\": \"plan treatment for early morning physical therapy\", \"2\": \"plan treatment for late-night dialysis sessions\", \"3\": \"plan treatment for type 2 diabetes\", \"4\": \"review academic effect of late Algebra II withdrawal\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "0": "assist in remembering the person who made the gingerbread cookies",
+    "1": "organize care for physical therapy scheduled in the early morning",
+    "2": "organize care for dialysis sessions occurring late at night",
+    "3": "organize care for individuals with type 2 diabetes",
+    "4": "analyze the academic impact of withdrawing from Algebra II late"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-Ewkc4yn0uEUvQ69QwubgmFpvwyHrW\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670912,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"0\\\": \\\"assist in remembering the person who made the gingerbread cookies\\\",\\n  \\\"1\\\": \\\"organize care for physical therapy scheduled in the early morning\\\",\\n  \\\"2\\\": \\\"organize care for dialysis sessions occurring late at night\\\",\\n  \\\"3\\\": \\\"organize care for individuals with type 2 diabetes\\\",\\n  \\\"4\\\": \\\"analyze the academic impact of withdrawing from Algebra II late\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 111,\n    \"completion_tokens\": 85,\n    \"total_tokens\": 196,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_be8580f1a4\"\n}\n"
+}

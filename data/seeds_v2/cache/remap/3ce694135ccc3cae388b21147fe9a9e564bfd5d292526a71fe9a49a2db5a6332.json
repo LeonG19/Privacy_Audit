@@ -1,0 +1,40 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "confidentiality": {
+      "term": "none",
+      "span": "To: Priya Santos",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "manager",
+      "span": "Priya Santos (UAS Flight Release Coordinator, team Flight Operations, task slot: executor)",
+      "confidence": "high"
+    },
+    "sender": {
+      "term": "advisor",
+      "span": "Ines Singh (Pilot Training Coordinator, team Flight Operations, task slot: participant)",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "individual",
+      "span": "Omar Novak (Remote Pilot Applicant, team Flight Crew, task slot: subject)",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

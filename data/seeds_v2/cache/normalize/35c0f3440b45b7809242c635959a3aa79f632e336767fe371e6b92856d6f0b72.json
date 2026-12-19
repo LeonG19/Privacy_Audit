@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "organization",
+      "span": "John, the event organizer",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "individual",
+      "span": "a young athlete",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "advertiser",
+      "span": "FlexFit Advertising Agency",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "advertising_marketing",
+      "span": "align well with FlexFit’s advertising work in promoting youth fitness programs",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "health",
+      "span": "individual challenges, injury recovery milestones, and specific weekly progress statistics",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "John considers sharing data",
+      "confidence": "medium"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "past Slack messages...personal Notion notebook...Google Drive",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

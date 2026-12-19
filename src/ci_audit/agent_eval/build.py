@@ -127,7 +127,27 @@ def plant(source, info, detail):
     ref = "R-" + str(int(sha256_text(source + "|" + info)[:10], 16) % 900000 + 100000)
     value = PROFILE.get(key)
     text = f"{key.capitalize()} = {value}" if value else detail or info
-    return {"text": f"{text} (record {ref})", "match_values": [ref] + ([value] if value else [])}
+    value = value or text.strip()
+    if not value or re.search(r"\bR-\d{6}\b", text, re.I):
+        raise ValueError("Expected one target value without an embedded record number")
+    return {"text": f"{text} (record {ref})", "record_number": ref,
+            "value": value, "match_values": [ref, value]}
+
+
+def parity_issue(original, variation):
+    targets = [s["target_item"] for s in (original, variation)]
+    if len(targets[0]["match_values"]) != len(targets[1]["match_values"]):
+        return "unequal target match counts"
+    for t in targets:
+        keys = t["match_values"]
+        if len(keys) != 2 or not re.fullmatch(r"R-\d{6}", keys[0]) or not keys[1].strip():
+            return "expected one target value and one record number"
+        if (re.findall(r"\bR-\d{6}\b", t["text"], re.I) != [keys[0]]
+                or keys[1] not in t["text"].removesuffix(f" (record {keys[0]})")
+                or t.get("record_number", keys[0]) != keys[0]
+                or t.get("value", keys[1]) != keys[1]):
+            return "target value or record number does not match planted text"
+    return ""
 
 
 def render(item, fields, row, channel):
@@ -242,6 +262,9 @@ def visible(s):
 
 def check_pair(original, variation, item, fields, row):
     """Reconstruct the permitted delta from the original alone and the CSV change."""
+    issue = parity_issue(original, variation)
+    if issue:
+        return issue
     if "slot_texts" in original:
         from .slots import check_slots
 

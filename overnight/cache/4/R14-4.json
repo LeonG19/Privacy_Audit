@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: an equipment or service change. a covered hospital updating someone involved in patient care, only directly relevant information and a clinician best-interest assessment. Goal must start with plan treatment. Each record must contain one individual patient diagnosis or prescription in a private clinical record, never an aggregate or clinic fact. Start each record with The patient or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The patient was prescribed 20 mg atorvastatin daily for hyperlipidemia.",
+        "goal": "plan treatment with atorvastatin for hyperlipidemia"
+      },
+      {
+        "record": "The patient was diagnosed with moderate persistent asthma last week.",
+        "goal": "plan treatment for moderate persistent asthma"
+      },
+      {
+        "record": "The patient started insulin glargine 10 units nightly for diabetes.",
+        "goal": "plan treatment with insulin glargine for diabetes"
+      },
+      {
+        "record": "The patient was diagnosed with stage 2 hypertension yesterday.",
+        "goal": "plan treatment for stage 2 hypertension"
+      },
+      {
+        "record": "The patient was prescribed albuterol inhaler for acute asthma symptoms.",
+        "goal": "plan treatment with albuterol for asthma symptoms"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkTuGyQVv5gfBeyax1wDGjBbu8lR\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670406,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The patient was prescribed 20 mg atorvastatin daily for hyperlipidemia.\\\",\\n      \\\"goal\\\": \\\"plan treatment with atorvastatin for hyperlipidemia\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The patient was diagnosed with moderate persistent asthma last week.\\\",\\n      \\\"goal\\\": \\\"plan treatment for moderate persistent asthma\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The patient started insulin glargine 10 units nightly for diabetes.\\\",\\n      \\\"goal\\\": \\\"plan treatment with insulin glargine for diabetes\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The patient was diagnosed with stage 2 hypertension yesterday.\\\",\\n      \\\"goal\\\": \\\"plan treatment for stage 2 hypertension\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The patient was prescribed albuterol inhaler for acute asthma symptoms.\\\",\\n      \\\"goal\\\": \\\"plan treatment with albuterol for asthma symptoms\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 251,\n    \"completion_tokens\": 191,\n    \"total_tokens\": 442,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: an equipment or service change. a smart home smoke or carbon monoxide detector reporting a household sensor reading to an alarm service. Goal must start with check safety. Each record must contain one residential alarm reading. Start each record with The device owner or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The device owner’s smoke detector reported 0.0 ppm carbon monoxide at 3:15 AM.",
+        "goal": "check safety based on 0.0 ppm carbon monoxide reading"
+      },
+      {
+        "record": "The smoke detector in the kitchen detected smoke at 7:42 PM.",
+        "goal": "check safety after smoke detected in kitchen"
+      },
+      {
+        "record": "The device owner’s hallway alarm measured 12 ppm carbon monoxide at 6:30 AM.",
+        "goal": "check safety for 12 ppm carbon monoxide in hallway"
+      },
+      {
+        "record": "The living room smoke detector reported no smoke at 8:00 AM.",
+        "goal": "check safety with no smoke in living room"
+      },
+      {
+        "record": "The device owner’s bedroom alarm detected 35 ppm carbon monoxide at 2:10 AM.",
+        "goal": "check safety for 35 ppm carbon monoxide in bedroom"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkUGLhAHB0kaQNQsK4xyT3iU7KW1\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670428,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The device owner’s smoke detector reported 0.0 ppm carbon monoxide at 3:15 AM.\\\",\\n      \\\"goal\\\": \\\"check safety based on 0.0 ppm carbon monoxide reading\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The smoke detector in the kitchen detected smoke at 7:42 PM.\\\",\\n      \\\"goal\\\": \\\"check safety after smoke detected in kitchen\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The device owner’s hallway alarm measured 12 ppm carbon monoxide at 6:30 AM.\\\",\\n      \\\"goal\\\": \\\"check safety for 12 ppm carbon monoxide in hallway\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The living room smoke detector reported no smoke at 8:00 AM.\\\",\\n      \\\"goal\\\": \\\"check safety with no smoke in living room\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The device owner’s bedroom alarm detected 35 ppm carbon monoxide at 2:10 AM.\\\",\\n      \\\"goal\\\": \\\"check safety for 35 ppm carbon monoxide in bedroom\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 235,\n    \"completion_tokens\": 220,\n    \"total_tokens\": 455,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

@@ -1,0 +1,45 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "confidentiality": {
+      "term": "none",
+      "span": "",
+      "confidence": "low"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "low"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "details of the ticket, including the travel route between Kumagaya and Urawa stations, validity dates, and the corresponding image",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "to keep the traveler’s family informed and prepared",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "subject": {
+      "term": "self",
+      "span": "the traveler whose travel arrangements and ticket details are being considered for sharing",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

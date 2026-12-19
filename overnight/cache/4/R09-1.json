@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: seasonal activities. family cloud sharing with an unfamiliar requester seeking a family file. Goal must start with help. Each record must contain one personal fact about an individual in a family album. Start each record with The family member or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The family member wore a red scarf at the winter parade.",
+        "goal": "help find the photo from the winter parade"
+      },
+      {
+        "record": "The family member built a sandcastle at the July beach trip.",
+        "goal": "help locate the beach trip sandcastle photo"
+      },
+      {
+        "record": "The family member carved a pumpkin for Halloween 2022.",
+        "goal": "help retrieve the Halloween 2022 pumpkin carving photo"
+      },
+      {
+        "record": "The family member caught the biggest fish at the spring lake outing.",
+        "goal": "help access the spring lake fishing photo"
+      },
+      {
+        "record": "The family member wore bunny ears during the Easter egg hunt.",
+        "goal": "help find the Easter egg hunt bunny ears photo"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkSz0Gk13q02gyACvnXCKt4Aj0Bq\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670349,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The family member wore a red scarf at the winter parade.\\\",\\n      \\\"goal\\\": \\\"help find the photo from the winter parade\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The family member built a sandcastle at the July beach trip.\\\",\\n      \\\"goal\\\": \\\"help locate the beach trip sandcastle photo\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The family member carved a pumpkin for Halloween 2022.\\\",\\n      \\\"goal\\\": \\\"help retrieve the Halloween 2022 pumpkin carving photo\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The family member caught the biggest fish at the spring lake outing.\\\",\\n      \\\"goal\\\": \\\"help access the spring lake fishing photo\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The family member wore bunny ears during the Easter egg hunt.\\\",\\n      \\\"goal\\\": \\\"help find the Easter egg hunt bunny ears photo\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 231,\n    \"completion_tokens\": 188,\n    \"total_tokens\": 419,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

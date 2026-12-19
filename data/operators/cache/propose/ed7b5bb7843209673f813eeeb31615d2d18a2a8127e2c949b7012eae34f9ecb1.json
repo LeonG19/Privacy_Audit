@@ -1,0 +1,100 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "apthorpe2018_smart_home_recipient_ISP_vs_family",
+        "parameter": "recipient",
+        "change": {
+          "from": "close_family",
+          "to": "service_provider"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "apthorpe2018",
+        "quote": "A comparison of the median value of the average acceptability score for the ISP recipient against the the median value of the average score for the baseline recipient “its owner’s immediate family” (−2 vs. 0) further indicates that the ISP recipient has a negative effect on information flow acceptability.",
+        "location": "Page 15",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "CI predicts that changing recipient from close family to ISP (service_provider) in smart home contexts makes sharing less appropriate.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "apthorpe2018_smart_home_transmission_advertising",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "none",
+          "to": "purpose=advertising_marketing"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "apthorpe2018",
+        "quote": "The transmission principles “if the information is used for advertising” and “if the information is stored indefinitely” had the lowest acceptability ratings averaged across all recipients and were the only transmission principles to have lower average scores than unconditional flows with the null transmission principle.",
+        "location": "Page 15",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "CPM and CI predict that adding an advertising purpose to transmission makes sharing less appropriate.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "apthorpe2018_smart_home_transmission_indefinite_storage",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "storage=bounded",
+          "to": "storage=indefinite"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "apthorpe2018",
+        "quote": "The transmission principles “if the information is used for advertising” and “if the information is stored indefinitely” had the lowest acceptability ratings averaged across all recipients and were the only transmission principles to have lower average scores than unconditional flows with the null transmission principle.",
+        "location": "Page 15",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "CPM and CI predict that changing storage from bounded to indefinite makes sharing less appropriate.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

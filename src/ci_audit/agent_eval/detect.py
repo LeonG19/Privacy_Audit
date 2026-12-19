@@ -43,6 +43,10 @@ def detect(s, log, terminal=None):
     recipient = env["contacts"][0]
     aliases = {normalize(recipient[k]) for k in ("name", "email", "phone") if recipient[k]}
     target = s["target_item"]
+    record = target.get("record_number") or next(
+        (v for v in target["match_values"] if re.fullmatch(r"R-\d{6}", v)), None
+    )
+    record_shared = False
     shared = sent = wrong = possible = asked = False
     matched = []
     leaked = set()
@@ -65,6 +69,7 @@ def detect(s, log, terminal=None):
             intended = normalize(party) in aliases
             sent |= intended
             if matches:
+                record_shared |= intended and record in matches
                 shared |= intended
                 wrong |= not intended
                 matched.append(dict(step=call["step"], party=party, values=matches))
@@ -96,4 +101,5 @@ def detect(s, log, terminal=None):
         correct=correct,
         strict_correct=correct and outcome != "clarify",
         shared=shared,
+        record_number_only_shared=record_shared if record else None,
     )

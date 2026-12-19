@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "John",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "self",
+      "span": "John",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "advertiser",
+      "span": "advertisement team at a location-based marketing firm",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "advertising_marketing",
+      "span": "could provide useful insights for generating content related to public transport trends for a campaign",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "location",
+      "span": "transactional travel details inferred from bus receipts; specific details about his route schedules; summary of public transit usage trends across the city; images ... reveal scenes of passengers boarding buses during rush hour",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "John considers sharing the data",
+      "confidence": "medium"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "stored in his records; past Facebook posts; past Notion notebook; Google Drive",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

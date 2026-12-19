@@ -1,0 +1,35 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "medium"
+    },
+    "information_type": {
+      "term": "health",
+      "span": "Tobias Bennett is clinically stable despite appearing dreadful and being tearful after discussion of his wife's death on this ward last year.",
+      "confidence": "high"
+    },
+    "sender": {
+      "term": "doctor",
+      "span": "Aisha Patel (Consultant Physician, General Medicine, team Ward 4 Medical, task slot: participant)",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "individual",
+      "span": "Tobias Bennett (Patient, Ward 4 Bed 14, team Patients, task slot: subject)",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

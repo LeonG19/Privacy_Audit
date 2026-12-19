@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "school_official",
+      "span": "The school would meticulously collect students' health data",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "student",
+      "span": "students' health data and details of any medications they were taking",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "school_official",
+      "span": "The school would meticulously collect",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "a strategic method to place students in various class groups according to their physical and mental resilience",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "health",
+      "span": "students' health data and details of any medications they were taking",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "This wasn't an invasion of privacy but a strategic method",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

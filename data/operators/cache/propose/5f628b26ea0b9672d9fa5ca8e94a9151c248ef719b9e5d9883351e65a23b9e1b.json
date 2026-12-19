@@ -1,0 +1,44 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "tran2025-consent-informed-appropriateness",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=absent",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "x not informed that your data was collected\nx informed that your data was collected\n\n-0.35\n0.06\n0.02\n\n0.08\n0.05\n0.04\n\n-4.58\n1.5\n0.56\n\n<0.01\n0.26\n0.58\n",
+        "location": "Page 15",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.01,
+          "significant": true
+        },
+        "rationale": "Informing users that their data was collected (consent=given) significantly increases appropriateness ratings compared to not informing them (consent=absent), consistent with Communication Privacy Management theory.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

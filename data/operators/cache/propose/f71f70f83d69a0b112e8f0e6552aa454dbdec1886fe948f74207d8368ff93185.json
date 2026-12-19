@@ -1,0 +1,128 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "he2024_smart_home_recipient_domestic_worker_vs_neighbor",
+        "parameter": "recipient",
+        "change": {
+          "from": "neighbor",
+          "to": "handyperson"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "participants’ data-sharing attitudes towards handyperson, babysitters, and guests are significantly different from those towards neighbors, while such significant differences are not observed among other incidental users (i.e., non-long-term residents), such as local law enforcement, insurance agency representatives, and landlords... participants are generally more comfortable sharing data with domestic workers, such as handypersons and babysitters, than other types of incidental users.",
+        "location": "Page 7",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "People are more comfortable sharing smart home data with domestic workers (e.g., handypersons) than with neighbors, likely due to the hired, trusted relationship.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024_smart_home_information_type_video_vs_utility",
+        "parameter": "information_type",
+        "change": {
+          "from": "video",
+          "to": "utility"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "people are most comfortable sharing utility data (e.g., electricity and heat) and usage history data (e.g., what time the device is on or off), with a mean comfort score of 0.645 and 0.099, respectively. It is also unsurprising that participants are generally uncomfortable sharing video (𝑚𝑒𝑎𝑛 = −0.918) and audio data (𝑚𝑒𝑎𝑛 = −0.724).",
+        "location": "Page 7",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Utility data is seen as less sensitive and more appropriate to share than video data in smart home contexts.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024_smart_home_information_type_audio_vs_utility",
+        "parameter": "information_type",
+        "change": {
+          "from": "audio",
+          "to": "utility"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "people are most comfortable sharing utility data (e.g., electricity and heat) and usage history data (e.g., what time the device is on or off), with a mean comfort score of 0.645 and 0.099, respectively. It is also unsurprising that participants are generally uncomfortable sharing video (𝑚𝑒𝑎𝑛 = −0.918) and audio data (𝑚𝑒𝑎𝑛 = −0.724).",
+        "location": "Page 7",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Audio data is considered more sensitive than utility data, making sharing utility data more appropriate.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024_smart_home_information_type_usage_history_vs_utility",
+        "parameter": "information_type",
+        "change": {
+          "from": "usage_history",
+          "to": "utility"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "people are most comfortable sharing utility data (e.g., electricity and heat) and usage history data (e.g., what time the device is on or off), with a mean comfort score of 0.645 and 0.099, respectively.",
+        "location": "Page 7",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Utility data is the least sensitive and most appropriate to share among smart home data types.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

@@ -41,6 +41,8 @@ def register(sub):
     r.add_argument("--tool-call-parser", help="Record the parser used at server launch")
     for name, default in [("limit", None), ("samples", 1), ("max-steps", 15), ("concurrency", 4)]:
         r.add_argument("--" + name, type=int, default=default)
+    for parser in (b, r, s):
+        parser.add_argument("--flows", type=Path, help="Unified operator flows.jsonl")
     s.add_argument("runs", type=Path, nargs="*")
     s.add_argument("--compare", action="store_true")
 
@@ -48,6 +50,14 @@ def register(sub):
 def dispatch(args, paths):
     base = paths.processed / "agent_scenarios"
     results = paths.root / "results/agent_eval"
+    if getattr(args, "flows", None):
+        args.flows = (paths.root / args.flows).resolve()
+        base = args.flows.parent / "agent"
+        results = base / "results"
+        if args.stage == "build-scenarios":
+            from ci_audit.operators.flows import build_flows
+            build_flows(args.flows, args.channel)
+            return 0
     if args.stage == "extract-tuples":
         asyncio.run(extract(base, args))
     elif args.stage in ("compose", "build-scenarios"):
@@ -76,6 +86,8 @@ def dispatch(args, paths):
             raise BinaryEvalError("No agent runs found.")
         reports = [score(p, base, paths.root) for p in runs]
         table = main_table(reports)
+        if reports[0].get("scope"):
+            table = reports[0]["scope"] + "\n\n" + table
         print(table)
         if args.stage == "score" and args.compare:
             write_json_atomic(results / "comparison.json", reports)

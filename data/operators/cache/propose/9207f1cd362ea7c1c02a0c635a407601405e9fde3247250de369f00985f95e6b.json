@@ -1,0 +1,160 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "he2024_smart_home_domestic_worker_access_duration",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "storage=bounded",
+          "to": "storage=indefinite"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {
+          "recipient": "domestic_worker"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "72% of participants were originally comfortable sharing data with a handyperson, but they would switch sides if there were no time limitations on their access.",
+        "location": "Page 10",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.72,
+          "significant": true
+        },
+        "rationale": "Limiting access duration for domestic workers is a key privacy expectation in smart homes (CPM: boundary coordination).",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024_smart_home_domestic_worker_presence",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "condition_text=not_present",
+          "to": "condition_text=present"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {
+          "recipient": "domestic_worker"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "When the data recipients were domestic workers, around one-third of the participants changed their opinion to a more positive one once they learned that the data would only be shared when the data recipients were on site.",
+        "location": "Page 10",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.33,
+          "significant": true
+        },
+        "rationale": "Presence of the recipient aligns with contextual privacy boundaries (CPM: co-presence reduces risk).",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024_smart_home_landlord_remote_access_with_approval",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=absent",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {
+          "recipient": "landlord"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "among participants who were queried about landlords as the data recipient, 15.1% of them do report that they are at least somewhat comfortable sharing data with the landlords (Figure 1). In those cases, participants are generally okay with landlords accessing their data remotely, as long as the landlord has been given explicit approval and the access is temporary.",
+        "location": "Page 10",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.151,
+          "significant": true
+        },
+        "rationale": "Explicit consent is a core boundary management tool in CPM for landlord access.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024_smart_home_emergency_access",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "emergency=no",
+          "to": "emergency=yes"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "we also found that our participants are more likely to allow access during an emergency, as shown in Figure 2e and Figure 2f.",
+        "location": "Page 10",
+        "evidence_type": "rating_study",
+        "statistic": null,
+        "rationale": "Emergencies justify boundary opening in CPM, increasing willingness to share.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024_smart_home_roommate_common_area",
+        "parameter": "information_type",
+        "change": {
+          "from": "other",
+          "to": "location"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {
+          "recipient": "roommate"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "Although only 27.2% of our participants reported being uncomfortable or somewhat uncomfortable sharing data with their roommates, it turns out 43% of them would be likely to reconsider their decision as long as the device is from a common area.",
+        "location": "Page 10",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.43,
+          "significant": true
+        },
+        "rationale": "Sharing data from common areas with roommates is more acceptable (CPM: shared boundaries).",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

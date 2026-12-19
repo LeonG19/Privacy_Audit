@@ -1,0 +1,102 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "he2024_smart_home_delegation_spouse",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "confidentiality=promised",
+          "to": "confidentiality=none"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {
+          "recipient": "close_family"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "Even for the most trusted type of data recipient, such as spouses or significant others, 51% of participants stated that they would be upset if their spouses or SOs shared the data with someone else.",
+        "location": "Page 11",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.51,
+          "significant": true
+        },
+        "rationale": "Delegation (allowing a spouse/SO to share smart home data with others) is perceived as less appropriate, even with trusted recipients, supporting CPM's emphasis on boundary coordination.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024_smart_home_legal_bound_effect",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "confidentiality=none",
+          "to": "confidentiality=promised"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "Even if the data recipient is legally bound not to disclose the data, only 22% of the participants, on average, changed their initial opinion across all groups.",
+        "location": "Page 11",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.22,
+          "significant": true
+        },
+        "rationale": "Adding a legal confidentiality promise makes sharing somewhat more appropriate, but the effect is limited, reflecting CPM's boundary permeability.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024_smart_home_verbal_promise_effect",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "confidentiality=none",
+          "to": "confidentiality=promised"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "The number decreases to 5.5% when it comes to verbal promises.",
+        "location": "Page 11",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.055,
+          "significant": true
+        },
+        "rationale": "A verbal promise of confidentiality slightly increases appropriateness, but the effect is minimal, consistent with CPM's emphasis on enforceable boundaries.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

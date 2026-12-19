@@ -1,0 +1,44 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "tran2025_consent_appropriateness",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=absent",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "our findings indicate that only the Consent and Anonymity factors have a significant effect on the Appropriateness variable",
+        "location": "Page 7",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 9000,
+          "p": 0.01,
+          "significant": true
+        },
+        "rationale": "Consent is a core transmission principle in Communication Privacy Management theory, directly affecting perceived appropriateness.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

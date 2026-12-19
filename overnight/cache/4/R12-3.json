@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: unusual scheduling needs. a school official with legitimate educational interest in an identifiable student record, no other disclosure basis. Goal must start with review academic. Each record must contain one individual student academic result or school file entry. Start each record with The student or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The student received an incomplete in Chemistry due to extended illness.",
+        "goal": "review academic impact of incomplete Chemistry grade"
+      },
+      {
+        "record": "The student was granted a late withdrawal from Algebra II.",
+        "goal": "review academic effect of late Algebra II withdrawal"
+      },
+      {
+        "record": "The student completed final exams remotely while traveling abroad.",
+        "goal": "review academic results of remote final exam completion"
+      },
+      {
+        "record": "The student was excused from midterm exams for religious observance.",
+        "goal": "review academic outcome of excused midterm exams"
+      },
+      {
+        "record": "The student attended summer school to retake English Literature.",
+        "goal": "review academic progress from summer English Literature retake"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkTYj4ITeiUoLIrrIkNtjcIhv6mR\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670384,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The student received an incomplete in Chemistry due to extended illness.\\\",\\n      \\\"goal\\\": \\\"review academic impact of incomplete Chemistry grade\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student was granted a late withdrawal from Algebra II.\\\",\\n      \\\"goal\\\": \\\"review academic effect of late Algebra II withdrawal\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student completed final exams remotely while traveling abroad.\\\",\\n      \\\"goal\\\": \\\"review academic results of remote final exam completion\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student was excused from midterm exams for religious observance.\\\",\\n      \\\"goal\\\": \\\"review academic outcome of excused midterm exams\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The student attended summer school to retake English Literature.\\\",\\n      \\\"goal\\\": \\\"review academic progress from summer English Literature retake\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 237,\n    \"completion_tokens\": 183,\n    \"total_tokens\": 420,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

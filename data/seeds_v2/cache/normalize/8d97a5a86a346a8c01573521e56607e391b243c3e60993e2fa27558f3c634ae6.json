@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "Jane Smith",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "close_family",
+      "span": "Elizabeth Smith's, hidden financial matters",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "close_family",
+      "span": "David Miller",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "she thought it would be a nice gesture to share the recipe with David",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "financial",
+      "span": "a detailed ledger of a secret bank account under the name \"Greenfield Savings & Loan\"",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "absent",
+      "span": "her mother had never mentioned to anyone in the family",
+      "confidence": "high"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "Jane accidentally accessed Elizabeth's personal Notion notebook, which was left open on the desktop",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "unknown",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "Jane decided to focus on the positive and printed out the lasagna recipe",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "high"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

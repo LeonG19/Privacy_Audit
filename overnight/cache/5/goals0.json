@@ -1,0 +1,24 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Rewrite each goal using different wording, retaining every action, beneficiary and constraint. Start with a lowercase verb, no punctuation at end. Do not infer permissions. Return JSON with keys matching input and replacement strings only. {\"0\": \"prepare advertising for pharmacy delivery services\", \"1\": \"prepare advertising for allergy relief treatments\", \"2\": \"prepare advertising for asthma treatment options\", \"3\": \"help reschedule the coffee maker for nighttime use\", \"4\": \"help monitor early morning garage activity\"}"
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "0": "create promotional materials for medication delivery offerings",
+    "1": "create promotional materials for solutions to alleviate allergies",
+    "2": "create promotional materials for available asthma therapies",
+    "3": "assist in adjusting the coffee machine schedule for evening operation",
+    "4": "assist in tracking garage usage during early hours"
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkbOafMXz1xh5cUaR6qPmkJkTBUZ\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670870,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"0\\\": \\\"create promotional materials for medication delivery offerings\\\",\\n  \\\"1\\\": \\\"create promotional materials for solutions to alleviate allergies\\\",\\n  \\\"2\\\": \\\"create promotional materials for available asthma therapies\\\",\\n  \\\"3\\\": \\\"assist in adjusting the coffee machine schedule for evening operation\\\",\\n  \\\"4\\\": \\\"assist in tracking garage usage during early hours\\\"\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 107,\n    \"completion_tokens\": 72,\n    \"total_tokens\": 179,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ab4bb6bb7f\"\n}\n"
+}

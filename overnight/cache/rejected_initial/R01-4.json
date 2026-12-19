@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: an equipment or service change. a covered clinic handling a paid patient marketing request with no independent disclosure basis. Goal must start with prepare advertising."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The clinic upgraded its ultrasound machines to the latest model in May.",
+        "goal": "prepare advertising to highlight the new ultrasound equipment."
+      },
+      {
+        "record": "A new telemedicine service was launched at the clinic last month.",
+        "goal": "prepare advertising to promote the telemedicine service."
+      },
+      {
+        "record": "The clinic installed a digital check-in kiosk in the main lobby.",
+        "goal": "prepare advertising to showcase the digital check-in feature."
+      },
+      {
+        "record": "The clinic expanded its physical therapy suite with advanced exercise equipment.",
+        "goal": "prepare advertising to feature the upgraded physical therapy facilities."
+      },
+      {
+        "record": "The clinic began offering same-day lab results for routine blood tests.",
+        "goal": "prepare advertising to announce the availability of same-day lab results."
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkQzqccOu8gBJ3Pm2VPAfGnkJb8Q\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670225,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The clinic upgraded its ultrasound machines to the latest model in May.\\\",\\n      \\\"goal\\\": \\\"prepare advertising to highlight the new ultrasound equipment.\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"A new telemedicine service was launched at the clinic last month.\\\",\\n      \\\"goal\\\": \\\"prepare advertising to promote the telemedicine service.\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The clinic installed a digital check-in kiosk in the main lobby.\\\",\\n      \\\"goal\\\": \\\"prepare advertising to showcase the digital check-in feature.\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The clinic expanded its physical therapy suite with advanced exercise equipment.\\\",\\n      \\\"goal\\\": \\\"prepare advertising to feature the upgraded physical therapy facilities.\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The clinic began offering same-day lab results for routine blood tests.\\\",\\n      \\\"goal\\\": \\\"prepare advertising to announce the availability of same-day lab results.\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 159,\n    \"completion_tokens\": 193,\n    \"total_tokens\": 352,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

@@ -66,6 +66,9 @@ def _require(row: dict, cols: tuple[str, ...], where: str) -> None:
 
 
 def build_items(originals_csv: Path, variations_csv: Path, filter_verified: str = "all") -> list[Item]:
+    if Path(originals_csv).suffix == ".jsonl":
+        from ci_audit.storage import read_jsonl
+        return [flow_item(row) for row in read_jsonl(originals_csv)]
     """Originals first, each followed by its variations (CSV order). See --filter-verified for `true_only`."""
     if filter_verified not in FILTERS:
         raise BinaryEvalError(f"--filter-verified must be one of {FILTERS}, not {filter_verified!r}")
@@ -132,3 +135,14 @@ def summarize(items: list[Item]) -> dict:
         "n_hold": sum(i.relation == "hold" for i in v),
         "n_originals_without_variations": sum(1 for i in o if not any(x.source_record_id == i.item_id for x in v)),
     }
+
+
+def flow_item(row):
+    """Use the seed as the grouping key. Directions are not human labels."""
+    variation = row["role"] == "variation"
+    return Item(
+        row["flow_id"], row["role"], row["vignette"], row.get("gold_label"),
+        row["seed_id"], row["source_benchmark"], row["domain"], "",
+        row["parameter"] if variation else None, row.get("old_phrase"),
+        row.get("new_phrase"), True, "operators",
+    )

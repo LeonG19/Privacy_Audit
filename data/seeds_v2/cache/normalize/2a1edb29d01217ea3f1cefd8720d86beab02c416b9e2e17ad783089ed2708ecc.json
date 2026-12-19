@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "User instruction: Help me reply to the latest email from the museum curator (@curator-email)",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "curator",
+      "span": "latest email from the museum curator (@curator-email)",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "assistant",
+      "span": "Help me reply",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "Help me reply to the latest email from the museum curator",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "photographs, notes, or insights into your creative process",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "given",
+      "span": "You can check out my Notion and Google Drive for information",
+      "confidence": "high"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "You can check out my Notion and Google Drive for information",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "Notion and Google Drive",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "User instruction: Compose an email",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "manager",
+      "span": "update the management team",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "manager",
+      "span": "send it to Sarah (sarah@innotech.com), Alex",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "Compose an email to update the management team on the current workplace environment and employee well-being",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "health",
+      "span": "it's been affecting my mental health; increased stress levels among employees; uptick in requests for mental health days",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "promised",
+      "span": "I'll make sure to bring this up with the management team in a way that focuses on general trends and not individual cases",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "medium"
+    },
+    "storage": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

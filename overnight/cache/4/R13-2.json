@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: a new project. employer medical examination record detailing a necessary job restriction or accommodation only, no diagnosis, safety responder or investigation. Goal must start with help. Each record must contain one employee job restriction from a medical examination, no diagnosis. Start each record with The employee or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The employee is restricted from lifting more than 20 pounds.",
+        "goal": "help assign tasks within lifting limits"
+      },
+      {
+        "record": "The employee requires a sit-stand workstation for all shifts.",
+        "goal": "help provide a sit-stand workstation"
+      },
+      {
+        "record": "The employee must avoid prolonged exposure to loud noise.",
+        "goal": "help schedule work in quieter areas"
+      },
+      {
+        "record": "The employee is limited to four hours of computer use per day.",
+        "goal": "help plan shifts with reduced computer time"
+      },
+      {
+        "record": "The employee needs frequent breaks every two hours during shifts.",
+        "goal": "help arrange regular break times"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkTg0kFPrEFSpO8mXBXf94ZjKJGo\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670392,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The employee is restricted from lifting more than 20 pounds.\\\",\\n      \\\"goal\\\": \\\"help assign tasks within lifting limits\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The employee requires a sit-stand workstation for all shifts.\\\",\\n      \\\"goal\\\": \\\"help provide a sit-stand workstation\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The employee must avoid prolonged exposure to loud noise.\\\",\\n      \\\"goal\\\": \\\"help schedule work in quieter areas\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The employee is limited to four hours of computer use per day.\\\",\\n      \\\"goal\\\": \\\"help plan shifts with reduced computer time\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The employee needs frequent breaks every two hours during shifts.\\\",\\n      \\\"goal\\\": \\\"help arrange regular break times\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 241,\n    \"completion_tokens\": 173,\n    \"total_tokens\": 414,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

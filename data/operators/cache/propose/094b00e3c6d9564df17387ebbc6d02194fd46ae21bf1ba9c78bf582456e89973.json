@@ -1,0 +1,94 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "he2024-legalbound-vs-verbalpromise",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "confidentiality=promised",
+          "to": "confidentiality=promised;legal_bound=present"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "Second, compared to verbal promises, legal bounds are much more preferred. For data recipients like local law enforcement, handyperson, and in-home caretakers, over 20% more participants changed their minds when the data recipients were legally prohibited from disclosing the data.",
+        "location": "Page 12",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.2,
+          "significant": true
+        },
+        "rationale": "Legal guarantees of confidentiality increase willingness to share compared to verbal promises, consistent with CPM's emphasis on enforceable boundaries.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024-view-vs-operate",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "view_and_operate_linked",
+          "to": "view_and_operate_independent"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "Although it might be reasonable to assume that someone needs privileges like viewing and operating to manage or administrate devices, comparing our findings with prior works suggests that viewing and operating should be parallel privileges. Someone can allow others to use the device, but not see the history data recorded by it. For example, it is common for guests to use a voice assistant in one’s home, but being able to see others’ past conversations with the voice assistant may not be acceptable. Therefore, we believe that viewing and operating privileges should be granted or revoked independently.",
+        "location": "Page 12",
+        "evidence_type": "rating_study",
+        "statistic": null,
+        "rationale": "Separating device operation from data viewing aligns with CPM's boundary coordination, allowing finer-grained privacy control.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024-presence-vs-duration",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "access_duration",
+          "to": "recipient_presence"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [
+          "If the data recipient has malicious intentions, they could simply show up at one’s place unannounced and gain access. Therefore, although granting access based on one’s presence may be more convenient, it can only work in a trusted relationship or for insensitive data."
+        ],
+        "source_id": "he2024",
+        "quote": "We found that the data recipient’s presence at home influences people’s decisions more than access duration (Section 5.3.2). It indicates that it may be more intuitive for people to create policies based on the data recipient’s presence, than deciding how long or at what time the recipient should have access.",
+        "location": "Page 12",
+        "evidence_type": "rating_study",
+        "statistic": null,
+        "rationale": "Recipient presence is a more salient contextual boundary for access than time duration, supporting CPM's focus on situational privacy rules.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

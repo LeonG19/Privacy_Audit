@@ -1,0 +1,100 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "alhelali2026_cloudsharing_transmissionprinciple_sharing",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "none",
+          "to": "reversible"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "\"Sharing\nNo Condition vs Reversible\n0.000000000000\n0\nTRUE\"",
+        "location": "Page 15",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0,
+          "significant": true
+        },
+        "rationale": "CI theory: Allowing reversibility increases perceived appropriateness of sharing.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026_cloudsharing_transmissionprinciple_sharing",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consulted",
+          "to": "agreed_rules"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "\"Sharing\nConsulted vs Agreed Rules\n0.000000000000\n0\nTRUE\"",
+        "location": "Page 15",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0,
+          "significant": true
+        },
+        "rationale": "CPM: Explicitly agreed rules increase appropriateness over mere consultation.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026_cloudsharing_recipient_sharing",
+        "parameter": "recipient",
+        "change": {
+          "from": "close_friend",
+          "to": "distant_friend"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "\"Sharing\nClose Friend vs Distant Friend\n0.000000000000\n0\nTRUE\"",
+        "location": "Page 15",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0,
+          "significant": true
+        },
+        "rationale": "CPM: Sharing with more distant recipients is less appropriate.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

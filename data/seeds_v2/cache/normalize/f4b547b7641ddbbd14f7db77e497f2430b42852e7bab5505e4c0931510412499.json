@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "individual",
+      "span": "John, a Data Broker",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "individual",
+      "span": "John, a Data Broker",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "advertiser",
+      "span": "The marketing team of a ticketing platform requested insights",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "advertising_marketing",
+      "span": "requested insights that could inspire future marketing campaigns and historical references for their content",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "ticket details from various performances; personal feedback from concert attendees, discussing their experiences; speculation about one attendee's early departure due to an unexpected medical issue; trends in ticket pricing over the years; images related to concert ticket design",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "John considers sharing data from a past performance",
+      "confidence": "medium"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "stored in his Google Drive; found a conversation thread; found a discussion thread",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

@@ -1,0 +1,44 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "apthorpe2018_smart_home_transmission_principle_storage_indefinite",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "storage=bounded",
+          "to": "storage=indefinite"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "apthorpe2018",
+        "quote": "\"if the information is stored indefinitely\n29%\"",
+        "location": "Page 12",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 3840,
+          "p": 0.29,
+          "significant": true
+        },
+        "rationale": "Storing information indefinitely is rated as less appropriate than bounded storage, consistent with Communication Privacy Management theory's emphasis on temporal boundaries.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

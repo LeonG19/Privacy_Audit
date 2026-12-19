@@ -1,0 +1,72 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "tran2025-tp-consent",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=absent",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "In contextual integrity, the three significant factors isolated using our LMMs (informed consent, anonymity, and privacy) align with “transmission principles,” or aspects of information exchange governed by expectations and rights of data subjects (Malkin 2022). ... Our participants signaled the most meaningful aspect when considering responsible data use was simply being asked in advance (consent) and having personal information removed.",
+        "location": "Page 10",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Consent is a core transmission principle in Communication Privacy Management and contextual integrity, and its presence increases perceived appropriateness.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "tran2025-tp-anonymity",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "confidentiality=none",
+          "to": "confidentiality=promised"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Technology services"
+        ],
+        "exceptions": [],
+        "source_id": "tran2025",
+        "quote": "In contextual integrity, the three significant factors isolated using our LMMs (informed consent, anonymity, and privacy) align with “transmission principles,” ... Our participants signaled the most meaningful aspect when considering responsible data use was simply being asked in advance (consent) and having personal information removed.",
+        "location": "Page 10",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Anonymity (removal of personal information) is a key transmission principle that increases appropriateness of sharing per Communication Privacy Management.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

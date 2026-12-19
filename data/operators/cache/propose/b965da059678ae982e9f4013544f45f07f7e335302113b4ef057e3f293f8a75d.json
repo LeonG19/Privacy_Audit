@@ -1,0 +1,45 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "apthorpe2018.smart_home.purpose.service_to_subject_vs_unknown",
+        "parameter": "purpose",
+        "change": {
+          "from": "unknown",
+          "to": "service_to_subject"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "apthorpe2018",
+        "quote": "A 2013 study conducted by Pew Research Center ... found that Americans would opt to “share personal information or permit surveillance in return for getting something of perceived value” [48]. A section on “home activities, comfort and data capture” specifically explored users’ perceptions towards a smart thermostat that can “learn about your temperature zone and movements around the house and potentially save you on your energy bill. . .in return for sharing data about some of the basic activities that take place in your house.” Data analysis showed that 55% of participants found this behavior unacceptable for various reasons, while 27% deemed it acceptable.",
+        "location": "Page 18",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 461,
+          "p": 0.27,
+          "significant": true
+        },
+        "rationale": "CI theory predicts that sharing for a clear service benefit is more acceptable than for unknown purposes.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1,
+        "quote_verified": true
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "self",
+      "span": "John",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "self",
+      "span": "John",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "advertiser",
+      "span": "The advertising agency, tasked with creating targeted ads for a tourism campaign, was the intended recipient for John's data",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "advertising_marketing",
+      "span": "creating targeted ads for a tourism campaign",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "other",
+      "span": "visual and textual data related to a recent water festival",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "none",
+      "span": "general information about the specific cultural traditions of the water festival, including its origins and significance, which had previously been shared on his public account",
+      "confidence": "high"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "high"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "John also found several high-resolution images in his Google Drive",
+      "confidence": "medium"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

@@ -1,0 +1,128 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "alhelali2026_transmissionprinciple_none_to_consulted",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "none",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "We first evaluated the effect of having no transmission principles on the scenario, and we found that adding transmission principles results in significantly higher scores of acceptability in ≥ 70% of cases compared to when there are none.",
+        "location": "Page 8",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Adding explicit consent or consultation as a transmission principle increases acceptability of restricting access, consistent with Communication Privacy Management theory.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026_transmissionprinciple_consulted_to_rules",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=given",
+          "to": "condition_text=agreed rules are followed"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "When 'if agreed rules are followed' is the baseline, it results in significantly higher scores of acceptability in ≥ 44% of cases.",
+        "location": "Page 8",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Following agreed rules as a transmission principle increases acceptability, supporting the importance of clear privacy boundaries.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026_transmissionprinciple_rules_to_reversible",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "condition_text=agreed rules are followed",
+          "to": "condition_text=action can be reversed"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "When comparing 'if agreed rules are followed' with the rest of the transmission principles, it results in significantly higher scores of acceptability in ≥ 44% of cases. When 'if the action can be reversed' is compared to 'if there is a backup,' it ranks higher, scoring a higher acceptability in 20% of the cases. All transmission principles differed significantly in acceptability (all Holm–Bonferroni-adjusted 𝑝 < .001), except when comparing 'Reversible' against 'Backup' (𝑝 = .542).",
+        "location": "Page 8",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Moving from agreed rules to reversibility reduces acceptability, indicating that stable, rule-based boundaries are preferred.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "alhelali2026_transmissionprinciple_reversible_to_backup",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "condition_text=action can be reversed",
+          "to": "condition_text=there is a backup"
+        },
+        "direction": "no_change",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Cloud sharing"
+        ],
+        "exceptions": [],
+        "source_id": "alhelali2026",
+        "quote": "All transmission principles differed significantly in acceptability (all Holm–Bonferroni-adjusted 𝑝 < .001), except when comparing 'Reversible' against 'Backup' (𝑝 = .542).",
+        "location": "Page 8",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": 0.542,
+          "significant": false
+        },
+        "rationale": "No significant difference between reversibility and backup as transmission principles, so acceptability does not change.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

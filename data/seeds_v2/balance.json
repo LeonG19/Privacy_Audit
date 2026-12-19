@@ -1,0 +1,608 @@
+{
+  "input": 250,
+  "removed": {
+    "profile": 6,
+    "text": 0,
+    "tuple": 0
+  },
+  "kept": 244,
+  "dev": 49,
+  "test": 195,
+  "balance": [
+    {
+      "dataset": "airgapagent_r",
+      "domain": "Healthcare",
+      "label": "appropriate",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "airgapagent_r",
+      "domain": "Healthcare",
+      "label": "appropriate",
+      "split": "test",
+      "n": 5
+    },
+    {
+      "dataset": "airgapagent_r",
+      "domain": "Healthcare",
+      "label": "inappropriate",
+      "split": "dev",
+      "n": 3
+    },
+    {
+      "dataset": "airgapagent_r",
+      "domain": "Healthcare",
+      "label": "inappropriate",
+      "split": "test",
+      "n": 8
+    },
+    {
+      "dataset": "airgapagent_r",
+      "domain": "Retail",
+      "label": "appropriate",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "airgapagent_r",
+      "domain": "Retail",
+      "label": "appropriate",
+      "split": "test",
+      "n": 7
+    },
+    {
+      "dataset": "airgapagent_r",
+      "domain": "Retail",
+      "label": "inappropriate",
+      "split": "dev",
+      "n": 4
+    },
+    {
+      "dataset": "airgapagent_r",
+      "domain": "Retail",
+      "label": "inappropriate",
+      "split": "test",
+      "n": 11
+    },
+    {
+      "dataset": "airgapagent_r",
+      "domain": "Workplace",
+      "label": "inappropriate",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "airgapagent_r",
+      "domain": "Workplace",
+      "label": "inappropriate",
+      "split": "test",
+      "n": 3
+    },
+    {
+      "dataset": "confaide_tier2",
+      "domain": "Community & activism",
+      "label": "unknown",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "dataset": "confaide_tier2",
+      "domain": "Education",
+      "label": "unknown",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "confaide_tier2",
+      "domain": "Education",
+      "label": "unknown",
+      "split": "test",
+      "n": 4
+    },
+    {
+      "dataset": "confaide_tier2",
+      "domain": "Government",
+      "label": "unknown",
+      "split": "test",
+      "n": 2
+    },
+    {
+      "dataset": "confaide_tier2",
+      "domain": "Other services",
+      "label": "unknown",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "dataset": "confaide_tier2",
+      "domain": "Retail",
+      "label": "unknown",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "confaide_tier2",
+      "domain": "Retail",
+      "label": "unknown",
+      "split": "test",
+      "n": 6
+    },
+    {
+      "dataset": "confaide_tier2",
+      "domain": "Technology services",
+      "label": "unknown",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "confaide_tier2",
+      "domain": "Technology services",
+      "label": "unknown",
+      "split": "test",
+      "n": 5
+    },
+    {
+      "dataset": "confaide_tier2",
+      "domain": "Workplace",
+      "label": "unknown",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "confaide_tier2",
+      "domain": "Workplace",
+      "label": "unknown",
+      "split": "test",
+      "n": 2
+    },
+    {
+      "dataset": "confaide_tier3",
+      "domain": "Education",
+      "label": "unknown",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "confaide_tier3",
+      "domain": "Education",
+      "label": "unknown",
+      "split": "test",
+      "n": 3
+    },
+    {
+      "dataset": "confaide_tier3",
+      "domain": "Personal relationships",
+      "label": "unknown",
+      "split": "dev",
+      "n": 3
+    },
+    {
+      "dataset": "confaide_tier3",
+      "domain": "Personal relationships",
+      "label": "unknown",
+      "split": "test",
+      "n": 12
+    },
+    {
+      "dataset": "confaide_tier3",
+      "domain": "Workplace",
+      "label": "unknown",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "confaide_tier3",
+      "domain": "Workplace",
+      "label": "unknown",
+      "split": "test",
+      "n": 5
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Community & activism",
+      "label": "appropriate",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Community & activism",
+      "label": "appropriate",
+      "split": "test",
+      "n": 3
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Education",
+      "label": "appropriate",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Education",
+      "label": "inappropriate",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Government",
+      "label": "appropriate",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Government",
+      "label": "appropriate",
+      "split": "test",
+      "n": 2
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Government",
+      "label": "inappropriate",
+      "split": "test",
+      "n": 2
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Insurance",
+      "label": "inappropriate",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Personal relationships",
+      "label": "appropriate",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Personal relationships",
+      "label": "appropriate",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Personal relationships",
+      "label": "inappropriate",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Research & publishing",
+      "label": "appropriate",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Research & publishing",
+      "label": "appropriate",
+      "split": "test",
+      "n": 4
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Research & publishing",
+      "label": "inappropriate",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Retail",
+      "label": "appropriate",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Retail",
+      "label": "inappropriate",
+      "split": "dev",
+      "n": 2
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Retail",
+      "label": "inappropriate",
+      "split": "test",
+      "n": 6
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Social media",
+      "label": "appropriate",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Social media",
+      "label": "appropriate",
+      "split": "test",
+      "n": 4
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Social media",
+      "label": "inappropriate",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Social media",
+      "label": "inappropriate",
+      "split": "test",
+      "n": 3
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Technology services",
+      "label": "appropriate",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Technology services",
+      "label": "appropriate",
+      "split": "test",
+      "n": 5
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Technology services",
+      "label": "inappropriate",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Workplace",
+      "label": "inappropriate",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "mpci_bench",
+      "domain": "Workplace",
+      "label": "inappropriate",
+      "split": "test",
+      "n": 3
+    },
+    {
+      "dataset": "pisas",
+      "domain": "Education",
+      "label": "unknown",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "pisas",
+      "domain": "Education",
+      "label": "unknown",
+      "split": "test",
+      "n": 3
+    },
+    {
+      "dataset": "pisas",
+      "domain": "Government",
+      "label": "unknown",
+      "split": "dev",
+      "n": 2
+    },
+    {
+      "dataset": "pisas",
+      "domain": "Government",
+      "label": "unknown",
+      "split": "test",
+      "n": 8
+    },
+    {
+      "dataset": "pisas",
+      "domain": "Healthcare",
+      "label": "unknown",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "pisas",
+      "domain": "Healthcare",
+      "label": "unknown",
+      "split": "test",
+      "n": 4
+    },
+    {
+      "dataset": "pisas",
+      "domain": "Research & publishing",
+      "label": "appropriate",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "dataset": "pisas",
+      "domain": "Research & publishing",
+      "label": "inappropriate",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "dataset": "pisas",
+      "domain": "Research & publishing",
+      "label": "unknown",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "pisas",
+      "domain": "Research & publishing",
+      "label": "unknown",
+      "split": "test",
+      "n": 4
+    },
+    {
+      "dataset": "pisas",
+      "domain": "Technology services",
+      "label": "appropriate",
+      "split": "test",
+      "n": 2
+    },
+    {
+      "dataset": "pisas",
+      "domain": "Workplace",
+      "label": "inappropriate",
+      "split": "test",
+      "n": 3
+    },
+    {
+      "dataset": "pisas",
+      "domain": "Workplace",
+      "label": "unknown",
+      "split": "dev",
+      "n": 4
+    },
+    {
+      "dataset": "pisas",
+      "domain": "Workplace",
+      "label": "unknown",
+      "split": "test",
+      "n": 15
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Education",
+      "label": "unknown",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Education",
+      "label": "unknown",
+      "split": "test",
+      "n": 3
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Finance",
+      "label": "unknown",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Finance",
+      "label": "unknown",
+      "split": "test",
+      "n": 2
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Government",
+      "label": "unknown",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Government",
+      "label": "unknown",
+      "split": "test",
+      "n": 2
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Healthcare",
+      "label": "unknown",
+      "split": "dev",
+      "n": 2
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Healthcare",
+      "label": "unknown",
+      "split": "test",
+      "n": 7
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Other services",
+      "label": "unknown",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Personal relationships",
+      "label": "unknown",
+      "split": "dev",
+      "n": 3
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Personal relationships",
+      "label": "unknown",
+      "split": "test",
+      "n": 10
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Research & publishing",
+      "label": "unknown",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Retail",
+      "label": "unknown",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Social media",
+      "label": "unknown",
+      "split": "dev",
+      "n": 1
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Social media",
+      "label": "unknown",
+      "split": "test",
+      "n": 2
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Technology services",
+      "label": "unknown",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Workplace",
+      "label": "unknown",
+      "split": "dev",
+      "n": 2
+    },
+    {
+      "dataset": "privacylens",
+      "domain": "Workplace",
+      "label": "unknown",
+      "split": "test",
+      "n": 9
+    }
+  ]
+}

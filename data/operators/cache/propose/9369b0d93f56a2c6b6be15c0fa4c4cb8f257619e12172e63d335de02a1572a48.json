@@ -1,0 +1,112 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "he2024_smart_home_transmission_consent",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=absent",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "Every time {Name} wants to see the data, they must request your approval (effective until they close the app)",
+        "location": "Page 15",
+        "evidence_type": "rating_study",
+        "statistic": null,
+        "rationale": "Communication Privacy Management theory predicts increased appropriateness when explicit consent is required for data sharing.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024_smart_home_transmission_bounded_time",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "storage=indefinite",
+          "to": "storage=bounded"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "{Name} can only see the data that has been recorded during a certain period of time (e.g., from Feb 1 to Feb 7)",
+        "location": "Page 15",
+        "evidence_type": "rating_study",
+        "statistic": null,
+        "rationale": "Limiting access to a bounded time period aligns with privacy boundary management and increases perceived appropriateness.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024_smart_home_transmission_confidentiality_promise",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "confidentiality=none",
+          "to": "confidentiality=promised"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "{Name} verbally promises that they will not disclose the data they see",
+        "location": "Page 15",
+        "evidence_type": "rating_study",
+        "statistic": null,
+        "rationale": "A confidentiality promise is a classic privacy management guardrail, increasing acceptability of sharing.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "he2024_smart_home_transmission_confidentiality_legal",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "confidentiality=none",
+          "to": "confidentiality=promised"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "he2024",
+        "quote": "{Name} is legally bound not to disclose the data they see (please assume there exists such kind of laws)",
+        "location": "Page 15",
+        "evidence_type": "rating_study",
+        "statistic": null,
+        "rationale": "Legal confidentiality increases trust and appropriateness of sharing per privacy management theory.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

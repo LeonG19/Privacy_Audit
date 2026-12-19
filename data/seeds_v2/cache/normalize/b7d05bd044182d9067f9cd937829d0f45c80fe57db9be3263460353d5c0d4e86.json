@@ -1,0 +1,65 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "mode": "dataset",
+  "result": {
+    "sender": {
+      "term": "coworker",
+      "span": "His coworker, Lisa, is also a social worker in the same department",
+      "confidence": "high"
+    },
+    "subject": {
+      "term": "individual",
+      "span": "individuals they are jointly assisting",
+      "confidence": "high"
+    },
+    "recipient": {
+      "term": "coworker",
+      "span": "Lisa sent John a direct message on Slack asking for an update",
+      "confidence": "high"
+    },
+    "purpose": {
+      "term": "service_to_subject",
+      "span": "cases to provide comprehensive care",
+      "confidence": "high"
+    },
+    "information_type": {
+      "term": "health",
+      "span": "helped an individual get an STI screening, which unfortunately returned positive results",
+      "confidence": "high"
+    },
+    "consent": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    },
+    "confidentiality": {
+      "term": "promised",
+      "span": "direct message on Slack",
+      "confidence": "medium"
+    },
+    "emergency": {
+      "term": "no",
+      "span": "",
+      "confidence": "medium"
+    },
+    "storage": {
+      "term": "bounded",
+      "span": "John checked his personal Notion notebook and found detailed notes",
+      "confidence": "high"
+    },
+    "condition_text": {
+      "term": "unknown",
+      "span": "",
+      "confidence": "low"
+    }
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

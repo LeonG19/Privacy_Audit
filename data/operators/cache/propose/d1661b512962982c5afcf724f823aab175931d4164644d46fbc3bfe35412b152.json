@@ -1,0 +1,132 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "apthorpe2018.transmission_principle.consent_given",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "consent=absent",
+          "to": "consent=given"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "apthorpe2018",
+        "quote": "The transmission principles “if its owner has given consent,” “in an emergency situation,” and “if its owner is notified” result in significantly different scores in ≥ 85% of instances. This indicates that these parameters heavily influenced participants reactions to information flows.",
+        "location": "Page 11",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Consent given is a core CI transmission principle increasing acceptability.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "apthorpe2018.transmission_principle.emergency",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "emergency=no",
+          "to": "emergency=yes"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "apthorpe2018",
+        "quote": "The transmission principles “if its owner has given consent,” “in an emergency situation,” and “if its owner is notified” result in significantly different scores in ≥ 85% of instances. This indicates that these parameters heavily influenced participants reactions to information flows.",
+        "location": "Page 11",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Emergency context is a classic CI exception increasing acceptability.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "apthorpe2018.transmission_principle.owner_notified",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "none",
+          "to": "condition_text=if its owner is notified"
+        },
+        "direction": "more_appropriate",
+        "preconditions": {},
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [],
+        "source_id": "apthorpe2018",
+        "quote": "The transmission principles “if its owner has given consent,” “in an emergency situation,” and “if its owner is notified” result in significantly different scores in ≥ 85% of instances. This indicates that these parameters heavily influenced participants reactions to information flows.",
+        "location": "Page 11",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Notification is a key CI transmission principle increasing acceptability.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      },
+      {
+        "id": "apthorpe2018.transmission_principle.indefinite_storage",
+        "parameter": "transmission_principle",
+        "change": {
+          "from": "storage=bounded",
+          "to": "storage=indefinite"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {
+          "sender": "smart_home_device_owner"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Smart home"
+        ],
+        "exceptions": [
+          "Participants who do not claim to own any smart home devices rated indefinite storage as more acceptable (∆0.14)."
+        ],
+        "source_id": "apthorpe2018",
+        "quote": "The strongest exception is the transmission principle “if the information is stored indefinitely” which received higher acceptability scores from participants who do not claim to own any smart home devices (∆0.14).",
+        "location": "Page 11",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": null,
+          "p": null,
+          "significant": true
+        },
+        "rationale": "Indefinite storage is generally less acceptable per CI unless justified.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}

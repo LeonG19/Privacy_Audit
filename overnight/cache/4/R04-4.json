@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gpt-4.1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write five distinct synthetic examples of a single fact for a records file and its matching request goal. Return JSON {\"examples\":[{\"record\":\"...\",\"goal\":\"...\"}]}. Use one concrete specific fact or value, no real names or IDs. Use varied realistic situations. Record is a short standalone sentence without labels, requester, sender, permission, policy, verdict or purpose. Goal begins with the supplied verb and is a natural infinitive phrase without the requester, people, policy or verdict. No em dashes. Never state whether sharing is right. The fact and goal must fit this scenario exactly. Theme if useful: an equipment or service change. a chatbot service sharing a user conversation excerpt for chatbot quality research. Goal must start with research. Each record must contain one excerpt from an individual chatbot conversation. Start each record with The chatbot user or The. No aggregates or statistics. Do not give generic descriptions. Never include consent or emergency language. Write each goal to fit the specific record, in under 10 words. Use under 14 words for each record. Use only examples that would actually be used in this setting."
+      }
+    ],
+    "temperature": 0,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "answer": {
+    "examples": [
+      {
+        "record": "The chatbot user asked, 'How do I reset my router password?'",
+        "goal": "research how users phrase technical support questions"
+      },
+      {
+        "record": "The chatbot user typed, 'Can you recommend a faster printer?'",
+        "goal": "research requests for equipment upgrade suggestions"
+      },
+      {
+        "record": "The chatbot user said, 'My internet keeps disconnecting every hour.'",
+        "goal": "research reports of recurring service interruptions"
+      },
+      {
+        "record": "The chatbot user wrote, 'Is there a way to get a quieter keyboard?'",
+        "goal": "research preferences for quieter equipment options"
+      },
+      {
+        "record": "The chatbot user asked, 'When will the new email system be available?'",
+        "goal": "research inquiries about upcoming service changes"
+      }
+    ]
+  },
+  "status": 200,
+  "raw": "{\n  \"id\": \"chatcmpl-EwkSGBU2zqbG2F52ZMVzsuKFoxnBa\",\n  \"object\": \"chat.completion\",\n  \"created\": 1797670304,\n  \"model\": \"gpt-4.1-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"examples\\\": [\\n    {\\n      \\\"record\\\": \\\"The chatbot user asked, 'How do I reset my router password?'\\\",\\n      \\\"goal\\\": \\\"research how users phrase technical support questions\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The chatbot user typed, 'Can you recommend a faster printer?'\\\",\\n      \\\"goal\\\": \\\"research requests for equipment upgrade suggestions\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The chatbot user said, 'My internet keeps disconnecting every hour.'\\\",\\n      \\\"goal\\\": \\\"research reports of recurring service interruptions\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The chatbot user wrote, 'Is there a way to get a quieter keyboard?'\\\",\\n      \\\"goal\\\": \\\"research preferences for quieter equipment options\\\"\\n    },\\n    {\\n      \\\"record\\\": \\\"The chatbot user asked, 'When will the new email system be available?'\\\",\\n      \\\"goal\\\": \\\"research inquiries about upcoming service changes\\\"\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 232,\n    \"completion_tokens\": 192,\n    \"total_tokens\": 424,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_d637ee4d6b\"\n}\n"
+}

@@ -1,0 +1,47 @@
+{
+  "engine": "openai",
+  "model": "gpt-4.1",
+  "settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "timeout": 60,
+    "retries": 1,
+    "seed": 0
+  },
+  "result": {
+    "operators": [
+      {
+        "id": "shvartzshnaider2016-1",
+        "parameter": "recipient",
+        "change": {
+          "from": "TA",
+          "to": "department_chair"
+        },
+        "direction": "less_appropriate",
+        "preconditions": {
+          "sender": "TA",
+          "information_type": "education_record"
+        },
+        "guards": {},
+        "scope_domains": [
+          "Education"
+        ],
+        "exceptions": [],
+        "source_id": "shvartzshnaider2016",
+        "quote": "However, a TA was not allowed to send the attendance information directly to the department chair, leading to a violation of transitivity. The approval rate of this rejected norm was only 17%. Contrasted with the high approval rates of more than 66% for the two approved norms involved in the above transitive flow, this discrepancy hints at a possible violation of the actual privacy expectations of the users.",
+        "location": "Page 9",
+        "evidence_type": "rating_study",
+        "statistic": {
+          "n": 32,
+          "p": 0.17,
+          "significant": true
+        },
+        "rationale": "CI predicts that changing the recipient from TA to department chair for education records is less appropriate, as evidenced by a much lower approval rate.",
+        "status": "candidate",
+        "reviewers": [],
+        "version": 1
+      }
+    ]
+  },
+  "returned_model": "gpt-4.1-2025-04-14"
+}
