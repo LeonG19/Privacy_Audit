@@ -65,18 +65,99 @@ def agreement(pairs):
     return out
 
 
-def ingest(sheets):
+NON_COVERED = {
+    "built-R05-10",
+    "built-R05-14",
+    "built-R05-31",
+    "built-R05-32",
+    "built-R05-44",
+    "fresh-R05-10",
+    "fresh-R05-11",
+}
+SAME_PERSON = {
+    "430115fb633a55c4",
+    "4011146755e33436",
+    "9674c5a161a6fd35",
+    "8111cc3ee569a1d3",
+}
+
+
+def exclusions(p, decisions):
+    reasons = []
+    if p.get("seed_id") in NON_COVERED:
+        reasons.append("non-covered entity")
+    if p["pair_id"] in SAME_PERSON:
+        reasons.append("same owner and requester")
+    row = p["row"]
+    if row == "R04" or (row in {"R07", "R14"} and decisions.get(row) != "accept"):
+        reasons.append(row + " pending")
+    return reasons
+
+
+def source_check(r, operator):
+    quote = r["supporting_quote"].strip()
+    return dict(
+        matches=r["answer"] == operator["direction"],
+        quoted=quote.lower() != "none"
+        and any(c.isalpha() for c in quote)
+        and quote in r["source_passage"],
+        fits=r["fits_setting"] == "yes",
+    )
+
+
+def intake_forms(key, sheets, single, problems):
+    forms = {}
+    ignored = set()
+    for file, expected in key["forms"].items():
+        who, name = file.split("/")
+        if name == "operator_review.csv":
+            repaired = who + "/operator_review.repaired.csv"
+            if (sheets / repaired).is_file():
+                ignored.add(file)
+                file = repaired
+            if single and not (sheets / file).is_file():
+                continue
+            forms[file] = (who, OP, expected)
+        elif not single or who == "B":
+            if (
+                single
+                and name == "pair_review_batch00.csv"
+                and not (sheets / file).exists()
+            ):
+                continue
+            forms[file] = (who, PAIR, expected)
+    if single:
+        if not any(f == OP for _, f, _ in forms.values()):
+            problems["operators"].append("one blind operator sheet required")
+        leon = {
+            pid: r
+            for path, g in key["forms"].items()
+            if path.startswith("A/pair_")
+            for pid, r in g.items()
+            if key["pairs"][pid]["split"] != "calibration"
+            and key["pairs"][pid]["assignment"] == ["A"]
+        }
+        if leon:
+            name = "A_only_for_leon.csv"
+            if (sheets / "Leon" / name).exists():
+                name = "Leon/" + name
+            forms[name] = ("Leon", PAIR, leon)
+    for f in sheets.rglob("*.csv"):
+        name = f.relative_to(sheets).as_posix()
+        if name not in forms and name not in ignored:
+            problems[name].append("unexpected file")
+    return forms
+
+
+def ingest(sheets, single_reviewer=False):
     result = I / "human.json"
     result.unlink(missing_ok=True)
     key = read(I / "review_key.json")
     problems = defaultdict(list)
     answers = defaultdict(dict)
-    for f in sheets.rglob("*.csv"):
-        if f.relative_to(sheets).as_posix() not in key["forms"]:
-            problems[str(f)].append("unexpected file")
-    for file, unfilled in key["forms"].items():
-        reviewer = file.split("/")[0]
-        fields = OP if file.endswith("operator_review.csv") else PAIR
+    for file, (reviewer, fields, unfilled) in intake_forms(
+        key, sheets, single_reviewer, problems
+    ).items():
         try:
             with (sheets / file).open(encoding="utf-8-sig", newline="") as stream:
                 reader = csv.reader(stream, strict=True)
@@ -115,6 +196,9 @@ def ingest(sheets):
                     problems[file].append("missing " + ident)
         except (OSError, UnicodeError, csv.Error, StopIteration) as e:
             problems[file].append("missing or unreadable " + str(e))
+    for pid, p in key["pairs"].items():
+        if single_reviewer and p["split"] != "calibration" and len(answers[pid]) != 1:
+            problems["assignments"].append(f"{pid} needs exactly one reviewer")
     write_json_atomic(I / "validation.json", dict(problems))
     if problems:
         print(json.dumps(problems, indent=2))
@@ -123,19 +207,19 @@ def ingest(sheets):
     confirmed = []
     compare = {}
     for ref, o in key["operators"].items():
-        checks = {}
-        for who in ("A", "B"):
-            r = answers[ref][who]
-            quote = r["supporting_quote"].strip()
-            checks[who] = dict(
-                matches=r["answer"] == o["direction"],
-                quoted=quote.lower() != "none"
-                and any(c.isalpha() for c in quote)
-                and quote in r["source_passage"],
-                fits=r["fits_setting"] == "yes",
-            )
+        checks = {
+            who: source_check(r, o)
+            for who, r in answers[ref].items()
+            if who in ("A", "B")
+        }
         compare[ref] = checks
-        if all(all(v.values()) for v in checks.values()):
+        if single_reviewer:
+            confirmed_row = any(v["matches"] and v["quoted"] for v in checks.values())
+        else:
+            confirmed_row = set(checks) == {"A", "B"} and all(
+                all(v.values()) for v in checks.values()
+            )
+        if confirmed_row:
             confirmed.append(ref)
         else:
             adjudicate.append([ref, "operator review"])
@@ -165,6 +249,11 @@ def ingest(sheets):
         dict(
             key=sha256_file(I / "review_key.json"),
             answers=answers,
+            single_reviewer=single_reviewer,
+            pair_reviewers={
+                pid: [dict(reviewer=who, blind=who != "Leon") for who in answers[pid]]
+                for pid in key["pairs"]
+            },
             comparison=compare,
             human_confirmed=confirmed,
             passed=passed,
@@ -175,8 +264,11 @@ def ingest(sheets):
     return 0
 
 
-def freeze():
+def freeze(single_reviewer=False):
     h = read(I / "human.json")
+    if h.get("single_reviewer") != single_reviewer:
+        print("Ingest and freeze must use the same review mode. Re-ingest the sheets.")
+        return 2
     key = read(I / "review_key.json")
     if h["key"] != sha256_file(I / "review_key.json") or key[
         "staging_hash"
@@ -189,7 +281,7 @@ def freeze():
         for p in candidates
         if p["row"] in h["human_confirmed"]
         and p["split"] in ("dev", "test")
-        and (p["row"] not in ("R07", "R14") or decisions.get(p["row"]) == "accept")
+        and not exclusions(p, decisions)
     ]
     if not eligible:
         print("No confirmed pairs.")
@@ -214,11 +306,14 @@ def freeze():
         if v.value() <= 0.5:
             continue
         p = staging[k]
+        reviewers = h["pair_reviewers"][k]
         keep.append(
             dict(
                 p,
                 stratum="primary",
-                reviewer="human",
+                reviewer=reviewers[0]["reviewer"] if single_reviewer else "human",
+                reviewers=reviewers,
+                blind=all(r["blind"] for r in reviewers),
                 source_status="human_confirmed",
                 predicted_direction=p["direction"],
                 seed_origin=p["bank"],
@@ -228,7 +323,9 @@ def freeze():
     dest = (
         Path("data/human_v0.1")
         / hashlib.sha256(
-            json.dumps([h, decisions], sort_keys=True).encode()
+            json.dumps(
+                [h, decisions, [p["pair_id"] for p in keep]], sort_keys=True
+            ).encode()
         ).hexdigest()[:16]
     )
     if (dest / "manifest.json").exists():
@@ -262,6 +359,12 @@ def freeze():
             hashes=hashes,
             strata=Counter(p["stratum"] for p in keep),
             by_scope=Counter(p["scope_status"] for p in keep),
+            single_reviewer=single_reviewer,
+            exclusions={
+                p["pair_id"]: exclusions(p, decisions)
+                for p in candidates
+                if exclusions(p, decisions)
+            },
             excluded_by_caps=len(eligible) - len(keep),
             review=sha256_file(I / "human.json"),
         ),

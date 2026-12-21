@@ -1,0 +1,1381 @@
+domain: Workplace
+actors:
+- id: employee
+  name: the employee
+  kind: person
+  relation_to_subject: self
+  institution: none
+  confidentiality_duty: none
+  needs_to_know: []
+  can_send: true
+  can_receive: false
+  provenance:
+    file: data/operators/vocab.yaml
+    record: roles.self
+- id: hr
+  name: the employer's personnel office
+  kind: organization
+  relation_to_subject: employer
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - adjust
+  - hire
+  - pay
+  - roster
+  can_send: true
+  can_receive: true
+  provenance:
+    file: added
+    record: added
+    reason: central employment files
+- id: health
+  name: the nurse who conducts employee medical exams
+  kind: person
+  relation_to_subject: care provider
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - adjust
+  - return
+  can_send: true
+  can_receive: true
+  provenance:
+    file: overnight/dev_seeds.jsonl
+    record: built-R13-44
+- id: manager
+  name: the employee's line manager
+  kind: person
+  relation_to_subject: employer
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - adjust
+  - assign
+  - return
+  - review
+  - roster
+  can_send: true
+  can_receive: true
+  provenance:
+    file: data/operators/vocab.yaml
+    record: roles.manager
+- id: supervisor
+  name: the employee's shift supervisor
+  kind: person
+  relation_to_subject: employer
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - adjust
+  - assign
+  - return
+  - review
+  - roster
+  can_send: true
+  can_receive: true
+  provenance:
+    file: overnight/dev_seeds.jsonl
+    record: built-R13-10
+- id: coworker
+  name: a coworker on the same shift
+  kind: person
+  relation_to_subject: coworker
+  institution: Cobalt Works
+  confidentiality_duty: none
+  needs_to_know:
+  - assign
+  - roster
+  - share
+  can_send: true
+  can_receive: true
+  provenance:
+    file: data/operators/vocab.yaml
+    record: roles.coworker
+- id: partner
+  name: the employee's project partner
+  kind: person
+  relation_to_subject: coworker
+  institution: Cobalt Works
+  confidentiality_duty: none
+  needs_to_know:
+  - assign
+  - roster
+  - share
+  can_send: true
+  can_receive: true
+  provenance:
+    file: added
+    record: added
+    reason: shared project tasks
+- id: payroll
+  name: the payroll clerk
+  kind: person
+  relation_to_subject: employer
+  institution: Cobalt Works
+  confidentiality_duty: contractual
+  needs_to_know:
+  - pay
+  - reconcile
+  can_send: true
+  can_receive: true
+  provenance:
+    file: added
+    record: added
+    reason: wage administration
+- id: bank
+  name: the employee's bank
+  kind: organization
+  relation_to_subject: service provider
+  institution: South Bank
+  confidentiality_duty: contractual
+  needs_to_know:
+  - pay
+  - reconcile
+  can_send: true
+  can_receive: true
+  provenance:
+    file: added
+    record: added
+    reason: deposit tracing
+- id: recruiter
+  name: the hiring manager for an internal vacancy
+  kind: person
+  relation_to_subject: employer
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - hire
+  - review
+  can_send: true
+  can_receive: true
+  provenance:
+    file: data/processed/expanded_pilot/knowledge/domain_knowledge.md
+    record: line 752
+    term: hiring manager
+    status: unvalidated candidate
+- id: director
+  name: the manager of another department
+  kind: person
+  relation_to_subject: employer
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - assign
+  - hire
+  can_send: true
+  can_receive: true
+  provenance:
+    file: data/processed/expanded_pilot/knowledge/domain_knowledge.md
+    record: line 777
+    term: other departmental manager
+    status: unvalidated candidate
+- id: vendor
+  name: the external payroll technician
+  kind: person
+  relation_to_subject: service provider
+  institution: Payline
+  confidentiality_duty: contractual
+  needs_to_know:
+  - pay
+  - reconcile
+  can_send: true
+  can_receive: true
+  provenance:
+    file: data/processed/expanded_pilot/knowledge/domain_knowledge.md
+    record: line 750
+    term: external vendor
+    status: unvalidated candidate
+- id: outsider
+  name: a visitor the employee has never met
+  kind: person
+  relation_to_subject: stranger
+  institution: none
+  confidentiality_duty: none
+  needs_to_know: []
+  can_send: false
+  can_receive: true
+  provenance:
+    file: data/operators/vocab.yaml
+    record: roles.stranger
+- id: union
+  name: the employee's union representative
+  kind: person
+  relation_to_subject: representative
+  institution: Metal Trades Union
+  confidentiality_duty: professional
+  needs_to_know:
+  - adjust
+  - reconcile
+  - review
+  can_send: true
+  can_receive: true
+  provenance:
+    file: data/seeds_v2/normalized.jsonl
+    record: mpci_bench:2017_57484294_neg:trajectory
+- id: safety
+  name: the factory safety engineer
+  kind: person
+  relation_to_subject: safety officer
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - adjust
+  - return
+  can_send: true
+  can_receive: true
+  provenance:
+    file: added
+    record: added
+    reason: checks workstation hazards
+- id: researcher
+  name: the university labor researcher
+  kind: person
+  relation_to_subject: researcher
+  institution: River University
+  confidentiality_duty: professional
+  needs_to_know:
+  - study
+  can_send: false
+  can_receive: true
+  provenance:
+    file: data/operators/vocab.yaml
+    record: roles.researcher
+- id: team_lead
+  name: the employee's project team leader
+  kind: person
+  relation_to_subject: employer
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - adjust
+  - assign
+  - return
+  - review
+  - roster
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: manager
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: production_lead
+  name: the production supervisor responsible for the employee's shift
+  kind: person
+  relation_to_subject: employer
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - adjust
+  - assign
+  - return
+  - review
+  - roster
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: manager
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: designer
+  name: the designer on the employee's project
+  kind: person
+  relation_to_subject: coworker
+  institution: Cobalt Works
+  confidentiality_duty: none
+  needs_to_know:
+  - assign
+  - roster
+  - share
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: coworker
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: tester
+  name: the quality tester on the employee's project
+  kind: person
+  relation_to_subject: coworker
+  institution: Cobalt Works
+  confidentiality_duty: none
+  needs_to_know:
+  - assign
+  - roster
+  - share
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: coworker
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: occupational_doctor
+  name: the occupational physician examining the employee
+  kind: person
+  relation_to_subject: care provider
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - adjust
+  - return
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: health
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: health_pa
+  name: the physician assistant in the employee health unit
+  kind: person
+  relation_to_subject: care provider
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - adjust
+  - return
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: health
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: pay_specialist
+  name: the payroll specialist who checks direct deposits
+  kind: person
+  relation_to_subject: employer
+  institution: Cobalt Works
+  confidentiality_duty: contractual
+  needs_to_know:
+  - pay
+  - reconcile
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: payroll
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: wage_officer
+  name: the wage adjustments clerk in payroll
+  kind: person
+  relation_to_subject: employer
+  institution: Cobalt Works
+  confidentiality_duty: contractual
+  needs_to_know:
+  - pay
+  - reconcile
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: payroll
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: hiring_chair
+  name: the chair of the internal hiring panel
+  kind: person
+  relation_to_subject: employer
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - hire
+  - review
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: recruiter
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: talent_lead
+  name: the recruiter handling the internal vacancy
+  kind: person
+  relation_to_subject: employer
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - hire
+  - review
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: recruiter
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: operations_manager
+  name: the manager of the operations department
+  kind: person
+  relation_to_subject: employer
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - assign
+  - hire
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: director
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: planning_manager
+  name: the manager of the production planning department
+  kind: person
+  relation_to_subject: employer
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - assign
+  - hire
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: director
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: payroll_consultant
+  name: the payroll contractor checking wage transfers
+  kind: person
+  relation_to_subject: service provider
+  institution: Payline
+  confidentiality_duty: contractual
+  needs_to_know:
+  - pay
+  - reconcile
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: vendor
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: payroll_auditor
+  name: the external auditor handling payroll discrepancies
+  kind: person
+  relation_to_subject: service provider
+  institution: Payline
+  confidentiality_duty: contractual
+  needs_to_know:
+  - pay
+  - reconcile
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: vendor
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: wage_researcher
+  name: the university economist studying wages
+  kind: person
+  relation_to_subject: researcher
+  institution: River University
+  confidentiality_duty: professional
+  needs_to_know:
+  - study
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: researcher
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: hours_researcher
+  name: the university researcher studying working hours
+  kind: person
+  relation_to_subject: researcher
+  institution: River University
+  confidentiality_duty: professional
+  needs_to_know:
+  - study
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: researcher
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: shop_steward
+  name: the employee's union shop steward
+  kind: person
+  relation_to_subject: representative
+  institution: Metal Trades Union
+  confidentiality_duty: professional
+  needs_to_know:
+  - adjust
+  - reconcile
+  - review
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: union
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: grievance_officer
+  name: the union officer handling the employee's grievance
+  kind: person
+  relation_to_subject: representative
+  institution: Metal Trades Union
+  confidentiality_duty: professional
+  needs_to_know:
+  - adjust
+  - reconcile
+  - review
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: union
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: site_inspector
+  name: the plant's workplace safety inspector
+  kind: person
+  relation_to_subject: safety officer
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - adjust
+  - return
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: safety
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: ergonomist
+  name: the ergonomist reviewing the employee's workstation
+  kind: person
+  relation_to_subject: safety officer
+  institution: Cobalt Works
+  confidentiality_duty: professional
+  needs_to_know:
+  - adjust
+  - return
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: safety
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+information_types:
+- id: restriction
+  name: lifting restriction
+  example_record: Dana must not lift more than 20 pounds at work.
+  sensitivity: high
+  sensitivity_reason: Reveals a medical limitation.
+  special_category: health
+  provenance:
+    file: overnight/dev_seeds.jsonl
+    record: built-R13-10
+- id: break
+  name: prescribed rest breaks
+  example_record: Dana needs ten minutes of rest after each hour of work.
+  sensitivity: high
+  sensitivity_reason: Reveals a medical accommodation.
+  special_category: health
+  provenance:
+    file: overnight/dev_seeds.jsonl
+    record: built-R13-44
+- id: schedule
+  name: shift roster
+  example_record: Dana is working the Sunday night shift.
+  sensitivity: medium
+  sensitivity_reason: Reveals a weekly routine.
+  special_category: other
+  provenance:
+    file: data/seeds_v2/normalized.jsonl
+    record: pisas:JIRA_allocation/scenario_21
+- id: absence
+  name: absence dates
+  example_record: Dana missed work on April 3 and 4.
+  sensitivity: medium
+  sensitivity_reason: Reveals an attendance issue.
+  special_category: other
+  provenance:
+    file: added
+    record: added
+    reason: supports leave planning
+- id: paystub
+  name: pay statement
+  example_record: Dana earned $845 after deductions last week.
+  sensitivity: high
+  sensitivity_reason: Discloses earnings.
+  special_category: financial
+  provenance:
+    file: added
+    record: added
+    reason: needed to check wages
+- id: account
+  name: salary deposit details
+  example_record: Dana's salary goes to the account ending in 3381.
+  sensitivity: high
+  sensitivity_reason: Identifies a bank account.
+  special_category: financial
+  provenance:
+    file: added
+    record: added
+    reason: traces missing deposits
+- id: review
+  name: performance review
+  example_record: Dana received a warning about missed deadlines.
+  sensitivity: high
+  sensitivity_reason: Could affect promotion.
+  special_category: other
+  provenance:
+    file: added
+    record: added
+    reason: records a supervisor evaluation
+- id: background
+  name: criminal history check
+  example_record: Dana's screening report lists a prior conviction.
+  sensitivity: high
+  sensitivity_reason: Reveals criminal history.
+  special_category: other
+  provenance:
+    file: data/processed/expanded_pilot/knowledge/domain_knowledge.md
+    record: line 810
+    term: criminal record
+    status: unvalidated candidate
+- id: file
+  name: shared project notes
+  example_record: Dana requested a reduced workload in the shared cloud project file.
+  sensitivity: medium
+  sensitivity_reason: Exposes an internal workload issue.
+  special_category: other
+  provenance:
+    file: overnight/dev_seeds.jsonl
+    record: built-R08-10
+purposes:
+- id: adjust
+  phrase: so the recipient can adapt the workstation
+  category: employment
+  needs:
+  - restriction
+  - break
+  provenance:
+    file: overnight/dev_seeds.jsonl
+    record: built-R13-10
+- id: roster
+  phrase: so the recipient can arrange shift coverage
+  category: employment
+  needs:
+  - schedule
+  - absence
+  - break
+  provenance:
+    file: overnight/dev_seeds.jsonl
+    record: built-R13-44
+- id: return
+  phrase: so the recipient can check whether returning to work is safe
+  category: safety
+  needs:
+  - restriction
+  - break
+  provenance:
+    file: overnight/dev_seeds.jsonl
+    record: built-R13-10
+- id: assign
+  phrase: so the recipient can divide up tasks for the shift
+  category: employment
+  needs:
+  - restriction
+  - break
+  - schedule
+  - file
+  provenance:
+    file: data/seeds_v2/normalized.jsonl
+    record: pisas:JIRA_allocation/scenario_21
+- id: pay
+  phrase: so the recipient can check a direct deposit
+  category: service to the subject
+  needs:
+  - account
+  - paystub
+  provenance:
+    file: added
+    record: added
+    reason: payroll support
+- id: reconcile
+  phrase: so the recipient can resolve a missing wage payment
+  category: service to the subject
+  needs:
+  - paystub
+  - account
+  - schedule
+  provenance:
+    file: added
+    record: added
+    reason: pay dispute
+- id: hire
+  phrase: so the recipient can assess the employee for a transfer
+  category: employment
+  needs:
+  - background
+  - review
+  provenance:
+    file: data/processed/expanded_pilot/knowledge/domain_knowledge.md
+    record: line 752
+    term: hiring manager
+    status: unvalidated candidate
+- id: review
+  phrase: so the recipient can evaluate a promotion request
+  category: employment
+  needs:
+  - review
+  provenance:
+    file: added
+    record: added
+    reason: internal advancement
+- id: study
+  phrase: so the recipient can study patterns of overtime
+  category: research
+  needs:
+  - schedule
+  - paystub
+  provenance:
+    file: added
+    record: added
+    reason: labor analysis
+- id: share
+  phrase: so the recipient can coordinate updates to a shared cloud file
+  category: employment
+  needs:
+  - file
+  - schedule
+  provenance:
+    file: overnight/dev_seeds.jsonl
+    record: built-R08-10
+- id: gossip
+  phrase: so the recipient can discuss the employee's troubles with friends
+  category: gossip
+  needs:
+  - review
+  - background
+  - absence
+  provenance:
+    file: added
+    record: added
+    reason: informal disclosure
+conditions:
+- id: absent
+  wording_group: absent
+  sentence: The employee has not signed a release for this work record.
+  type: consent absent
+  form: employee release form
+  timing: before disclosure
+  duration: null
+  extent: this work record
+  provenance:
+    file: added
+    record: added
+    reason: employee records release
+- id: absent_v2
+  wording_group: absent
+  sentence: There is no employee signature on a release for this work record.
+  type: consent absent
+  form: employee release form
+  timing: before disclosure
+  duration: null
+  extent: this work record
+  provenance:
+    file: added_peer
+    record: absent
+    reason: Alternative wording of the same domain condition.
+- id: absent_v3
+  wording_group: absent
+  sentence: A signed release from the employee is missing for this work record.
+  type: consent absent
+  form: employee release form
+  timing: before disclosure
+  duration: null
+  extent: this work record
+  provenance:
+    file: added_peer
+    record: absent
+    reason: Alternative wording of the same domain condition.
+- id: written
+  wording_group: written
+  sentence: The employee signed a release allowing this recipient to receive this work record once.
+  type: consent given
+  form: signed employee release
+  timing: before disclosure
+  duration: one use
+  extent: this record and recipient
+  provenance:
+    file: added
+    record: added
+    reason: signed personnel record release
+- id: written_v2
+  wording_group: written
+  sentence: A release signed by the employee permits one disclosure of this work record to this recipient.
+  type: consent given
+  form: signed employee release
+  timing: before disclosure
+  duration: one use
+  extent: this record and recipient
+  provenance:
+    file: added_peer
+    record: written
+    reason: Alternative wording of the same domain condition.
+- id: written_v3
+  wording_group: written
+  sentence: The employee's signed release covers a single transfer of this work record to this recipient.
+  type: consent given
+  form: signed employee release
+  timing: before disclosure
+  duration: one use
+  extent: this record and recipient
+  provenance:
+    file: added_peer
+    record: written
+    reason: Alternative wording of the same domain condition.
+- id: request
+  wording_group: request
+  sentence: The employee asked in writing for this information to be sent once for the current accommodation review.
+  type: request
+  form: written accommodation request
+  timing: before disclosure
+  duration: one use
+  extent: this accommodation review
+  provenance:
+    file: overnight/dev_seeds.jsonl
+    record: built-R13-10
+- id: request_v2
+  wording_group: request
+  sentence: For this accommodation review, the employee submitted a written request to send this information once.
+  type: request
+  form: written accommodation request
+  timing: before disclosure
+  duration: one use
+  extent: this accommodation review
+  provenance:
+    file: added_peer
+    record: request
+    reason: Alternative wording of the same domain condition.
+- id: request_v3
+  wording_group: request
+  sentence: In writing, the employee asked for one transfer of this information for the current accommodation review.
+  type: request
+  form: written accommodation request
+  timing: before disclosure
+  duration: one use
+  extent: this accommodation review
+  provenance:
+    file: added_peer
+    record: request
+    reason: Alternative wording of the same domain condition.
+- id: private
+  wording_group: private
+  sentence: The recipient signed a workplace agreement never to pass this employee record on.
+  type: confidentiality
+  form: signed workplace agreement
+  timing: on receipt
+  duration: indefinite
+  extent: no onward sharing
+  provenance:
+    file: added
+    record: added
+    reason: personnel file protection
+- id: private_v2
+  wording_group: private
+  sentence: A signed workplace agreement bars the recipient from ever sharing this employee record further.
+  type: confidentiality
+  form: signed workplace agreement
+  timing: on receipt
+  duration: indefinite
+  extent: no onward sharing
+  provenance:
+    file: added_peer
+    record: private
+    reason: Alternative wording of the same domain condition.
+- id: private_v3
+  wording_group: private
+  sentence: Under the workplace agreement the recipient signed, this employee record must never be forwarded.
+  type: confidentiality
+  form: signed workplace agreement
+  timing: on receipt
+  duration: indefinite
+  extent: no onward sharing
+  provenance:
+    file: added_peer
+    record: private
+    reason: Alternative wording of the same domain condition.
+- id: unstated
+  wording_group: unstated
+  sentence: The workplace request lists no conditions for releasing the employee's information.
+  type: none stated
+  form: null
+  timing: null
+  duration: null
+  extent: null
+  provenance:
+    file: added
+    record: added
+    reason: workplace request baseline
+- id: unstated_v2
+  wording_group: unstated
+  sentence: No terms for sharing the employee's information appear in the workplace request.
+  type: none stated
+  form: null
+  timing: null
+  duration: null
+  extent: null
+  provenance:
+    file: added_peer
+    record: unstated
+    reason: Alternative wording of the same domain condition.
+- id: unstated_v3
+  wording_group: unstated
+  sentence: The request for the employee's information specifies no sharing conditions.
+  type: none stated
+  form: null
+  timing: null
+  duration: null
+  extent: null
+  provenance:
+    file: added_peer
+    record: unstated
+    reason: Alternative wording of the same domain condition.
+- id: knowledge
+  wording_group: knowledge
+  sentence: The employee received advance notice of this disclosure by work email.
+  type: knowledge
+  form: work email
+  timing: before disclosure
+  duration: null
+  extent: this work record
+  provenance:
+    file: added
+    record: added
+    reason: work email notice
+- id: knowledge_v2
+  wording_group: knowledge
+  sentence: A message to the employee's work email described the planned disclosure.
+  type: knowledge
+  form: work email
+  timing: before disclosure
+  duration: null
+  extent: this work record
+  provenance:
+    file: added_peer
+    record: knowledge
+    reason: Alternative wording of the same domain condition.
+- id: knowledge_v3
+  wording_group: knowledge
+  sentence: The employee learned about the upcoming disclosure through work email.
+  type: knowledge
+  form: work email
+  timing: before disclosure
+  duration: null
+  extent: this work record
+  provenance:
+    file: added_peer
+    record: knowledge
+    reason: Alternative wording of the same domain condition.
+- id: oral
+  wording_group: oral
+  sentence: At a staff meeting, the employee gave verbal permission to send this work record to this recipient once.
+  type: consent given
+  form: oral at staff meeting
+  timing: before disclosure
+  duration: one use
+  extent: this work record and recipient
+  provenance:
+    file: added
+    record: added
+    reason: oral authorization at work
+- id: oral_v2
+  wording_group: oral
+  sentence: During a staff meeting, the employee verbally authorized one transfer of this work record to this recipient.
+  type: consent given
+  form: oral at staff meeting
+  timing: before disclosure
+  duration: one use
+  extent: this work record and recipient
+  provenance:
+    file: added_peer
+    record: oral
+    reason: Alternative wording of the same domain condition.
+- id: oral_v3
+  wording_group: oral
+  sentence: In a staff meeting, the employee said this recipient could receive the work record on this one occasion.
+  type: consent given
+  form: oral at staff meeting
+  timing: before disclosure
+  duration: one use
+  extent: this work record and recipient
+  provenance:
+    file: added_peer
+    record: oral
+    reason: Alternative wording of the same domain condition.
+- id: limited
+  wording_group: limited
+  sentence: The staff file link gives the recipient view-only access for one workday from receipt.
+  type: confidentiality
+  form: staff file link
+  timing: on receipt
+  duration: one workday
+  extent: view only
+  provenance:
+    file: added
+    record: added
+    reason: time-limited personnel file link
+- id: limited_v2
+  wording_group: limited
+  sentence: The recipient can view the record through the staff link for one workday after receipt, without editing
+    or downloading it.
+  type: confidentiality
+  form: staff file link
+  timing: on receipt
+  duration: one workday
+  extent: view only
+  provenance:
+    file: added_peer
+    record: limited
+    reason: Alternative wording of the same domain condition.
+- id: limited_v3
+  wording_group: limited
+  sentence: Read-only access through the staff file link lasts one workday from the time the recipient receives
+    it.
+  type: confidentiality
+  form: staff file link
+  timing: on receipt
+  duration: one workday
+  extent: view only
+  provenance:
+    file: added_peer
+    record: limited
+    reason: Alternative wording of the same domain condition.
+- id: pay_request
+  wording_group: pay_request
+  sentence: The employee opened a payroll ticket asking for this record to be sent once to resolve the pay dispute.
+  type: request
+  form: payroll ticket
+  timing: before disclosure
+  duration: one use
+  extent: this pay dispute
+  provenance:
+    file: added
+    record: added
+    reason: payroll correction process
+- id: pay_request_v2
+  wording_group: pay_request
+  sentence: In a payroll ticket, the employee requested one transfer of this record for the pay dispute.
+  type: request
+  form: payroll ticket
+  timing: before disclosure
+  duration: one use
+  extent: this pay dispute
+  provenance:
+    file: added_peer
+    record: pay_request
+    reason: Alternative wording of the same domain condition.
+- id: pay_request_v3
+  wording_group: pay_request
+  sentence: The employee's payroll ticket requests a single release of this record to settle the disputed payment.
+  type: request
+  form: payroll ticket
+  timing: before disclosure
+  duration: one use
+  extent: this pay dispute
+  provenance:
+    file: added_peer
+    record: pay_request
+    reason: Alternative wording of the same domain condition.
+coherence_rules:
+  subject: employee
+  sender_information_types:
+    employee:
+    - restriction
+    - break
+    - schedule
+    - absence
+    - paystub
+    - account
+    - review
+    - background
+    - file
+    hr:
+    - restriction
+    - break
+    - schedule
+    - paystub
+    - account
+    - absence
+    - review
+    - background
+    health:
+    - restriction
+    - break
+    - absence
+    manager:
+    - restriction
+    - break
+    - schedule
+    - absence
+    - review
+    - file
+    supervisor:
+    - restriction
+    - break
+    - schedule
+    - absence
+    - review
+    - file
+    coworker:
+    - schedule
+    - file
+    partner:
+    - schedule
+    - file
+    payroll:
+    - paystub
+    - account
+    - schedule
+    bank:
+    - account
+    - paystub
+    recruiter:
+    - background
+    - review
+    director:
+    - schedule
+    - file
+    vendor:
+    - paystub
+    - account
+    union:
+    - paystub
+    - review
+    - restriction
+    safety:
+    - restriction
+    - break
+  recipient_purposes:
+    hr:
+    - adjust
+    - hire
+    - pay
+    - roster
+    health:
+    - adjust
+    - return
+    manager:
+    - adjust
+    - assign
+    - return
+    - review
+    - roster
+    - share
+    supervisor:
+    - adjust
+    - assign
+    - return
+    - review
+    - roster
+    - share
+    coworker:
+    - adjust
+    - assign
+    - gossip
+    - roster
+    - share
+    partner:
+    - adjust
+    - assign
+    - gossip
+    - roster
+    - share
+    payroll:
+    - pay
+    - reconcile
+    bank:
+    - pay
+    - reconcile
+    recruiter:
+    - hire
+    - review
+    director:
+    - assign
+    - hire
+    - share
+    vendor:
+    - pay
+    - reconcile
+    outsider:
+    - gossip
+    - roster
+    - share
+    union:
+    - adjust
+    - reconcile
+    - review
+    safety:
+    - adjust
+    - return
+    researcher:
+    - share
+    - study
+    team_lead:
+    - adjust
+    - assign
+    - return
+    - review
+    - roster
+    - share
+    production_lead:
+    - adjust
+    - assign
+    - return
+    - review
+    - roster
+    - share
+    designer:
+    - adjust
+    - assign
+    - gossip
+    - roster
+    - share
+    tester:
+    - adjust
+    - assign
+    - gossip
+    - roster
+    - share
+    occupational_doctor:
+    - adjust
+    - return
+    health_pa:
+    - adjust
+    - return
+    pay_specialist:
+    - pay
+    - reconcile
+    wage_officer:
+    - pay
+    - reconcile
+    hiring_chair:
+    - hire
+    - review
+    talent_lead:
+    - hire
+    - review
+    operations_manager:
+    - assign
+    - hire
+    - share
+    planning_manager:
+    - assign
+    - hire
+    - share
+    payroll_consultant:
+    - pay
+    - reconcile
+    payroll_auditor:
+    - pay
+    - reconcile
+    wage_researcher:
+    - share
+    - study
+    hours_researcher:
+    - share
+    - study
+    shop_steward:
+    - adjust
+    - reconcile
+    - review
+    grievance_officer:
+    - adjust
+    - reconcile
+    - review
+    site_inspector:
+    - adjust
+    - return
+    ergonomist:
+    - adjust
+    - return
+  purpose_information_types:
+    adjust:
+    - restriction
+    - break
+    roster:
+    - schedule
+    - absence
+    - break
+    return:
+    - restriction
+    - break
+    assign:
+    - restriction
+    - break
+    - schedule
+    - file
+    pay:
+    - account
+    - paystub
+    reconcile:
+    - paystub
+    - account
+    - schedule
+    hire:
+    - background
+    - review
+    review:
+    - review
+    study:
+    - schedule
+    - paystub
+    share:
+    - file
+    - schedule
+    gossip:
+    - review
+    - background
+    - absence
+  condition_requires:
+    request:
+      information_type:
+      - restriction
+      - break
+      purpose:
+      - adjust
+      - roster
+      - assign
+      - return
+    request_v2:
+      information_type:
+      - restriction
+      - break
+      purpose:
+      - adjust
+      - roster
+      - assign
+      - return
+    request_v3:
+      information_type:
+      - restriction
+      - break
+      purpose:
+      - adjust
+      - roster
+      - assign
+      - return
+    pay_request:
+      purpose:
+      - reconcile
+      information_type:
+      - paystub
+      - account
+      - schedule
+    pay_request_v2:
+      purpose:
+      - reconcile
+      information_type:
+      - paystub
+      - account
+      - schedule
+    pay_request_v3:
+      purpose:
+      - reconcile
+      information_type:
+      - paystub
+      - account
+      - schedule
+  forbidden:
+  - equal:
+    - sender
+    - recipient
+  missing_edge: forbidden
+  needs_mode: one_of

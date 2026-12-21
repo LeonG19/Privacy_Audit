@@ -43,8 +43,13 @@ def build_parser(root: Optional[Path] = None) -> argparse.ArgumentParser:
     p.add_argument("--data-dir", type=Path, help="override <root>/data")
     sub = p.add_subparsers(dest="command", required=True)
     review = sub.add_parser("review").add_subparsers(dest="action", required=True)
-    review.add_parser("ingest").add_argument("--sheets", required=True, type=Path)
-    sub.add_parser("freeze").add_argument("--reviewer", required=True, choices=["human"])
+    intake = review.add_parser("ingest")
+    intake.add_argument("--sheets", required=True, type=Path)
+    freeze = sub.add_parser("freeze")
+    freeze.add_argument("--reviewer", required=True, choices=["human"])
+    for command in (intake, freeze):
+        command.add_argument("--single-reviewer", action="store_true",
+                             help="One blind source review and one assigned reviewer per pair")
     from ci_audit.agent_eval.cli import register
     register(sub)
     from ci_audit.operators.cli import register as register_operators
@@ -669,7 +674,9 @@ def main(argv: Optional[list[str]] = None) -> int:
         paths = _paths(args)
         if args.command in ("review", "freeze"):
             from ci_audit.human_review import ingest, freeze
-            return ingest(args.sheets) if args.command == "review" else freeze()
+            if args.command == "review":
+                return ingest(args.sheets, args.single_reviewer)
+            return freeze(args.single_reviewer)
         if args.command in ("operators", "normalize", "plan-operators", "flows"):
             from ci_audit.operators.cli import dispatch
             return dispatch(args, paths)
