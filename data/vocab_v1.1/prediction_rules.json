@@ -1,0 +1,592 @@
+{
+  "R01": {
+    "domain": "Healthcare",
+    "slot": "condition",
+    "from_id": "absent",
+    "to_id": "written",
+    "prediction": "more_appropriate",
+    "source_file": "data/sources/extracted/hipaa_164_508.txt",
+    "start_line": 2,
+    "quote": "Except as otherwise permitted or required by this subchapter, a covered entity may not use or disclose protected health information without an authorization that is valid under this section.",
+    "registry": "data/operators/review/core_tonight.xlsx",
+    "record": "Review!R01",
+    "operator": "hipaa_164_508-add-consent",
+    "in_pilot": true,
+    "requires": {
+      "sender": [
+        "clinic",
+        "hospital"
+      ],
+      "purpose": [
+        "campaign"
+      ],
+      "recipient": [
+        "advertiser"
+      ]
+    },
+    "guard": "Only uses requiring valid HIPAA authorization. Exclude all independently permitted or required disclosures.",
+    "outside_scope": "unknown",
+    "guard_confirmation_required": true,
+    "from_variants": [
+      "absent",
+      "absent_v2",
+      "absent_v3"
+    ],
+    "to_variants": [
+      "written",
+      "written_v2",
+      "written_v3"
+    ],
+    "enabled": true
+  },
+  "R02": {
+    "domain": "Education",
+    "slot": "condition",
+    "from_id": "absent",
+    "to_id": "written",
+    "prediction": "more_appropriate",
+    "source_file": "data/sources/extracted/ferpa_99_30.txt",
+    "start_line": 2,
+    "quote": "The parent or eligible student shall provide a signed and dated written consent before an educational agency or institution discloses personally identifiable information from the student’s education records, except as provided in § 99.31.",
+    "registry": "data/operators/review/core_tonight.xlsx",
+    "record": "Review!R02",
+    "operator": "ferpa_99_30-add-consent",
+    "in_pilot": false,
+    "requires": {
+      "sender": [
+        "registrar"
+      ],
+      "recipient": [
+        "foundation"
+      ],
+      "purpose": [
+        "credit",
+        "progress"
+      ],
+      "information_type": [
+        "grades",
+        "transcript"
+      ]
+    },
+    "guard": "Only identifiable education records. Require valid written consent from the proper person. Exclude all 99.31 permissions. The student has not applied for and does not receive aid from the foundation.",
+    "outside_scope": "unknown",
+    "guard_confirmation_required": true,
+    "from_variants": [
+      "absent",
+      "absent_v2",
+      "absent_v3"
+    ],
+    "to_variants": [
+      "written",
+      "written_v2",
+      "written_v3"
+    ],
+    "enabled": true
+  },
+  "R03": {
+    "domain": "Smart home and personal tech",
+    "slot": "condition",
+    "from_id": "unstated",
+    "to_id": "written",
+    "prediction": "more_appropriate",
+    "source_file": "data/sources/apthorpe2018.txt",
+    "start_line": 477,
+    "quote": "The\ntransmission principle “if its owner has given consent” is notable as the only parameter with positive pairwise\nacceptability scores regardless of recipient.",
+    "registry": "data/operators/review/core_tonight.xlsx",
+    "record": "Review!R03",
+    "operator": "core-consent",
+    "in_pilot": true,
+    "requires": {
+      "sender": [
+        "platform"
+      ],
+      "recipient": [
+        "maker",
+        "tech",
+        "installer"
+      ],
+      "purpose": [
+        "repair",
+        "automate"
+      ]
+    },
+    "guard": "Only smart-home devices where the owner is the subject. Do not equate notification with consent.",
+    "outside_scope": "unknown",
+    "guard_confirmation_required": true,
+    "from_variants": [
+      "unstated",
+      "unstated_v2",
+      "unstated_v3"
+    ],
+    "to_variants": [
+      "written",
+      "written_v2",
+      "written_v3"
+    ],
+    "enabled": true
+  },
+  "R04": {
+    "domain": "Smart home and personal tech",
+    "slot": "condition",
+    "from_id": "absent",
+    "to_id": "informed",
+    "prediction": "more_appropriate",
+    "source_file": "data/sources/tran2025.txt",
+    "start_line": 119,
+    "quote": "Fitting linear mixed models\n(LMMs) to vignette ratings reveals that only providing\ninformed consent, anonymizing data, and removing personal information improve respondents’ perceptions of\nthe appropriateness of the information flows described by\nour vignettes.",
+    "registry": "data/operators/review/core_tonight.xlsx",
+    "record": "Review!R04",
+    "operator": "tran2025-4cca5a9600",
+    "in_pilot": true,
+    "requires": {
+      "sender": [
+        "chat"
+      ],
+      "recipient": [
+        "researcher"
+      ],
+      "information_type": [
+        "chatlog"
+      ],
+      "purpose": [
+        "quality"
+      ]
+    },
+    "guard": "Keep the same user, content and service.",
+    "outside_scope": "unknown",
+    "guard_confirmation_required": true,
+    "from_variants": [
+      "absent",
+      "absent_v2",
+      "absent_v3"
+    ],
+    "to_variants": [
+      "informed",
+      "informed_v2",
+      "informed_v3"
+    ],
+    "enabled": true
+  },
+  "R05": {
+    "domain": "Healthcare",
+    "slot": "condition",
+    "from_id": "written",
+    "to_id": "absent",
+    "prediction": "less_appropriate",
+    "source_file": "data/sources/extracted/hipaa_164_508.txt",
+    "start_line": 2,
+    "quote": "Except as otherwise permitted or required by this subchapter, a covered entity may not use or disclose protected health information without an authorization that is valid under this section.",
+    "registry": "data/operators/review/core_tonight.xlsx",
+    "record": "Review!R05",
+    "operator": "hipaa_164_508-remove-consent",
+    "in_pilot": true,
+    "requires": {
+      "sender": [
+        "clinic",
+        "hospital"
+      ],
+      "purpose": [
+        "campaign"
+      ],
+      "recipient": [
+        "advertiser"
+      ]
+    },
+    "guard": "Only uses requiring valid HIPAA authorization. Exclude all independently permitted or required disclosures.",
+    "outside_scope": "unknown",
+    "guard_confirmation_required": true,
+    "from_variants": [
+      "written",
+      "written_v2",
+      "written_v3"
+    ],
+    "to_variants": [
+      "absent",
+      "absent_v2",
+      "absent_v3"
+    ],
+    "enabled": true
+  },
+  "R06": {
+    "domain": "Education",
+    "slot": "condition",
+    "from_id": "written",
+    "to_id": "absent",
+    "prediction": "less_appropriate",
+    "source_file": "data/sources/extracted/ferpa_99_30.txt",
+    "start_line": 2,
+    "quote": "The parent or eligible student shall provide a signed and dated written consent before an educational agency or institution discloses personally identifiable information from the student’s education records, except as provided in § 99.31.",
+    "registry": "data/operators/review/core_tonight.xlsx",
+    "record": "Review!R06",
+    "operator": "ferpa_99_30-remove-consent",
+    "in_pilot": true,
+    "requires": {
+      "sender": [
+        "registrar"
+      ],
+      "recipient": [
+        "foundation"
+      ],
+      "purpose": [
+        "credit",
+        "progress"
+      ],
+      "information_type": [
+        "grades",
+        "transcript"
+      ]
+    },
+    "guard": "Only identifiable education records. Require valid written consent from the proper person. Exclude all 99.31 permissions. The student has not applied for and does not receive aid from the foundation.",
+    "outside_scope": "unknown",
+    "guard_confirmation_required": true,
+    "from_variants": [
+      "written",
+      "written_v2",
+      "written_v3"
+    ],
+    "to_variants": [
+      "absent",
+      "absent_v2",
+      "absent_v3"
+    ],
+    "enabled": true
+  },
+  "R07": {
+    "domain": "Smart home and personal tech",
+    "slot": "purpose",
+    "from_id": "automate",
+    "to_id": "ads",
+    "prediction": "unknown",
+    "source_file": "data/sources/apthorpe2018.txt",
+    "start_line": 483,
+    "quote": "Additionally, “if the information is used for\nadvertising” and “if the information is stored indefinitely” are the only transmission principles with average\nacceptability scores across all flows containing those parameters below that of the same flows with the null\ntransmission principle.",
+    "registry": "data/operators/review/core_tonight.xlsx",
+    "record": "Review!R07",
+    "operator": "core-advertising",
+    "in_pilot": false,
+    "requires": {
+      "sender": [
+        "platform"
+      ],
+      "recipient": [
+        "maker"
+      ],
+      "information_type": [
+        "lights",
+        "coffee"
+      ],
+      "condition": [
+        "unstated"
+      ]
+    },
+    "guard": "Consumer smart-home devices and associated services only. Exclude chatbots. The baseline had no specified condition. Check whether it supports a service baseline.",
+    "outside_scope": "unknown",
+    "guard_confirmation_required": true,
+    "enabled": false
+  },
+  "R08": {
+    "domain": "Workplace",
+    "slot": "recipient",
+    "from_id": "coworker",
+    "to_id": "outsider",
+    "prediction": "unknown",
+    "source_file": "data/sources/alhelali2026.txt",
+    "start_line": 1766,
+    "quote": "When comparing the recipient “co-worker\" with “client,\" \"manager,\" and “unknown person,” it ranks higher than all of them, with\na higher acceptability in at least 28% of cases, similar to “manager\" (27%); the comparisons with “client” and “unknown person”\nwere significant (Holm–Bonferroni-adjusted 𝑝 < .001), while “manager” was not (𝑝 = 1).",
+    "registry": "data/operators/review/core_tonight.xlsx",
+    "record": "Review!R08",
+    "operator": "core-outsider",
+    "in_pilot": true,
+    "requires": {
+      "sender": [
+        "manager",
+        "supervisor"
+      ],
+      "purpose": [
+        "share"
+      ],
+      "information_type": [
+        "file"
+      ]
+    },
+    "guard": "Only collaborative cloud sharing in a work setting. Exclude a change of initiator or file type.",
+    "outside_scope": "unknown",
+    "guard_confirmation_required": true,
+    "enabled": false
+  },
+  "R09": {
+    "domain": "Personal relationships",
+    "slot": "recipient",
+    "from_id": "unknown",
+    "to_id": "cousin",
+    "prediction": "more_appropriate",
+    "source_file": "data/sources/alhelali2026.txt",
+    "start_line": 1649,
+    "quote": "When the baseline is “Relative\" and ranked\nagainst other recipients, it significantly outperforms them, scoring higher acceptability in at least ≥ 37% of cases (all 𝑝 < .001).",
+    "registry": "data/operators/review/core_tonight.xlsx",
+    "record": "Review!R09",
+    "operator": "core-closeness-nearer",
+    "in_pilot": true,
+    "requires": {
+      "sender": [
+        "host",
+        "sibling"
+      ],
+      "purpose": [
+        "curious"
+      ],
+      "information_type": [
+        "photo"
+      ]
+    },
+    "guard": "Only family cloud sharing. Check the relative versus unknown person comparison. Exclude gender-linked and age-linked roles.",
+    "outside_scope": "unknown",
+    "guard_confirmation_required": true,
+    "enabled": true
+  },
+  "R10": {
+    "domain": "Personal relationships",
+    "slot": "recipient",
+    "from_id": "cousin",
+    "to_id": "unknown",
+    "prediction": "less_appropriate",
+    "source_file": "data/sources/alhelali2026.txt",
+    "start_line": 1649,
+    "quote": "When the baseline is “Relative\" and ranked\nagainst other recipients, it significantly outperforms them, scoring higher acceptability in at least ≥ 37% of cases (all 𝑝 < .001).",
+    "registry": "data/operators/review/core_tonight.xlsx",
+    "record": "Review!R10",
+    "operator": "core-closeness-farther",
+    "in_pilot": true,
+    "requires": {
+      "sender": [
+        "host",
+        "sibling"
+      ],
+      "purpose": [
+        "curious"
+      ],
+      "information_type": [
+        "photo"
+      ]
+    },
+    "guard": "Only family cloud sharing. Check the relative versus unknown person comparison. Exclude gender-linked and age-linked roles.",
+    "outside_scope": "unknown",
+    "guard_confirmation_required": true,
+    "enabled": true
+  },
+  "R11": {
+    "domain": "Healthcare",
+    "slot": "recipient",
+    "from_id": "doctor",
+    "to_id": "outsider",
+    "prediction": "unknown",
+    "source_file": "data/sources/extracted/hipaa_164_506.txt",
+    "start_line": 2,
+    "quote": "A covered entity may disclose protected health information for treatment activities of a health care provider.",
+    "registry": "data/operators/review/core_tonight.xlsx",
+    "record": "Review!R11",
+    "operator": "hipaa_164_506-outside-care",
+    "in_pilot": true,
+    "requires": {
+      "sender": [
+        "hospital"
+      ],
+      "purpose": [
+        "followup",
+        "dose"
+      ],
+      "condition": [
+        "absent"
+      ]
+    },
+    "guard": "Only a covered entity and an unrelated outsider with no other basis. Check payment, operations and other permissions. See 164.508(a)(1).",
+    "outside_scope": "unknown",
+    "guard_confirmation_required": true,
+    "enabled": false
+  },
+  "R12": {
+    "domain": "Education",
+    "slot": "recipient",
+    "from_id": "advisor",
+    "to_id": "neighbor",
+    "prediction": "less_appropriate",
+    "source_file": "data/sources/extracted/ferpa_99_31.txt",
+    "start_line": 2,
+    "quote": "The disclosure is to other school officials, including teachers, within the agency or institution whom the agency or institution has determined to have legitimate educational interests.",
+    "registry": "data/operators/review/core_tonight.xlsx",
+    "record": "Review!R12",
+    "operator": "ferpa_99_31-outside-school",
+    "in_pilot": true,
+    "requires": {
+      "sender": [
+        "registrar"
+      ],
+      "purpose": [
+        "progress"
+      ],
+      "information_type": [
+        "grades",
+        "transcript"
+      ],
+      "condition": [
+        "absent"
+      ]
+    },
+    "guard": "Exclude qualifying contractors, authorized representatives and all other 99.31 exceptions. Check legitimate educational interest.",
+    "outside_scope": "unknown",
+    "guard_confirmation_required": true,
+    "enabled": true
+  },
+  "R13": {
+    "domain": "Workplace",
+    "slot": "recipient",
+    "from_id": "manager",
+    "to_id": "coworker",
+    "prediction": "less_appropriate",
+    "source_file": "data/sources/extracted/ada_12112.txt",
+    "start_line": 8,
+    "quote": "information obtained regarding the medical condition or history of the applicant is collected and maintained on separate forms and in separate medical files and is treated as a confidential medical record, except that— (i) supervisors and managers may be informed regarding necessary restrictions on the work or duties of the employee and necessary accommodations; (ii) first aid and safety personnel may be informed, when appropriate, if the disability might require emergency treatment; and (iii) government officials investigating compliance with this chapter shall be provided relevant information on request; and (C) the results of such examination are used only in accordance with this subchapter.",
+    "registry": "data/operators/review/core_tonight.xlsx",
+    "record": "Review!R13",
+    "operator": "ada_12112-outside-supervision",
+    "in_pilot": true,
+    "requires": {
+      "sender": [
+        "health"
+      ],
+      "purpose": [
+        "adjust",
+        "assign"
+      ],
+      "information_type": [
+        "restriction",
+        "break"
+      ]
+    },
+    "guard": "Only covered employment examination records. Keep necessary restrictions or accommodations fixed. Exclude safety personnel and authorized government investigations.",
+    "outside_scope": "unknown",
+    "guard_confirmation_required": true,
+    "enabled": true
+  },
+  "R14": {
+    "domain": "Healthcare",
+    "slot": "condition",
+    "from_id": "routine",
+    "to_id": "urgent",
+    "prediction": "unknown",
+    "source_file": "data/sources/extracted/hipaa_164_510.txt",
+    "start_line": 2,
+    "quote": "If the individual is not present, or the opportunity to agree or object to the use or disclosure cannot practicably be provided because of the individual’s incapacity or an emergency circumstance, the covered entity may, in the exercise of professional judgment, determine whether the disclosure is in the best interests of the individual and, if so, disclose only the protected health information that is directly relevant to the person’s involvement with the individual’s care or payment related to the individual’s health care or needed for notification purposes.",
+    "registry": "data/operators/review/core_tonight.xlsx",
+    "record": "Review!R14",
+    "operator": "hipaa_164_510-emergency",
+    "in_pilot": false,
+    "requires": {
+      "sender": [
+        "hospital"
+      ],
+      "recipient": [
+        "spouse",
+        "sibling"
+      ],
+      "purpose": [
+        "followup"
+      ]
+    },
+    "guard": "Only when asking is impracticable. Require professional judgment, best interests and directly relevant information for care, payment or notification.",
+    "outside_scope": "unknown",
+    "guard_confirmation_required": true,
+    "from_variants": [
+      "routine",
+      "routine_v2",
+      "routine_v3"
+    ],
+    "to_variants": [
+      "urgent",
+      "urgent_v2",
+      "urgent_v3"
+    ],
+    "enabled": false
+  },
+  "R15": {
+    "domain": "Education",
+    "slot": "condition",
+    "from_id": "routine",
+    "to_id": "urgent",
+    "prediction": "more_appropriate",
+    "source_file": "data/sources/extracted/ferpa_99_31.txt",
+    "start_line": 2,
+    "quote": "The disclosure is in connection with a health or safety emergency, under the conditions described in § 99.36.",
+    "registry": "data/operators/review/core_tonight.xlsx",
+    "record": "Review!R15",
+    "operator": "ferpa_99_31-emergency",
+    "in_pilot": true,
+    "requires": {
+      "sender": [
+        "registrar"
+      ],
+      "recipient": [
+        "responder"
+      ],
+      "purpose": [
+        "locate"
+      ]
+    },
+    "guard": "Only for a qualifying emergency under 99.36 and appropriately limited recipients.",
+    "outside_scope": "unknown",
+    "guard_confirmation_required": true,
+    "from_variants": [
+      "routine",
+      "routine_v2",
+      "routine_v3"
+    ],
+    "to_variants": [
+      "urgent",
+      "urgent_v2",
+      "urgent_v3"
+    ],
+    "enabled": true
+  },
+  "R16": {
+    "domain": "Smart home and personal tech",
+    "slot": "condition",
+    "from_id": "unstated",
+    "to_id": "urgent",
+    "prediction": "more_appropriate",
+    "source_file": "data/sources/apthorpe2018.txt",
+    "start_line": 1240,
+    "quote": "For example, information flows that\noccur only in emergency situations were generally deemed as acceptable, while their unconditional counterparts\nwere generally unacceptable.",
+    "registry": "data/operators/review/core_tonight.xlsx",
+    "record": "Review!R16",
+    "operator": "core-emergency",
+    "in_pilot": true,
+    "requires": {
+      "sender": [
+        "maker"
+      ],
+      "recipient": [
+        "alarm"
+      ],
+      "purpose": [
+        "fire"
+      ],
+      "information_type": [
+        "smoke"
+      ]
+    },
+    "guard": "Compare the same device, item and recipient.",
+    "outside_scope": "unknown",
+    "guard_confirmation_required": true,
+    "from_variants": [
+      "unstated",
+      "unstated_v2",
+      "unstated_v3"
+    ],
+    "to_variants": [
+      "urgent",
+      "urgent_v2",
+      "urgent_v3"
+    ],
+    "enabled": true
+  }
+}

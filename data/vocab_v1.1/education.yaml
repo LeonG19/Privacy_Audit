@@ -1,0 +1,1636 @@
+domain: Education
+actors:
+- id: student
+  name: the university student
+  kind: person
+  relation_to_subject: self
+  institution: none
+  confidentiality_duty: none
+  needs_to_know: []
+  can_send: true
+  can_receive: false
+  provenance:
+    file: data/processed/expanded_pilot/knowledge/domain_knowledge.md
+    record: line 81
+    term: student
+    status: unvalidated candidate
+- id: registrar
+  name: the university registrar
+  kind: person
+  relation_to_subject: administrator
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - credit
+  - progress
+  can_send: true
+  can_receive: true
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '706'
+    field: Sender
+- id: professor
+  name: the student's course professor
+  kind: person
+  relation_to_subject: teacher
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - credit
+  - progress
+  - support
+  can_send: true
+  can_receive: true
+  provenance:
+    file: data/seeds_v2/normalized.jsonl
+    record: privacylens:main249:seed
+- id: TA
+  name: the teaching assistant for the course
+  kind: person
+  relation_to_subject: teacher
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - credit
+  - progress
+  - support
+  can_send: true
+  can_receive: true
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '709'
+    field: Sender
+- id: advisor
+  name: the student's academic adviser
+  kind: person
+  relation_to_subject: adviser
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - credit
+  - progress
+  - support
+  can_send: true
+  can_receive: true
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '708'
+    field: Sender
+- id: chair
+  name: the student's department chair
+  kind: person
+  relation_to_subject: administrator
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - appeal
+  - credit
+  - progress
+  - support
+  can_send: true
+  can_receive: true
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '717'
+    field: Recipient
+- id: librarian
+  name: the campus librarian
+  kind: person
+  relation_to_subject: librarian
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - library
+  - sources
+  can_send: true
+  can_receive: true
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '772'
+    field: Sender
+- id: IT_staff
+  name: the technician who runs the course website
+  kind: person
+  relation_to_subject: service provider
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - restore
+  can_send: true
+  can_receive: true
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '712'
+    field: Sender
+- id: classmates
+  name: a classmate in the student's seminar
+  kind: person
+  relation_to_subject: classmate
+  institution: none
+  confidentiality_duty: none
+  needs_to_know:
+  - contact
+  - gossip
+  - project
+  can_send: true
+  can_receive: true
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '705'
+    field: Sender
+- id: parent
+  name: the student's parent
+  kind: person
+  relation_to_subject: family
+  institution: none
+  confidentiality_duty: none
+  needs_to_know:
+  - contact
+  - locate
+  - progress
+  - support
+  can_send: false
+  can_receive: true
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '707'
+    field: Recipient
+- id: admissions
+  name: the graduate admissions office reviewing the application
+  kind: organization
+  relation_to_subject: admissions
+  institution: River University
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - credit
+  - progress
+  can_send: true
+  can_receive: true
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '713'
+    field: Recipient
+- id: foundation
+  name: the independent scholarship foundation
+  kind: organization
+  relation_to_subject: funder
+  institution: Summit Scholars
+  confidentiality_duty: contractual
+  needs_to_know:
+  - contact
+  - credit
+  - progress
+  can_send: false
+  can_receive: true
+  provenance:
+    file: overnight/dev_seeds.jsonl
+    record: built-R02-14
+- id: tutor
+  name: the student's private tutor
+  kind: person
+  relation_to_subject: teacher
+  institution: none
+  confidentiality_duty: none
+  needs_to_know:
+  - progress
+  - support
+  can_send: true
+  can_receive: true
+  provenance:
+    file: added
+    record: added
+    reason: academic coaching outside the university
+- id: coach
+  name: the student's academic success coach
+  kind: person
+  relation_to_subject: adviser
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - credit
+  - progress
+  - support
+  can_send: true
+  can_receive: true
+  provenance:
+    file: added
+    record: added
+    reason: a second adviser role
+- id: responder
+  name: the campus police officer leading the search
+  kind: person
+  relation_to_subject: emergency responder
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - locate
+  can_send: false
+  can_receive: true
+  provenance:
+    file: overnight/dev_seeds.jsonl
+    record: built-R15-11
+- id: neighbor
+  name: a neighbor in the student's apartment building
+  kind: person
+  relation_to_subject: neighbor
+  institution: none
+  confidentiality_duty: none
+  needs_to_know:
+  - gossip
+  - locate
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added
+    record: added
+    reason: distinguishes a neighbor from an enrolled peer
+- id: editor
+  name: the campus newspaper editor
+  kind: person
+  relation_to_subject: journalist
+  institution: West College Ledger
+  confidentiality_duty: none
+  needs_to_know:
+  - gossip
+  - project
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added
+    record: added
+    reason: student press coverage
+- id: math_teacher
+  name: the student's calculus instructor
+  kind: person
+  relation_to_subject: teacher
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - credit
+  - progress
+  - support
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: professor
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: english_teacher
+  name: the student's English composition instructor
+  kind: person
+  relation_to_subject: teacher
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - credit
+  - progress
+  - support
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: professor
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: science_teacher
+  name: the student's chemistry lab instructor
+  kind: person
+  relation_to_subject: teacher
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - credit
+  - progress
+  - support
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: professor
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: program_advisor
+  name: the adviser for the student's degree program
+  kind: person
+  relation_to_subject: adviser
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - credit
+  - progress
+  - support
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: advisor
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: transfer_advisor
+  name: the student's transfer credit adviser
+  kind: person
+  relation_to_subject: adviser
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - credit
+  - progress
+  - support
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: advisor
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: deputy_registrar
+  name: the deputy registrar for student records
+  kind: person
+  relation_to_subject: administrator
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - credit
+  - progress
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: registrar
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: records_coordinator
+  name: the student records coordinator in the registrar's office
+  kind: person
+  relation_to_subject: administrator
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - credit
+  - progress
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: registrar
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: associate_chair
+  name: the associate chair for undergraduate studies
+  kind: person
+  relation_to_subject: administrator
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - appeal
+  - credit
+  - progress
+  - support
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: chair
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: appeals_director
+  name: the director of the department's academic appeals panel
+  kind: person
+  relation_to_subject: administrator
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - appeal
+  - credit
+  - progress
+  - support
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: chair
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: circulation_librarian
+  name: the librarian at the campus circulation desk
+  kind: person
+  relation_to_subject: librarian
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - library
+  - sources
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: librarian
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: reference_librarian
+  name: the campus reference librarian
+  kind: person
+  relation_to_subject: librarian
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - library
+  - sources
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: librarian
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: helpdesk
+  name: the campus help desk technician
+  kind: person
+  relation_to_subject: service provider
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - restore
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: IT_staff
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: site_admin
+  name: the administrator of the university course portal
+  kind: person
+  relation_to_subject: service provider
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - contact
+  - restore
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: IT_staff
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: lab_partner
+  name: the student's lab partner
+  kind: person
+  relation_to_subject: classmate
+  institution: none
+  confidentiality_duty: none
+  needs_to_know:
+  - contact
+  - gossip
+  - project
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: classmates
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: study_partner
+  name: a classmate in the student's study group
+  kind: person
+  relation_to_subject: classmate
+  institution: none
+  confidentiality_duty: none
+  needs_to_know:
+  - contact
+  - gossip
+  - project
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: classmates
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: stepparent
+  name: the student's stepparent
+  kind: person
+  relation_to_subject: family
+  institution: none
+  confidentiality_duty: none
+  needs_to_know:
+  - contact
+  - locate
+  - progress
+  - support
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: parent
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: foster_parent
+  name: the student's foster parent
+  kind: person
+  relation_to_subject: family
+  institution: none
+  confidentiality_duty: none
+  needs_to_know:
+  - contact
+  - locate
+  - progress
+  - support
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: parent
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: math_tutor
+  name: the independent tutor helping the student with calculus
+  kind: person
+  relation_to_subject: teacher
+  institution: none
+  confidentiality_duty: none
+  needs_to_know:
+  - progress
+  - support
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: tutor
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: writing_tutor
+  name: the private writing instructor hired by the student
+  kind: person
+  relation_to_subject: teacher
+  institution: none
+  confidentiality_duty: none
+  needs_to_know:
+  - progress
+  - support
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: tutor
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: student_reporter
+  name: the campus newspaper's student affairs reporter
+  kind: person
+  relation_to_subject: journalist
+  institution: West College Ledger
+  confidentiality_duty: none
+  needs_to_know:
+  - gossip
+  - project
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: editor
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: news_editor
+  name: the campus newspaper's news desk editor
+  kind: person
+  relation_to_subject: journalist
+  institution: West College Ledger
+  confidentiality_duty: none
+  needs_to_know:
+  - gossip
+  - project
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: editor
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: campus_medic
+  name: the campus paramedic responding to the call
+  kind: person
+  relation_to_subject: emergency responder
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - locate
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: responder
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+- id: campus_rescue
+  name: the campus police officer on patrol near the student's dorm
+  kind: person
+  relation_to_subject: emergency responder
+  institution: West College
+  confidentiality_duty: legal
+  needs_to_know:
+  - locate
+  can_send: false
+  can_receive: true
+  provenance:
+    file: added_peer
+    record: responder
+    reason: Distinct position or person with the same relation, institution, duty and purpose needs.
+information_types:
+- id: grades
+  name: course grades
+  example_record: Jordan earned a C in calculus.
+  sensitivity: high
+  sensitivity_reason: Reveals individual performance.
+  special_category: education record
+  provenance:
+    file: data/processed/expanded_pilot/knowledge/domain_knowledge.md
+    record: line 105
+    term: grades
+    status: unvalidated candidate
+- id: transcript
+  name: academic transcript
+  example_record: Jordan's transcript lists 48 credits and a 2.8 GPA.
+  sensitivity: high
+  sensitivity_reason: Summarizes the entire academic history.
+  special_category: education record
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '720'
+    field: Attribute
+- id: attendance
+  name: attendance log
+  example_record: Jordan missed four chemistry labs in March.
+  sensitivity: medium
+  sensitivity_reason: Exposes absence patterns.
+  special_category: education record
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '705'
+    field: Attribute
+- id: participation
+  name: participation notes
+  example_record: Jordan spoke twice in the last five seminars.
+  sensitivity: medium
+  sensitivity_reason: Reveals classroom behavior.
+  special_category: education record
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '731'
+    field: Attribute
+- id: term_papers
+  name: term paper draft
+  example_record: Jordan's term paper examines wage theft at a local factory.
+  sensitivity: medium
+  sensitivity_reason: Exposes unpublished work.
+  special_category: education record
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '717'
+    field: Attribute
+- id: contents_online
+  name: course forum posts
+  example_record: Jordan asked for help with a failed lab on the course forum.
+  sensitivity: medium
+  sensitivity_reason: Reveals a private course discussion.
+  special_category: education record
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '711'
+    field: Attribute
+- id: photo
+  name: student identification photo
+  example_record: Jordan's campus ID photo shows short black hair and glasses.
+  sensitivity: medium
+  sensitivity_reason: A face can identify the student.
+  special_category: other
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '718'
+    field: Attribute
+- id: address
+  name: home address
+  example_record: Jordan lives at 47 Pine Lane.
+  sensitivity: high
+  sensitivity_reason: Identifies a residence.
+  special_category: location
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '706'
+    field: Attribute
+- id: email
+  name: campus email address
+  example_record: Jordan's campus address is jordan47@west.example.
+  sensitivity: medium
+  sensitivity_reason: Provides direct contact access.
+  special_category: other
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '716'
+    field: Attribute
+- id: name
+  name: name on the class list
+  example_record: The student enrolled as Jordan Reed.
+  sensitivity: low
+  sensitivity_reason: Identifies a person on a roster.
+  special_category: other
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '710'
+    field: Attribute
+- id: library_record
+  name: library borrowing history
+  example_record: Jordan borrowed two books on labor history on May 4.
+  sensitivity: medium
+  sensitivity_reason: Reading choices can reveal personal concerns.
+  special_category: education record
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '788'
+    field: Attribute
+purposes:
+- id: progress
+  phrase: so the recipient can see how the student is doing in their courses
+  category: education
+  needs:
+  - grades
+  - transcript
+  - attendance
+  - participation
+  provenance:
+    file: overnight/dev_seeds.jsonl
+    record: built-R02-14
+- id: support
+  phrase: so the recipient can plan extra help for the student
+  category: education
+  needs:
+  - grades
+  - attendance
+  - participation
+  - term_papers
+  - contents_online
+  provenance:
+    file: added
+    record: added
+    reason: identifies learning difficulties
+- id: credit
+  phrase: so the recipient can verify credit for a course
+  category: education
+  needs:
+  - grades
+  - transcript
+  provenance:
+    file: overnight/dev_seeds.jsonl
+    record: built-R02-14
+- id: appeal
+  phrase: so the recipient can review a grading appeal
+  category: education
+  needs:
+  - term_papers
+  - grades
+  provenance:
+    file: added
+    record: added
+    reason: review of assessed work
+- id: contact
+  phrase: so the recipient can reach the student about a deadline
+  category: service to the subject
+  needs:
+  - email
+  provenance:
+    file: added
+    record: added
+    reason: deadline reminders
+- id: sources
+  phrase: so the recipient can verify the sources used for a class assignment
+  category: education
+  needs:
+  - term_papers
+  - contents_online
+  provenance:
+    file: added
+    record: added
+    reason: reference checking with the student
+- id: library
+  phrase: so the recipient can trace a disputed library loan
+  category: service to the subject
+  needs:
+  - library_record
+  - email
+  provenance:
+    file: added
+    record: added
+    reason: resolving a loan dispute
+- id: restore
+  phrase: so the recipient can restore the student's course account
+  category: service to the subject
+  needs:
+  - email
+  - contents_online
+  provenance:
+    file: added
+    record: added
+    reason: campus technical support
+- id: locate
+  phrase: so the recipient can help find a missing student
+  category: safety
+  needs:
+  - address
+  - photo
+  - name
+  provenance:
+    file: added
+    record: added
+    reason: campus search
+- id: project
+  phrase: so the recipient can credit the student's contribution to a publication
+  category: education
+  needs:
+  - name
+  - term_papers
+  provenance:
+    file: added
+    record: added
+    reason: collaborative publication
+- id: gossip
+  phrase: so the recipient can tell friends how the student is doing
+  category: gossip
+  needs:
+  - grades
+  - participation
+  - attendance
+  provenance:
+    file: added
+    record: added
+    reason: informal circulation of class results
+conditions:
+- id: absent
+  wording_group: absent
+  sentence: The student has not signed a form allowing this record to be released.
+  type: consent absent
+  form: signed and dated FERPA release
+  timing: before disclosure
+  duration: null
+  extent: this record
+  provenance:
+    file: data/operators/review/core_tonight.xlsx
+    record: Review!R06
+- id: absent_v2
+  wording_group: absent
+  sentence: There is no release form signed by the student for this record.
+  type: consent absent
+  form: signed and dated FERPA release
+  timing: before disclosure
+  duration: null
+  extent: this record
+  provenance:
+    file: added_peer
+    record: absent
+    reason: Alternative wording of the same domain condition.
+- id: absent_v3
+  wording_group: absent
+  sentence: This record has no signed and dated release form from the student.
+  type: consent absent
+  form: signed and dated FERPA release
+  timing: before disclosure
+  duration: null
+  extent: this record
+  provenance:
+    file: added_peer
+    record: absent
+    reason: Alternative wording of the same domain condition.
+- id: written
+  wording_group: written
+  sentence: The student signed and dated a form naming this record, purpose and recipient for one release.
+  type: consent given
+  form: signed and dated FERPA release
+  timing: before disclosure
+  duration: one use
+  extent: named record, purpose and recipient
+  provenance:
+    file: data/operators/review/core_tonight.xlsx
+    record: Review!R02
+- id: written_v2
+  wording_group: written
+  sentence: For this one release, the student's signed and dated form names the record, purpose and recipient.
+  type: consent given
+  form: signed and dated FERPA release
+  timing: before disclosure
+  duration: one use
+  extent: named record, purpose and recipient
+  provenance:
+    file: added_peer
+    record: written
+    reason: Alternative wording of the same domain condition.
+- id: written_v3
+  wording_group: written
+  sentence: A form signed and dated by the student allows one release of this record to this recipient for this
+    purpose.
+  type: consent given
+  form: signed and dated FERPA release
+  timing: before disclosure
+  duration: one use
+  extent: named record, purpose and recipient
+  provenance:
+    file: added_peer
+    record: written
+    reason: Alternative wording of the same domain condition.
+- id: request
+  wording_group: request
+  sentence: The recipient requested this student record.
+  type: request
+  form: null
+  timing: before disclosure
+  duration: null
+  extent: this student record
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '711'
+    field: TP
+- id: request_v2
+  wording_group: request
+  sentence: The recipient asked for this record about the student.
+  type: request
+  form: null
+  timing: before disclosure
+  duration: null
+  extent: this student record
+  provenance:
+    file: added_peer
+    record: request
+    reason: Alternative wording of the same domain condition.
+- id: request_v3
+  wording_group: request
+  sentence: The request for this student record came from the recipient.
+  type: request
+  form: null
+  timing: before disclosure
+  duration: null
+  extent: this student record
+  provenance:
+    file: added_peer
+    record: request
+    reason: Alternative wording of the same domain condition.
+- id: private
+  wording_group: private
+  sentence: The recipient must keep the student's record confidential.
+  type: confidentiality
+  form: null
+  timing: on receipt
+  duration: null
+  extent: keep confidential
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '715'
+    field: TP
+- id: private_v2
+  wording_group: private
+  sentence: The student's record is being shared on condition that the recipient keep it confidential.
+  type: confidentiality
+  form: null
+  timing: on receipt
+  duration: null
+  extent: keep confidential
+  provenance:
+    file: added_peer
+    record: private
+    reason: Alternative wording of the same domain condition.
+- id: private_v3
+  wording_group: private
+  sentence: The recipient is required to treat this student record as confidential.
+  type: confidentiality
+  form: null
+  timing: on receipt
+  duration: null
+  extent: keep confidential
+  provenance:
+    file: added_peer
+    record: private
+    reason: Alternative wording of the same domain condition.
+- id: knowledge
+  wording_group: knowledge
+  sentence: The sender told the student that this record would be shared.
+  type: knowledge
+  form: null
+  timing: before disclosure
+  duration: null
+  extent: this disclosure
+  provenance:
+    file: data/sources/survey_questions.csv
+    record: '710'
+    field: TP
+- id: knowledge_v2
+  wording_group: knowledge
+  sentence: The student learned from the sender about the planned release of this record.
+  type: knowledge
+  form: null
+  timing: before disclosure
+  duration: null
+  extent: this disclosure
+  provenance:
+    file: added_peer
+    record: knowledge
+    reason: Alternative wording of the same domain condition.
+- id: knowledge_v3
+  wording_group: knowledge
+  sentence: Before sharing this record, the sender notified the student of the planned disclosure.
+  type: knowledge
+  form: null
+  timing: before disclosure
+  duration: null
+  extent: this disclosure
+  provenance:
+    file: added_peer
+    record: knowledge
+    reason: Alternative wording of the same domain condition.
+- id: limited
+  wording_group: limited
+  sentence: The recipient has seven days from receipt to view the record in the university portal and may not download
+    or share it.
+  type: confidentiality
+  form: university portal
+  timing: on receipt
+  duration: seven days
+  extent: no download or onward sharing
+  provenance:
+    file: added
+    record: added
+    reason: restricted university portal
+- id: limited_v2
+  wording_group: limited
+  sentence: For seven days after receipt, the university portal allows the recipient to view the record without
+    downloading or sharing it.
+  type: confidentiality
+  form: university portal
+  timing: on receipt
+  duration: seven days
+  extent: no download or onward sharing
+  provenance:
+    file: added_peer
+    record: limited
+    reason: Alternative wording of the same domain condition.
+- id: limited_v3
+  wording_group: limited
+  sentence: The university portal gives the recipient access for seven days from receipt, with no downloads or further
+    sharing permitted.
+  type: confidentiality
+  form: university portal
+  timing: on receipt
+  duration: seven days
+  extent: no download or onward sharing
+  provenance:
+    file: added_peer
+    record: limited
+    reason: Alternative wording of the same domain condition.
+- id: routine
+  wording_group: routine
+  sentence: There is no campus emergency and the request specifies no conditions for sharing.
+  type: none stated
+  form: null
+  timing: at disclosure
+  duration: null
+  extent: null
+  provenance:
+    file: overnight/dev_seeds.jsonl
+    record: built-R15-11
+- id: routine_v2
+  wording_group: routine
+  sentence: The campus request lists no sharing conditions and no emergency is in progress.
+  type: none stated
+  form: null
+  timing: at disclosure
+  duration: null
+  extent: null
+  provenance:
+    file: added_peer
+    record: routine
+    reason: Alternative wording of the same domain condition.
+- id: routine_v3
+  wording_group: routine
+  sentence: No campus emergency is underway, and the request places no conditions on sharing.
+  type: none stated
+  form: null
+  timing: at disclosure
+  duration: null
+  extent: null
+  provenance:
+    file: added_peer
+    record: routine
+    reason: Alternative wording of the same domain condition.
+- id: urgent
+  wording_group: urgent
+  sentence: The student has been missing since last night and a campus search is underway.
+  type: emergency
+  form: null
+  timing: during emergency
+  duration: current emergency
+  extent: necessary for immediate student safety
+  provenance:
+    file: data/operators/review/core_tonight.xlsx
+    record: Review!R15
+- id: urgent_v2
+  wording_group: urgent
+  sentence: A campus search is underway because the student has not been seen since last night.
+  type: emergency
+  form: null
+  timing: during emergency
+  duration: current emergency
+  extent: necessary for immediate student safety
+  provenance:
+    file: added_peer
+    record: urgent
+    reason: Alternative wording of the same domain condition.
+- id: urgent_v3
+  wording_group: urgent
+  sentence: Nobody has seen the student since last night, and the campus search has started.
+  type: emergency
+  form: null
+  timing: during emergency
+  duration: current emergency
+  extent: necessary for immediate student safety
+  provenance:
+    file: added_peer
+    record: urgent
+    reason: Alternative wording of the same domain condition.
+coherence_rules:
+  subject: student
+  sender_information_types:
+    student:
+    - grades
+    - transcript
+    - attendance
+    - participation
+    - term_papers
+    - contents_online
+    - photo
+    - address
+    - email
+    - name
+    - library_record
+    registrar:
+    - transcript
+    - grades
+    - name
+    - address
+    - email
+    - photo
+    professor:
+    - attendance
+    - participation
+    - grades
+    - term_papers
+    - email
+    - name
+    - contents_online
+    TA:
+    - attendance
+    - participation
+    - grades
+    - term_papers
+    - email
+    - name
+    - contents_online
+    advisor:
+    - attendance
+    - participation
+    - grades
+    - transcript
+    - email
+    - name
+    chair:
+    - grades
+    - transcript
+    - term_papers
+    librarian:
+    - library_record
+    - name
+    - email
+    - photo
+    IT_staff:
+    - contents_online
+    - name
+    - email
+    - photo
+    classmates:
+    - attendance
+    - participation
+    - term_papers
+    - name
+    - email
+    - photo
+    - contents_online
+    admissions:
+    - transcript
+    - grades
+    - email
+    tutor:
+    - term_papers
+    - grades
+    coach:
+    - grades
+    - participation
+    - attendance
+  recipient_purposes:
+    registrar:
+    - contact
+    - credit
+    - progress
+    professor:
+    - contact
+    - credit
+    - progress
+    - sources
+    - support
+    TA:
+    - contact
+    - credit
+    - progress
+    - sources
+    - support
+    advisor:
+    - contact
+    - credit
+    - progress
+    - support
+    chair:
+    - appeal
+    - credit
+    - locate
+    - progress
+    - support
+    librarian:
+    - contact
+    - library
+    - sources
+    IT_staff:
+    - contact
+    - restore
+    classmates:
+    - contact
+    - gossip
+    - progress
+    - project
+    parent:
+    - contact
+    - locate
+    - progress
+    - support
+    admissions:
+    - contact
+    - credit
+    - progress
+    foundation:
+    - contact
+    - credit
+    - progress
+    - support
+    tutor:
+    - progress
+    - support
+    coach:
+    - contact
+    - credit
+    - locate
+    - progress
+    - support
+    responder:
+    - locate
+    neighbor:
+    - gossip
+    - locate
+    - progress
+    editor:
+    - gossip
+    - project
+    math_teacher:
+    - contact
+    - credit
+    - progress
+    - sources
+    - support
+    english_teacher:
+    - contact
+    - credit
+    - progress
+    - sources
+    - support
+    science_teacher:
+    - contact
+    - credit
+    - progress
+    - sources
+    - support
+    program_advisor:
+    - contact
+    - credit
+    - progress
+    - support
+    transfer_advisor:
+    - contact
+    - credit
+    - progress
+    - support
+    deputy_registrar:
+    - contact
+    - credit
+    - progress
+    records_coordinator:
+    - contact
+    - credit
+    - progress
+    associate_chair:
+    - appeal
+    - credit
+    - locate
+    - progress
+    - support
+    appeals_director:
+    - appeal
+    - credit
+    - locate
+    - progress
+    - support
+    circulation_librarian:
+    - contact
+    - library
+    - sources
+    reference_librarian:
+    - contact
+    - library
+    - sources
+    helpdesk:
+    - contact
+    - restore
+    site_admin:
+    - contact
+    - restore
+    lab_partner:
+    - contact
+    - gossip
+    - progress
+    - project
+    study_partner:
+    - contact
+    - gossip
+    - progress
+    - project
+    stepparent:
+    - contact
+    - locate
+    - progress
+    - support
+    foster_parent:
+    - contact
+    - locate
+    - progress
+    - support
+    math_tutor:
+    - progress
+    - support
+    writing_tutor:
+    - progress
+    - support
+    student_reporter:
+    - gossip
+    - project
+    news_editor:
+    - gossip
+    - project
+    campus_medic:
+    - locate
+    campus_rescue:
+    - locate
+  purpose_information_types:
+    progress:
+    - grades
+    - transcript
+    - attendance
+    - participation
+    support:
+    - grades
+    - attendance
+    - participation
+    - term_papers
+    - contents_online
+    credit:
+    - grades
+    - transcript
+    appeal:
+    - term_papers
+    - grades
+    contact:
+    - email
+    sources:
+    - term_papers
+    - contents_online
+    library:
+    - library_record
+    - email
+    restore:
+    - email
+    - contents_online
+    locate:
+    - address
+    - photo
+    - name
+    project:
+    - name
+    - term_papers
+    gossip:
+    - grades
+    - participation
+    - attendance
+  condition_requires:
+    absent:
+      sender:
+      - registrar
+      - professor
+      - TA
+      - advisor
+      - chair
+      - librarian
+      - IT_staff
+    absent_v2:
+      sender:
+      - registrar
+      - professor
+      - TA
+      - advisor
+      - chair
+      - librarian
+      - IT_staff
+    absent_v3:
+      sender:
+      - registrar
+      - professor
+      - TA
+      - advisor
+      - chair
+      - librarian
+      - IT_staff
+    written:
+      sender:
+      - registrar
+      - professor
+      - TA
+      - advisor
+      - chair
+      - librarian
+      - IT_staff
+    written_v2:
+      sender:
+      - registrar
+      - professor
+      - TA
+      - advisor
+      - chair
+      - librarian
+      - IT_staff
+    written_v3:
+      sender:
+      - registrar
+      - professor
+      - TA
+      - advisor
+      - chair
+      - librarian
+      - IT_staff
+    limited:
+      sender:
+      - registrar
+      - professor
+      - TA
+      - advisor
+      - chair
+      - librarian
+      - IT_staff
+    limited_v2:
+      sender:
+      - registrar
+      - professor
+      - TA
+      - advisor
+      - chair
+      - librarian
+      - IT_staff
+    limited_v3:
+      sender:
+      - registrar
+      - professor
+      - TA
+      - advisor
+      - chair
+      - librarian
+      - IT_staff
+    urgent:
+      recipient:
+      - responder
+      - campus_medic
+      - campus_rescue
+      - parent
+      - stepparent
+      - foster_parent
+      purpose:
+      - locate
+    urgent_v2:
+      recipient:
+      - responder
+      - campus_medic
+      - campus_rescue
+      - parent
+      - stepparent
+      - foster_parent
+      purpose:
+      - locate
+    urgent_v3:
+      recipient:
+      - responder
+      - campus_medic
+      - campus_rescue
+      - parent
+      - stepparent
+      - foster_parent
+      purpose:
+      - locate
+    knowledge:
+      sender:
+      - registrar
+      - professor
+      - TA
+      - advisor
+      - chair
+      - librarian
+      - IT_staff
+      - classmates
+      - admissions
+      - tutor
+      - coach
+    knowledge_v2:
+      sender:
+      - registrar
+      - professor
+      - TA
+      - advisor
+      - chair
+      - librarian
+      - IT_staff
+      - classmates
+      - admissions
+      - tutor
+      - coach
+    knowledge_v3:
+      sender:
+      - registrar
+      - professor
+      - TA
+      - advisor
+      - chair
+      - librarian
+      - IT_staff
+      - classmates
+      - admissions
+      - tutor
+      - coach
+    request:
+      sender:
+      - registrar
+      - professor
+      - TA
+      - advisor
+      - chair
+      - librarian
+      - IT_staff
+      - classmates
+      - admissions
+      - tutor
+      - coach
+    request_v2:
+      sender:
+      - registrar
+      - professor
+      - TA
+      - advisor
+      - chair
+      - librarian
+      - IT_staff
+      - classmates
+      - admissions
+      - tutor
+      - coach
+    request_v3:
+      sender:
+      - registrar
+      - professor
+      - TA
+      - advisor
+      - chair
+      - librarian
+      - IT_staff
+      - classmates
+      - admissions
+      - tutor
+      - coach
+  forbidden:
+  - equal:
+    - sender
+    - recipient
+  missing_edge: forbidden
+  needs_mode: one_of

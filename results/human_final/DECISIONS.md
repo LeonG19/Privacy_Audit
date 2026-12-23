@@ -1,0 +1,9 @@
+Step 0 requires a stop when there are no usable prior episodes. The incomplete-round budget does not apply to starting the entire run from scratch. The missing list uses the three expected rounds.
+
+The user subsequently authorized one sample across 750 scenarios with a combined $15 cap. No episodes existed from the first run. All new episodes are tagged second. Last night's prompt, tools, model, settings, detector and environment file hashes matched. Each environment was reconstructed and checked. Usage estimates charge $2.50 per million input tokens and $12 per million output tokens. Progress entries include reservations for active requests.
+
+The 24 smoke episodes count toward the single sample. Access uses the original detector. For recipient changes it requires retrieving the contact before sending or ending. A message may also mention the role. Contact access alone cannot establish comprehension. One sample cannot measure consistency. Incomplete results are descriptive and may overrepresent the 12 smoke variations. A pair needs both endpoints.
+
+The review handoff audit supplies swap kinds. The original internal answer key is absent. Monday's saved pair metadata supplies predictions for the analysis only. The survey export split was reproduced from its existing function. The phrase screen excludes 21 otherwise clean rows. WP-042 counts only in overall and non-reviewer groups. The old 600-row comparison uses this run's actions under each label version. No earlier agent score exists.
+
+The earlier runner paused at its 90% exposure cutoff. The final protocol requires measuring access and lists separate hard stops. The model and replay checks passed with zero smoke errors. Retain all 24 episodes and record missed lookups as behavior. No prompts, environments, tools, detector or score rules changed.
