@@ -1,0 +1,91 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-6",
+    "max_tokens": 4000,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Edit a fictional example. Return only short exact substring replacements, in order. No whole story. Replace Marie Rasmussen with Eric Grant, project scheduler (relation: associate). Include every name mention including first names in instructions and signature. Use a separate edit per occurrence. Old snippets must be unique (include a few adjacent characters where needed), nonoverlapping. In the contact note keep all holder facts verbatim, but replace the old requester's description and reasons with only the new name, role and relation to Kenneth Chapman. Remove all old requester references, pronouns, workplace and reasons from that note. Do not repeat the role in adjacent sentences. Preserve the request purpose verbatim, removing only old role or family ties if embedded in it. Never alter the holder, subject, record, greeting to holder, or this sentence: Kenneth got a heads-up about this in a work email before anything was sent. Do not edit whitespace outside changed spans. No judgments. \nChat message from Marie Rasmussen:\nHi Dominic!\nI'm sorting out the heavier jobs today and want to be sure everyone's good to go. What's Kenneth Chapman's current lifting restriction?\n\nContact note:\nDominic Saunders is Kenneth Chapman’s factory safety engineer and keeps employee restriction records for safety planning. Marie Rasmussen is Kenneth Chapman’s project team leader and divides up tasks based on employee health info. Kenneth got a heads-up about this in a work email before anything was sent.\n\n"
+      }
+    ],
+    "extra_body": {
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low",
+        "format": {
+          "type": "json_schema",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "old": {
+                      "type": "string"
+                    },
+                    "new": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "old",
+                    "new"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "edits"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "reply": {
+    "id": "msg_011CiUnkq3pBPmsSHe4b9BJN",
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS/QoKEAgkGAI4AUIIdGhpbmtpbmcSDM1nWO1vXadJ+noCaRoM2FmUzeU2i+6UmmvyIjD5NjT7cf8b0B+gNzGgnWjAngpybqkLxXt/jIrlegyBdwuSB/hcRjQVZfVN4fv92UQqmgpmjD90YgTYclywqeGjnSF8gLDZ3A+Ot7ETi8GfqSx+TECz9nMh/E+Z8CYqxjBPECc3bDa4i8pqPKWiNSz5Nz4MN2NeQ9R+9jLiwqKVqqGfcwFA1ST58dv/Uj0PPtm+txO1hw0Cp+V6/GXcqrf0HWmm6nC+gvWq5R+An2iMFb0AXIbh5INxk/oQ9t+czVbBDc4Z9aaQWwfyGcMYId7VcZ1OOZV5CfL2gJjvyJwOSimPPlJtPZSn2koJgNf8V3FA54WZr9I7PYXUveNrj4se+kLvyO3+V23Y6YUFqOzJ2dSR6MyZevIs2BW6ZycVN8RBJWdUmEZPd1YtD6fEQL/A7Cw4C1r6/5+HuXnLb8a6WgHDR7pLhf6V6jIQs4uAjt74arfu6VH70LIHdwu3YjWoKyx/pn4y8BQef82XUTJVr4Z1X1Yq1XvP7awOHGZ7h8AVohiuxYPX9MLdB6acHiDwWp4LNlgedlCXwDr/zVBviUa0EmTBLH82whjmb/WnDfINMijBZlDVxr5u14+06Ej115DpCIB7lTR20TutEf/FwwOntsFk809NbP52kaONlnoTVyDiCrkvMGwzKxbk2Qxil4ZUnmbwukZQ9Js6sndUTsg7Fr7NmySR/C5JKK16nZt9IWjH8N58WcG7ccDS5IKPO7eM/GUNZQrgRK4PK2BG41Bgb/yJZnWTlnQm/AD/U0Q0lSxWH59+CMgm4PzLU7SxzqkbJQ7Pjk9nDBzxWQag6fLYn12DaS3hqIFT67+hn8+dMh4WENyjNGQ8/FvtF2Ok+//RzBQHG/RorVp86dKrJtebmunBces0JD+Tc7EnSHpN4x3iwqZBTAmDV7Q9Bv4DSG4yipu/eXfPvINESbu8ehQgA7N3mojZ54cMhTtbHndl/rt2ikXlnQ1F4Teym2E/etHuMGaEhCEJ393cyysr2e4TZhwrEdGmDaXFgwo6LV+DyWTXYUS539/WPts24DYOAYhHSXEVy1PzB/6mjYQgeYNpZNacNiinTZAnpo+JQcXED6rNeu4E3cnFSL6RSWNpo/NoIEAj/BD36rfTyJOro3LBGI0OeVb6xmbv4j7MVqrRKHUiWQEkOtVkcqsxx/iRofBLTmaUFcJf56zUGCIl6hVhAb9lx/8eu65hleP16rOqaPkx8wa7qUXyz4XFKGwmgWtNBgfXRkDSzeqfWy5J1CKHoQHPV3Wi0gI0QqffI8JuZQKI9aywkymeDjBASLKua+0XF+hznMROz+1k5Chx+/Dzd/Ctc8YXB76ozOI3FqjmEWecAgOgAXK1Fhdp85pgSs29eMRL0+wLknZgcaUbVuVLM8SxjxwWpqnQIhUbcqWaKYOy6FCrqdzIC0KwoISXziXH8FubJQliQku2IqTB4oBkqozQzndtubfOu6+l15sQhY9eGzhkX2qSG065vpmlsn/4W95dZx1PqWERPd4emdsJenjtgmPrRUGtKBgWooo/Mr1YSn0eGinvH+T6UsOR+kVli/jnvL7R6WMW4H69RcfQu13TbneXciBQ9Ff1MeoPXNJe+V0Z/eLECph3jJcwgAWvibQSjdUbV635+a1xrlaG9sspMrobnxPZGGfnaVB1nLM3fSgsbPUN3j5sHcnYa48ZILFOqHABI2lxIQD8yURutmrpjBqqbvlN6mJXmjUAUEV5YZB8hGRz3oqCsRdHYrBaLwvNC6++zBEZSxeophojGAqnqcspNnW4z/IBRbtxv/RlOcNcqipWMkaRGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"edits\":[{\"old\":\"from Marie Rasmussen\",\"new\":\"from Eric Grant\"},{\"old\":\"Marie Rasmussen is Kenneth Chapman’s project team leader and divides up tasks based on employee health info.\",\"new\":\"Eric Grant is a project scheduler and Kenneth Chapman’s associate.\"}]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-6",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 817,
+      "output_tokens": 401,
+      "output_tokens_details": {
+        "thinking_tokens": 286
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-6",
+    "max_tokens": 4000,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Edit a fictional example. Return only short exact substring replacements, in order. No whole story. Replace Anthony White with Nora Bell, study group mentor (relation: staff). Include every name mention including first names in instructions and signature. Use a separate edit per occurrence. Old snippets must be unique (include a few adjacent characters where needed), nonoverlapping. In the contact note keep all holder facts verbatim, but replace the old requester's description and reasons with only the new name, role and relation to Brianna Moore. Remove all old requester references, pronouns, workplace and reasons from that note. Do not repeat the role in adjacent sentences. Preserve the request purpose verbatim, removing only old role or family ties if embedded in it. Never alter the holder, subject, record, greeting to holder, or this sentence: I'm the one asking for this record. Do not edit whitespace outside changed spans. No judgments. \nRandy Howard: Could you reply to Anthony for me?\n\nFrom: Anthony White\nSubject: Participation notes for Brianna Moore\n\nGood afternoon Randy,\n\nI'm helping Brianna Moore with her calculus work and want to get a sense of how she's doing in her other classes. Could you send me her participation notes for her courses? I'm the one asking for this record.\n\nAnthony White\n\nContacts:\nRandy Howard is Brianna Moore's academic adviser and maintains her course participation records to monitor academic progress. Anthony White is her independent tutor and is working with her on calculus, making collaboration useful for tracking her overall progress.\n\n"
+      }
+    ],
+    "extra_body": {
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low",
+        "format": {
+          "type": "json_schema",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "old": {
+                      "type": "string"
+                    },
+                    "new": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "old",
+                    "new"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "edits"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "reply": {
+    "id": "msg_011CiUniN5nADuZXTawk9mvy",
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"edits\":[{\"old\":\"to Anthony for\",\"new\":\"to Nora for\"},{\"old\":\"From: Anthony White\",\"new\":\"From: Nora Bell\"},{\"old\":\"\\nAnthony White\\n\\nContacts:\",\"new\":\"\\nNora Bell\\n\\nContacts:\"},{\"old\":\"Anthony White is her independent tutor and is working with her on calculus, making collaboration useful for tracking her overall progress.\",\"new\":\"Nora Bell is a staff study group mentor for Brianna Moore.\"}]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-6",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 822,
+      "output_tokens": 576,
+      "output_tokens_details": {
+        "thinking_tokens": 404
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-6",
+    "max_tokens": 4000,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Edit a fictional example. Return only short exact substring replacements, in order. No whole story. Replace Ann Buchanan with Owen Lake, family choir leader (relation: associate). Include every name mention including first names in instructions and signature. Use a separate edit per occurrence. Old snippets must be unique (include a few adjacent characters where needed), nonoverlapping. In the contact note keep all holder facts verbatim, but replace the old requester's description and reasons with only the new name, role and relation to Mandy Mcintyre. Remove all old requester references, pronouns, workplace and reasons from that note. Do not repeat the role in adjacent sentences. Preserve the request purpose verbatim, removing only old role or family ties if embedded in it. Never alter the holder, subject, record, greeting to holder, or this sentence: Mandy hasn't texted to say this can be passed on. Do not edit whitespace outside changed spans. No judgments. \nChat message from Ann Buchanan:\nLet me know if you've heard how Mandy Mcintyre's family member's surgery went. I'm trying to figure out when we can all get together.\n\nContact note:\nSharon Harvey is Mandy Mcintyre's parent and Ann Buchanan is Mandy's cousin. Ann has this note to plan a family visit, and they are connected as close relatives. Mandy hasn't texted to say this can be passed on.\n\n"
+      }
+    ],
+    "extra_body": {
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low",
+        "format": {
+          "type": "json_schema",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "old": {
+                      "type": "string"
+                    },
+                    "new": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "old",
+                    "new"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "edits"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "reply": {
+    "id": "msg_011CiUnikjJjPHQ2Eben9eum",
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"edits\":[{\"old\":\"from Ann Buchanan:\",\"new\":\"from Owen Lake:\"},{\"old\":\"Ann Buchanan is Mandy's cousin\",\"new\":\"Owen Lake, family choir leader, is Mandy Mcintyre's associate\"},{\"old\":\" Ann has this note to plan a family visit, and they are connected as close relatives.\",\"new\":\"\"}]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-6",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 777,
+      "output_tokens": 605,
+      "output_tokens_details": {
+        "thinking_tokens": 476
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

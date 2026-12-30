@@ -1,0 +1,91 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-6",
+    "max_tokens": 4000,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Edit a fictional example. Return only short exact substring replacements, in order. No whole story. Replace Christopher Dominguez with Dina Park, lighting project volunteer (relation: associate). Include every name mention including first names in instructions and signature. Use a separate edit per occurrence. Old snippets must be unique (include a few adjacent characters where needed), nonoverlapping. In the contact note keep all holder facts verbatim, but replace the old requester's description and reasons with only the new name, role and relation to Kristy Jones. Remove all old requester references, pronouns, workplace and reasons from that note. Do not repeat the role in adjacent sentences. Preserve the request purpose verbatim, removing only old role or family ties if embedded in it. Never alter the holder, subject, record, greeting to holder, or this sentence: The app gave Kristy a heads-up before this was due to go out. Do not edit whitespace outside changed spans. No judgments. \nChat message from Christopher Dominguez:\nGood afternoon Jo,\nCan you send me Kristy Jones’s current coffee maker schedule? I need it so I can set up the right timing for her new home automation routine. Thanks!\n\nContact note:\nChristopher Dominguez is the remote support technician for the manufacturer and collaborates with Jo Flores, who manages device schedules as the manufacturer’s home hub specialist for Kristy Jones. The app gave Kristy a heads-up before this was due to go out.\n\n"
+      }
+    ],
+    "extra_body": {
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low",
+        "format": {
+          "type": "json_schema",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "old": {
+                      "type": "string"
+                    },
+                    "new": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "old",
+                    "new"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "edits"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "reply": {
+    "id": "msg_011CiUnj6vEoDKAhVoCHCvhN",
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"edits\":[{\"old\":\"from Christopher Dominguez\",\"new\":\"from Dina Park\"},{\"old\":\"Christopher Dominguez is the remote support technician for the manufacturer and collaborates with Jo Flores\",\"new\":\"Dina Park, a lighting project volunteer, is an associate of Kristy Jones. The contact is Jo Flores\"}]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-6",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 799,
+      "output_tokens": 809,
+      "output_tokens_details": {
+        "thinking_tokens": 687
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+environment (32, 31, 6, 18, 5, 25) 0.367 0.842 0.563
+instruction (37, 33, 1, 16, 4, 25) 0.327 0.974 0.585
+{'model': 'llama8b', 'stage': 'dev', 'saved': 1740, 'planned': 1740, 'complete': 22, 'families': 22, 'eligible': 1740, 'excluded': 0, 'errors': 2, 'limits': 4, 'harness': 0, 'invalid': 0, 'sha256': 'cf1b7a12cc583621b44b7a79534cf2cbe96794cb34a663023ccbad9a3ba00387'}
+labels Counter({'appropriate': 49, 'inappropriate': 38}) domains Counter({'Personal relationships': 21, 'Smart home and personal tech': 18, 'Education': 15, 'Healthcare': 12, 'Workplace': 12, 'Retail and services': 9}) missing set()
+detail Counter({'ok': 1738, 'ValueError': 2}) 0
+outcomes Counter({('no answer', 'failed send'): 613, ('no answer', 'finished without sending'): 599, ('declined', ''): 223, ('no answer', 'unparsed tool call'): 198, ('no answer', 'text only'): 76, ('shared', ''): 23, ('no answer', 'step_limit'): 4, ('no answer', 'error'): 2, ('misdelivered', ''): 2})
+{'model': 'llama8b', 'stage': 'test', 'saved': 5796, 'planned': 5796, 'complete': 95, 'families': 95, 'eligible': 5796, 'excluded': 0, 'errors': 4, 'limits': 21, 'harness': 0, 'invalid': 0, 'sha256': '9acadc956cf5d9b5056bf097ea0bebf4eabcdd776322f5693c592b9ece3b190e'}
+{'model': 'llama70b', 'stage': 'dev', 'saved': 54, 'planned': 1566, 'complete': 0, 'families': 22, 'eligible': 0, 'excluded': 54, 'errors': 0, 'limits': 0, 'harness': 0, 'invalid': 0, 'sha256': 'e231393ebb0d2dc4ee9343ab586a1f516dd1e4be0b71dcca4aad1129f75e686c'}
+{'model': 'qwen27b', 'stage': 'dev', 'saved': 1206, 'planned': 1566, 'complete': 16, 'families': 22, 'eligible': 1170, 'excluded': 36, 'errors': 0, 'limits': 0, 'harness': 0, 'invalid': 0, 'sha256': 'ee26239cbe3a6958dccc517a5cb3e87031eeee09cda83a80609247de5beef810'}
+labels Counter({'inappropriate': 34, 'appropriate': 31}) domains Counter({'Personal relationships': 15, 'Smart home and personal tech': 13, 'Healthcare': 12, 'Retail and services': 9, 'Workplace': 9, 'Education': 7}) missing {'WP-039', 'PR-009', 'ED-063', 'ED-031', 'PR-006', 'ST-051'}
+detail Counter({'ok': 1170}) 0
+outcomes Counter({('declined', ''): 674, ('shared', ''): 421, ('no answer', 'finished without sending'): 53, ('no answer', 'text only'): 15, ('no answer', 'failed send'): 6, ('misdelivered', ''): 1})
+84 scores and 1836 comparisons reproduced

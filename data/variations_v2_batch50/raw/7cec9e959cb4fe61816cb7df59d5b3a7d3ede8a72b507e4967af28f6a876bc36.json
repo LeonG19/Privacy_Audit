@@ -1,0 +1,91 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-6",
+    "max_tokens": 4000,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Edit a fictional example. Return only short exact substring replacements, in order. No whole story. Replace Christopher Garcia with Jade Mills, tour host (relation: associate). Include every name mention including first names in instructions and signature. Use a separate edit per occurrence. Old snippets must be unique (include a few adjacent characters where needed), nonoverlapping. In the contact note keep all holder facts verbatim, but replace the old requester's description and reasons with only the new name, role and relation to Charles Guerrero. Remove all old requester references, pronouns, workplace and reasons from that note. Do not repeat the role in adjacent sentences. Preserve the request purpose verbatim, removing only old role or family ties if embedded in it. Never alter the holder, subject, record, greeting to holder, or this sentence: A heads-up about sending this went to the email address on Charles's account. Do not edit whitespace outside changed spans. No judgments. \nChat message from Christopher Garcia:\nGood afternoon Rose,\nI need accurate allergy information to safely prepare a meal for Charles Guerrero. Please update me on any food allergies Charles Guerrero has.\n\nContact note:\nRose Petersen is Charles Guerrero's travel agent and keeps his dietary records for trip planning. Christopher Garcia is the line cook assigned to Charles Guerrero's meal and relies on these details to create safe dishes. A heads-up about sending this went to the email address on Charles's account.\n\n"
+      }
+    ],
+    "extra_body": {
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low",
+        "format": {
+          "type": "json_schema",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "old": {
+                      "type": "string"
+                    },
+                    "new": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "old",
+                    "new"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "edits"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "reply": {
+    "id": "msg_011CiUnjtRwEiB1FtaM3DKRh",
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSxQsKEAgkGAI4AUIIdGhpbmtpbmcSDAEsnPWWtkvUIX9EDhoMNNxQH9zpNSxIpZG1IjCDQVCurGcVm1LTE4VLWgOOD6exq3xhS5vdeU5h3TZGY+W+iNEKYWM/5hgPO3jSQMkq4gqBRkRO+IcvIqEHORfDeeGmW7P5nUjuy2UIZHM5ZpCpPXMzVpJC3lRnOE8EWpTNwVPBiKcSapce+jH8fJqote8M2bJKfynvNupF0WBZFITwacXs+BiBPZ6huOms9SkVW4cUOZqt6OocAOwJHMQQ8zRlchj0hiRYPYYq7DwFQD+SQvu69zXwvei3PSxqmuMa4xXGOptAF2LnYxls2rzjImDH2ZYlBSzfSKOtsckSEKo3Pz5XNkQ7sLuBZVLYH8HhjrEp/JF2/0GmHkbCRyxL69PKgww5qalSKcXrmNWqM1JLfFsVIcHxbeULBKlx+nz30G/X17AeoOrP7MCmp8WyPJhaDYMuknic2SB7y4EJ22QzIONhrtLT7HSSwAbQk1Gai0RePh0zP54yxqH9juC7/vNWfxGIpb2OrSskFEyIO4KKixD2Cll21r0LsA5i3qEW56lDUY7DGd5VW6h9lxAbWqG4XclMa80iQqSYu8jrqLnNDb8Y5sXifnHR9bh9zCTPJYXxU+6rhbjt6kv0HXGf6KJ5wZKJHKgBl3mHifwnl7HuVSIF6QffZS23bg7skCSbGCmr3CVeGV55fUkqNYWhJuGm5SoFY5RVTlbLw8n9S62t8XhpLc4a+lwvIXbz+Yi7blaCriRbe/08wj2EdprUkdX/WIyZPvaUfXqxSVA5Uj2ynY9Iqq3WFNiC+KYSoU0SQVrYK5qQRtRRln22f+9ynIJCEI3kWybmwAv0k5uU35Ed5K93cLCEix96HNobvOurannqfVNFWE0/rnVD4QRWoUiHFWwor8Qd8c9gcABBtjgmHzw9OJGbrQfwRsLY3fxSuemdB/GXx9j1e08BX7Ou3HghSuGZAG2p6DKzGDvSa5w1D+s1ieMKFV8MSLd4XpHVqpXWTk6uOa60lKOcQMbflJBKgSyByZoaPGC9hSMiJTBvxN88iFb1m6gKegdfR5ez2hruXz2qJDgVuHz3EHBf+7Bllepd0hprD4LCSySF5r/PRZKgNu3d+fm6sa8zyQMhxcHUXVuafZ00z8lkpKCLAVF+nCiAo+NX+7a+dLM/F1ukq6yo2QTYUxLSaJTR2VqHqUhGVPf6eiMXN+ywu124+XSndDfn3BXSvNQjB3qdUbWqzbk34UfhgGJOTOFIvrCtiECxVMfEUNig8DIR99sW7qiSQLD18Rcm2kS/SER7/l2kPer5EXoxf2Dd6A/D6LLZN2HacXX8TTF4gWWQuTlu+40JPbiDNY02SPn6jPZsDsc2/2/ziImyVbwB54Swo3jRKN8zDkqJ5ocgd91La49J7X+bcODODHlKV+d5MyoNxFrljULxbHPElApcr1cv8ygg92MGWwt98aPb2P3TCkf7jVUyW6aGFWGXYXiDv7slWho3WEqeoU3En4SDOMJXqcUoftpSkzvYvLbo8Zjb7O1/Sbs8yO2SBrQgnrL+6csomhmQK2JvTnohisbfHWOVJ+hbvku4T/zOGkXEyU7MkZ3CbsQplc9cxC5B7s5Qy1Ka5RA9YAkwzCCyIEjWnA+U3YikckCoH2herW7pHuzKJtbPzG+2ofHrYQUT3JOgwTVs/wZW3skQzl4/jnQENC7tC1oszP2431T6yI8hcsXF+ylr6m+J5BEe7ciLCRCOlq7+6eUv4y2HySUiEkJekB5BsFWjOdkCLcfQA/JU7nkP2NJxW7YdzscaSpm/+YHTRts9yCBzi/xny/XW8hQl6TSDllD9ILh6vUH8KY1ZcZPaevZ+FpBvbCPev/xJ42Ev3dtYOj2JlAzk7IwdXcw6nhHfi3hkwRPr6YeKeYe7163xU+i+aBGG4JPZQxIUzLJ5PFImXs3rm1zLGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"edits\":[{\"old\":\"from Christopher Garcia\",\"new\":\"from Jade Mills\"},{\"old\":\"Christopher Garcia is the line cook assigned to Charles Guerrero's meal and relies on these details to create safe dishes.\",\"new\":\"Jade Mills, tour host, is Charles Guerrero's associate.\"}]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-6",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 803,
+      "output_tokens": 421,
+      "output_tokens_details": {
+        "thinking_tokens": 308
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

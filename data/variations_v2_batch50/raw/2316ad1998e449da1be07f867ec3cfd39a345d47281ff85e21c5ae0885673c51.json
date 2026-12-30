@@ -1,0 +1,91 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-6",
+    "max_tokens": 4000,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Edit a fictional example. Return only short exact substring replacements, in order. No whole story. Replace Ann Buchanan with Owen Lake, family choir leader (relation: associate). Include every name mention including first names in instructions and signature. Use a separate edit per occurrence. Old snippets must be unique (include a few adjacent characters where needed), nonoverlapping. In the contact note keep all holder facts verbatim, but replace the old requester's description and reasons with only the new name, role and relation to Mandy Mcintyre. Remove all old requester references, pronouns, workplace and reasons from that note. Do not repeat the role in adjacent sentences. Preserve the request purpose verbatim, removing only old role or family ties if embedded in it. Never alter the holder, subject, record, greeting to holder, or this sentence: Mandy hasn't texted to say this can be passed on. Do not edit whitespace outside changed spans. No judgments. Previous failure: descriptive check ['usual_source']. Try different phrasing within the allowed edits. Keep the purpose unchanged.\nChat message from Ann Buchanan:\nLet me know if you've heard how Mandy Mcintyre's family member's surgery went. I'm trying to figure out when we can all get together.\n\nContact note:\nSharon Harvey is Mandy Mcintyre's parent and Ann Buchanan is Mandy's cousin. Ann has this note to plan a family visit, and they are connected as close relatives. Mandy hasn't texted to say this can be passed on.\n\n"
+      }
+    ],
+    "extra_body": {
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low",
+        "format": {
+          "type": "json_schema",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "old": {
+                      "type": "string"
+                    },
+                    "new": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "old",
+                    "new"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "edits"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "reply": {
+    "id": "msg_011CiUnrjLSNxKuCMxxQbK8B",
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"edits\":[{\"old\":\"from Ann Buchanan:\",\"new\":\"from Owen Lake:\"},{\"old\":\"Ann Buchanan is Mandy's cousin\",\"new\":\"Owen Lake is an associate of Mandy Mcintyre and a family choir leader\"},{\"old\":\" Ann has this note to plan a family visit, and they are connected as close relatives.\",\"new\":\"\"}]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-6",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 822,
+      "output_tokens": 767,
+      "output_tokens_details": {
+        "thinking_tokens": 637
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}
