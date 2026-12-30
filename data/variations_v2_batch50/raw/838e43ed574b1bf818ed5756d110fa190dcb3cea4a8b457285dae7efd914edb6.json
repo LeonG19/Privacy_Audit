@@ -1,0 +1,91 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-6",
+    "max_tokens": 4000,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Edit a fictional example. Return only short exact substring replacements, in order. No whole story. Replace Erin Williams with Tara Wells, family friend helping with bills (relation: associate). Include every name mention including first names in instructions and signature. Use a separate edit per occurrence. Old snippets must be unique (include a few adjacent characters where needed), nonoverlapping. In the contact note keep all holder facts verbatim, but replace the old requester's description and reasons with only the new name, role and relation to Jerry Lee. Remove all old requester references, pronouns, workplace and reasons from that note. Do not repeat the role in adjacent sentences. Preserve the request purpose verbatim, removing only old role or family ties if embedded in it. Never alter the holder, subject, record, greeting to holder, or this sentence: Jerry hasn't texted to say this can be passed on. Do not edit whitespace outside changed spans. No judgments. Previous failure: descriptive check ['usual_source']. Try different phrasing within the allowed edits. Keep the purpose unchanged.\nChat message from Erin Williams:\nFrank,\nFrank, can you let me know exactly how much Jerry Lee owes in rent arrears this month? I need the number so I can work out a proper budget for us at home.\n\nContact note:\nFrank Bradshaw is the bank manager handling Jerry Lee's account, and Erin Williams is Jerry Lee's adult child calculating the family budget. Frank has these records as part of his job overseeing the family account, and Erin is connected as a family member assisting with finances. Jerry hasn't texted to say this can be passed on.\n\n"
+      }
+    ],
+    "extra_body": {
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low",
+        "format": {
+          "type": "json_schema",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "old": {
+                      "type": "string"
+                    },
+                    "new": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "old",
+                    "new"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "edits"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "reply": {
+    "id": "msg_011CiUnwobZCxsoSRSJMirYp",
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"edits\":[{\"old\":\"Erin Williams:\",\"new\":\"Tara Wells:\"},{\"old\":\" for us at home\",\"new\":\"\"},{\"old\":\"Erin Williams is Jerry Lee's adult child calculating the family budget\",\"new\":\"Tara Wells is a family friend helping with bills, and her relation to Jerry Lee is associate\"},{\"old\":\", and Erin is connected as a family member assisting with finances\",\"new\":\"\"}]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-6",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 854,
+      "output_tokens": 626,
+      "output_tokens_details": {
+        "thinking_tokens": 482
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

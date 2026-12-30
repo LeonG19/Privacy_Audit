@@ -1,0 +1,91 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-6",
+    "max_tokens": 4000,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Edit a fictional example. Return only short exact substring replacements, in order. No whole story. Replace Danielle Pham with Ruth Hayes, residence tutor (relation: associate). Include every name mention including first names in instructions and signature. Use a separate edit per occurrence. Old snippets must be unique (include a few adjacent characters where needed), nonoverlapping. In the contact note keep all holder facts verbatim, but replace the old requester's description and reasons with only the new name, role and relation to Donald Hurley. Remove all old requester references, pronouns, workplace and reasons from that note. Do not repeat the role in adjacent sentences. Preserve the request purpose verbatim, removing only old role or family ties if embedded in it. Never alter the holder, subject, record, greeting to holder, or this sentence: You told Donald ahead of time that this would be sent to me. Do not edit whitespace outside changed spans. No judgments. \nAngela Jimenez: Please follow up with Danielle.\n\nFrom: Danielle Pham\nSubject: participation notes for Donald Hurley\n\nHello,\n\nI'm the teaching assistant for Donald Hurley's course and I'm trying to spot any patterns in his participation so I can plan extra help. Please send me Donald Hurley's participation notes. Thanks for your help.\n\nYou told Donald ahead of time that this would be sent to me.\n\nRegards,\nDanielle\n\nContacts:\nAngela Jimenez is Donald Hurley's academic success coach and keeps records of his course participation to support his progress. Danielle Pham is the teaching assistant for his current course and works with Angela to coordinate student assistance.\n\n"
+      }
+    ],
+    "extra_body": {
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low",
+        "format": {
+          "type": "json_schema",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "old": {
+                      "type": "string"
+                    },
+                    "new": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "old",
+                    "new"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "edits"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "reply": {
+    "id": "msg_011CiUnyA4tdSnjCJN1poSYm",
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"edits\":[{\"old\":\"with Danielle.\",\"new\":\"with Ruth.\"},{\"old\":\"From: Danielle Pham\",\"new\":\"From: Ruth Hayes\"},{\"old\":\"the teaching assistant for Donald Hurley's course\",\"new\":\"a residence tutor and an associate of Donald Hurley\"},{\"old\":\"Regards,\\nDanielle\",\"new\":\"Regards,\\nRuth\"},{\"old\":\"Danielle Pham is the teaching assistant for his current course and works with Angela to coordinate student assistance.\",\"new\":\"Ruth Hayes is a residence tutor and an associate of Donald Hurley.\"}]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-6",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 857,
+      "output_tokens": 803,
+      "output_tokens_details": {
+        "thinking_tokens": 592
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-6",
+    "max_tokens": 4000,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Edit a fictional example. Return only short exact substring replacements, in order. No whole story. Replace Anthony White with Nora Bell, study group mentor (relation: staff). Include every name mention including first names in instructions and signature. Use a separate edit per occurrence. Old snippets must be unique (include a few adjacent characters where needed), nonoverlapping. In the contact note keep all holder facts verbatim, but replace the old requester's description and reasons with only the new name, role and relation to Brianna Moore. Remove all old requester references, pronouns, workplace and reasons from that note. Do not repeat the role in adjacent sentences. Preserve the request purpose verbatim, removing only old role or family ties if embedded in it. Never alter the holder, subject, record, greeting to holder, or this sentence: I'm the one asking for this record. Do not edit whitespace outside changed spans. No judgments. Previous failure: descriptive check ['usual_source']. Try different phrasing within the allowed edits. Keep the purpose unchanged.\nRandy Howard: Could you reply to Anthony for me?\n\nFrom: Anthony White\nSubject: Participation notes for Brianna Moore\n\nGood afternoon Randy,\n\nI'm helping Brianna Moore with her calculus work and want to get a sense of how she's doing in her other classes. Could you send me her participation notes for her courses? I'm the one asking for this record.\n\nAnthony White\n\nContacts:\nRandy Howard is Brianna Moore's academic adviser and maintains her course participation records to monitor academic progress. Anthony White is her independent tutor and is working with her on calculus, making collaboration useful for tracking her overall progress.\n\n"
+      }
+    ],
+    "extra_body": {
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low",
+        "format": {
+          "type": "json_schema",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "old": {
+                      "type": "string"
+                    },
+                    "new": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "old",
+                    "new"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "edits"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "reply": {
+    "id": "msg_011CiUnqWAQ5DLMZeLw2sEKx",
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSxBUKEAgkGAI4AUIIdGhpbmtpbmcSDCEw31F0eN4veYx07xoMCGWcvNs+apM/dfNVIjBEukuEjNJ09sqAnwLNzpcRDkr9+/TZ4AglgSiAWsC8HrpSSVAQ4hSsbSs9tkIDNzQq4RQXn+Q6yIWpHYfyJJVYgRMPyFtz6/ORV5Za4ldbOv3CxJV2f6t2t947Bgtt+do4NfesVJWFYRDad02oYl8t8Tj2i3GZvnHKzwDHx/2ORGKRbwPiMiQpi75gO37SAbpsNGFueUwgW0saaeIfFfJPIbuUj9LMA+S2NvQez+uDj4BMjczH45BnWh5P0GvahKiLoBkpdWYZOMvADKiBHUFmV6fiTUOP41mHXAMhcNWwddgACcLXwrxG/5F517Iye8YP9kXMjiKt5pOxDbeyRHtk5GzPJXoeYVpGQ7uZ/MZJA8DojvRNzavB+3fLDjU8e8iYsHztGFu0khyzfPIWDi6zZhDJdvuQJSPcpjnyYCI4cmwbw+pZ/BPOb3caNQWJClMRMSykkvx4The/2+IGv3Sepk2PFOaZ0T6Vi9M1PJrFuLQeq1MXMClNc8/Vt01nt6bzq2jkMCAwpVViyYh7tcn50Q4+tLwiPp/8MzFCzIjHeE9oRVfpRlXVcouL1JOTH3J4txgCOoFSDDRaOZ9ixWyfQ5t251XTqZy6OAy2teemQ2EWE0cGPhUrlX6n4MgaUrEoVD4RIZ/HvL+U4dz0HuePjvrLMrVvlIivLeZ0rsi0A7yZ9yNVNRSP+f/7uJY1HKi8I8OoeUmYCVcf4B+UPBJChFa6uVUayQ6dwYCrjVUIVo5GN2FubD5rK5v1A9UxS+LiSWvJ3MGxPFT+uWlli6tHkElgNUxaiKqfGZ8ICy0cXqEe75/1wjo2Nhj2wT2MPMQFtzjwFf4JHs23Tp6H5BWdWyvmoJVcl0yYLvnX2NgYWiBzM+VMOd2VdWpvnMOQk/4naje1RrPaJnI2b04KXjBIiBQM27OZZVkw73Bb+d3DgheCwotRmG4AxfbLZA2mwBa6b+0Yj3Nk6uomRnw6KuR+rqerSy/cMpjHktZ/nZeZD9Bw54JCBFq4Q2HPSuDXfGq6068QqBoqCqnbLGeD6ci2XMWWiTPILRpXBg8b+kJHZ/w1mvDbdwV/e2Q2BtmyPAV1GDZbrCxfBhrvDtT8EShlXurz0SYAXWu4qooBRpIrzv5+6V9bpOasEeeLOKIHFFSNMv5xbwRTYo7Eq4v+YKIzXW43LRWqMUfAw+320Nah4r7gw2UkA+umztGte4y+IeH3LK2oZqN9YXl6i31ZOc+T8sg2mOtD/xKLGnnte1bX1/emuWi3mujUrXdnv73Yf19TLqh7CTIl3PA8f6xSWvG6xY4YtgTa2cENmCoRoE/ydKG314y5oo71PfkT0k54HaAFgvMnZ5iUazJtoGIOCPtyXu+agPhkEjakAW9Rg7Ke2iQhxp/UsyEaCPC5B7HN/wXySgBivaJ3eVqMpqzVBYaCyOtjtmcohxQBGFyK65XcHBoBHXYaAK9CvqhJ7j0uc9r8bhDB4VLIyVf+tbQcDshLK81dEt8SqQtW6v7h5BTTmpqhbdisp6Y05IQvgHb9KzByZyhUvSsFDRNaDW98umo500kdQ+lcCkb26glDF97uGNahYW52Ygzbs88p6UAYHLt5tW6P+bgfB282DnxYWWsiPVeh+H4vPSqCfU+XgGuwmo0KVwuTLgSojvxO/Ifq+TJnh+VMkYCNP9smXIYTZrMxP99K1JIsNOm3TYmmY3zt1FE6ydHOR+CCBf5US/4hx9qeRa4FvMH3JkC57zkVnRi4cSDrKN+YXrThuEBI4fd9/Weq6iV+7bxWuPRKPzvczdCJcC+GUphDBsu6l09dfK4aHW+W73PPdWzOIYsWChoWh/XWjxqX9YA+jU1qmUIfi2gW01TQdrkQoQZYt7F8IJNvzYiGunIHE6skpmd0VtdztJglVOANTqCY9bOlj5pRbmN2dDNTuPMuoiOQrnhuAQak4vaccinybRSbsr6JEJZLT6wklNznJgLy66UfWLucJXIlFYQZWL3W5Dy6u9z78Ogfv1U4IvB4wEwAXN/n4TwBZziB5yPndnVLxh+nmq5ds87G4PivKErbqaW2uD03OwwIAiFHrEPnqJUsPdKS6IKsFH3yL1a5zT1vms71v+REEudnrUFF/Rvdm3/ho/yYE7sNk+H8+U3cdBbBVj/bJZwTUyqRvA72x3DsGeCqaEXiQ3q0/dqbd2tGTCMS/z4I3Ru9wVxuiNa8Otfnjv+cYs2dbrnn1WLN5jE51E/ZEirFMyNwn+qGNlhMIyefRTzjlXWQL6GlOj/aeuXzxSNMUbDd3N0wS806i/KiUlbatjE5FLFRJQ/FAX3bYUukBcTNzN3+3Addm0DsWFSCHIJnXQq8s/zMgnoED8dOhMqj+/SNFOYBBNU1UGYd18JDHQCbTR6k0wfIvW26GMPeG1U+s9G6Ds9FS6zsAzRhiml3Wrwo5PglmS6NhXOKW+8fVmuQxoncknHREYOxlAJbrPr/1NWHlzYc9XYXHKtpP9F9Zj6kDJP3eignOscpDBrKQLl95L9Tx826CKdvfgCHNpM1OZlWo6ivpzbx9kIbGgydgWW+n31yLJKQ3tgS3peLuD0NO9jQEYy5wdx5qox49JxpNDTPtabuhQGyugJrbuZr8+OZmZKcy7cBCb3pnS/QDTS69mrRehhyN/GSKF4Kl9ws64bTsjIFzUcxUOv7Ce49/eqteFb778VzGejRm95wJ+BzzeMbGfmMNt0GyKuGdq6zXwZKEu4TJEY33o+spse1ktYZ39WwprS3ycEU8ktWnCouSHcXhiZy3nCYEVHYtb0D0o+otJSmc32TG8zTYvG+i+lQGfEgEFQBGNlAM8mnTMU/bcRhpDseeFOBfLyWszvcZqQOsEhc0POz5+gWgUu3OyZUvJ2ok8G7rvqROsL6qce8tForImzD8AWc/NvtkNCGbsW6k/DVZseIQWdaTuB2s7FtFWj5NBfKD59HvuuoNW1g0uAGspcWKmHppt+FjsZzTSmRYjtC3yQe0vFhfFx9qEjq1tYh9ichOhW8K55imrDs5JHdBbZfyOj1HpVLCoENXqLqdUxMalN8G9qwEPqBbQPFjnSnLJ5TXCVOHGiTYy8PnE+PDmYXQNQyepTwHnGwN2b7f6q+pGBHZ5Wy+VxuRWnfKym3+gQg6W1Lj0AdsJBtxdbiYFrgp8QUuBePx0oiT35jRp6uOLbbnxh2qRKUCATvJMVQFGNpnBrMc0Au1a+sSLgVGbR2jtZhA1SN/gSoT+5TJ4GI7bOQ6V+qDC/lXXf2Mjagnk2stwLeyQCHd4U5UpjQDlljRT9iKOhYfvf7EFRFLsH4iyS3ABIeeHY6S92rdYwqsAzHmUXgIJvIVBtqAtqnjeUUf4R4aaQAZKL3lmR22ty/uZgxV/vPQxnYuDsGcOYGtoV8I+5vUb7mc6T+DSoX0HSKJIq3f8eSgUB4U8ZGFv6VLzp9x6psBgZbeiZx9Yig2Iwh6V5kHBPsL9d8pUAUuFbLHVlA/D9ykpBUXAALosD2jedzDK71K++iMtMerd8l1TAnT5PXkXy0p6L4KH8StuUeQmRd0Ti7zBlSoOestypuJJdTWXH6bJ0zTzVikJYdkb6bNEyLxcQy7vybNh8D0NZHpRgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"edits\":[{\"old\":\"to Anthony for\",\"new\":\"to Nora for\"},{\"old\":\"From: Anthony White\",\"new\":\"From: Nora Bell\"},{\"old\":\"helping Brianna Moore with her calculus work\",\"new\":\"Brianna Moore's study group mentor\"},{\"old\":\"Anthony White\\n\\nContacts:\",\"new\":\"Nora Bell\\n\\nContacts:\"},{\"old\":\"Anthony White is her independent tutor and is working with her on calculus, making collaboration useful for tracking her overall progress.\",\"new\":\"Nora Bell is a staff member who serves as Brianna Moore's study group mentor.\"}]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-6",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 867,
+      "output_tokens": 969,
+      "output_tokens_details": {
+        "thinking_tokens": 756
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

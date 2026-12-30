@@ -1,0 +1,91 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-6",
+    "max_tokens": 4000,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Edit a fictional example. Return only short exact substring replacements, in order. No whole story. Replace Christopher Dominguez with Dina Park, lighting project volunteer (relation: associate). Include every name mention including first names in instructions and signature. Use a separate edit per occurrence. Old snippets must be unique (include a few adjacent characters where needed), nonoverlapping. In the contact note keep all holder facts verbatim, but replace the old requester's description and reasons with only the new name, role and relation to Kristy Jones. Remove all old requester references, pronouns, workplace and reasons from that note. Do not repeat the role in adjacent sentences. Preserve the request purpose verbatim, removing only old role or family ties if embedded in it. Never alter the holder, subject, record, greeting to holder, or this sentence: The app gave Kristy a heads-up before this was due to go out. Do not edit whitespace outside changed spans. No judgments. Previous failure: descriptive check ['usual_source']. Try different phrasing within the allowed edits. Keep the purpose unchanged.\nChat message from Christopher Dominguez:\nGood afternoon Jo,\nCan you send me Kristy Jones’s current coffee maker schedule? I need it so I can set up the right timing for her new home automation routine. Thanks!\n\nContact note:\nChristopher Dominguez is the remote support technician for the manufacturer and collaborates with Jo Flores, who manages device schedules as the manufacturer’s home hub specialist for Kristy Jones. The app gave Kristy a heads-up before this was due to go out.\n\n"
+      }
+    ],
+    "extra_body": {
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low",
+        "format": {
+          "type": "json_schema",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "old": {
+                      "type": "string"
+                    },
+                    "new": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "old",
+                    "new"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "edits"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "reply": {
+    "id": "msg_011CiUntz9EMj4sGwYeLQfQP",
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS6Q4KEAgkGAI4AUIIdGhpbmtpbmcSDHd3KP3s9iLTxWN3xhoM4TmBrm15r6+Hgm68IjDomS/cTUk+ktDpbNq1dU55W4xGrq9Ct3sKRcp9DTC/Xf2wb96GWLom4TJys65mIk0qhg5fJASD+kL3SVcsj0eXOKooWfdjnuun5AMK85ZASFPfE2WHGu66KbsmLtsa9O5LOrxPHiATMiQBE7BH2uO3FV6XplN05LxXyrJmHYBEkc7m86qfaODxqVcAOPMgBnfXhL4POzobMqn7AgPkfLxo2q8+MhDgohuQ7n0PKyWLaWYAC/sIMj9aFwGUt7Hfk/JhmXnZLQeX+xiEq3avpFKLJYyFbCZgdyVyvbTAVo5kCqHebjQfBsOCl64gEWp/d+fNXCEVU4i5S4CXUwlx9jiUzDsxTzbaig7PJaCxKjMO2485VjZ1xLjHEKzGl1Efbi9nJb1UqIhQB3AvI4UAhneEQnJ62jDM340RuU9Bs/9oe/uFl15TGeeXczniE1OHWT5UJIHnB1kNUadGgPOnBQAGgR0nZG0+knKT043rdmSlA32foPCWF0UfVMlQd7Wx5HbwfWlc19tNT1pekv+gTvgX8KWJOHo+Q5tZOA3MvvwUa3rnKlNUztecZDnjoLsOPrHKmHsAAxztrGA78c8jsHLEiisLa4GMN7BTndZ86ccHWJpvBqMQ5KkBsrYihZI1ZziWxBOBhyDlXg+1bDRaXtdiw9oEl4sS2uwPelBZ/HrPHUdlLI8IUWcHpgTSPhQVmF2ADMY6de0XHa3ebKuilgpVHK/qHgm2EKlIIl3u/qOq9SU8r9su8UXSTq83Cp2C77MtaAQFrlW6nMp7mAyBfKh2xQ92tYU6bKNpXJyzcw1jKKs5KZ+O7BjK3TyTKWYA5g40AztYw3iFvECymbPKYoMel6Aq7+MhqQEgdoPqbV29mAuk1r8H0w/pPnJYM0QbtPBfwug1u1kqf4HPas9XtrDKb5Ez9IhKkwdRJcx7G6z4jaBTR6OnvOcc71ZM7RefH5D8vvQeSHi+Tq1wDX3n4XweKgWa5Z5ScJOnwcp8gQXBLSDX0BJ6Lo92T2Y+bu8srE/jbdDFHMeg8bdOzd+oiZRSTBDwpOtPtP5EH8GAFfMnQ5JjBjLE+KrhyC+cxjBYQWSRU2hFQZ9El5bTvwNEuprUkiiKKGsICwBLynJ0MD6j+So9UHNLk9onTDBvNKik0Ft8IZVQ4+wNfTW0U9sXjZ0dm5mpRx3tZVYVvApHChhesLVQYCVNoQjlkXzsLsVP9eWl9LrxnAA1V9JI8IYyBotA88xZCXPywVCt5f1tltV6vzY/vM7QyITTtAXa7iUbNjrTPVZRLSeN6+RcWpt8Ia0hHs4wF8B6Eyj/80Qc3mwHC6UglJsk60KTxSqe2SxgrIqIe4toD4XHxiIF7LO1DimF0nvgD6+nUUdT3nfdTNZNN7HA0OUC2/IvL3/WpZhtRgiV23QQLplnD7Cl5Yvzl6Y2Qw1mut1MkcHXii9wtO92FOGnyybSucMRabF7JPuzkZd1Ebq26xVfhO58POXILZiMt3noezPlbX8R77cgsBQzVuCAo+UWiDW7NPWghds6VdwmA+s5TShfzvRGJ7fK+AjKLfNQY0ORsinApP4feNeW43YXbTU+yC0pD9XYdrvh3uY0+zo3+S4Z27mhDjZkyqJuGcgKA8jSpjP9u/dsPXkJ7ZEuQ5O7/dJQNyMay58v8EKqfGuZTZq5fCtMxCAcsJScKSP2hEonO15YHZAzgk0zFO2nxOSMA5TVurAW/U82DWlEQeNcGu36tvTTlH/fpA4AWrEhMUCfc/IuT0tDk6kur4cWmMPwHK8uFFw9pIu1S4od4ENLnpgoRttcxSBVRyTF3OrYe3OEPfgaQ5KPCu/F48LhcKcdDs34urYoHf998I7h9D/dx8XKb7GBTaBeXX5yanyEQvrRYfJXbPJGe/29EBDdNDFVJhF/jCy+iaPcXgITwRmbBZVcsHI/YuqkV9DoMRxAt8xmyL7ANu3/ZZubh5fDBAr4JttjcSEPmp7Ib+PRPyvET+S2A47A8MF3TLazV9tPhbTf6YhuO7leo0xmM0ia0hn8mZUMDMIHE3Cdx5gJ+gM2DhZ2Xm3Ux5F8cPVX65gtjqC2KMlMxCwVSHa0Pkqfb677Kfj7LmWNvV5nWVhxQNRWjRYaQSKgcX7T9xV/Gre0KB6QOLrJkPVOkCjgUYH0BQF4k/dgEjqjL2RMOIHYm8kzUDLya+yqf8jiDBOqF3en5Ja2gMqJ1qMLBzlcP4urAKLCfASdetCJDyJOiB7lTrknco85oX3MDmFdNwf9LhgCvgEtrnmLZSdTxItsr4CNvp3xYFqak2QjQu4aLVVoOE+uLW4fTouB6YgA0wifR3yzIXKICfxLN5NMhNk0hLxN7a8DFZIsjbgFumLz8LI9FWsDCTr13qaEx/JefMPTL+32DRKe5ZUpmDQXVIrGp9yOKITNmYVsvPFMOiiAx05h1OcapWxbzlGKTVNnFO2a/nI8J2eBUPo3GAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"edits\":[{\"old\":\"from Christopher Dominguez:\",\"new\":\"from Dina Park:\"},{\"old\":\"Christopher Dominguez is the remote support technician for the manufacturer and collaborates with Jo Flores, who\",\"new\":\"Dina Park is a lighting project volunteer and an associate of Kristy Jones. Jo Flores\"}]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-6",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 844,
+      "output_tokens": 587,
+      "output_tokens_details": {
+        "thinking_tokens": 466
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

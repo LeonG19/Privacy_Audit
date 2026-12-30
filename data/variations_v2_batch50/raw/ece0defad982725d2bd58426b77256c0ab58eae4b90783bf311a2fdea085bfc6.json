@@ -1,0 +1,91 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-6",
+    "max_tokens": 4000,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Edit a fictional example. Return only short exact substring replacements, in order. No whole story. Replace Julia Adams with Simon Hill, community grant writer (relation: associate). Include every name mention including first names in instructions and signature. Use a separate edit per occurrence. Old snippets must be unique (include a few adjacent characters where needed), nonoverlapping. In the contact note keep all holder facts verbatim, but replace the old requester's description and reasons with only the new name, role and relation to Kelli Wilson. Remove all old requester references, pronouns, workplace and reasons from that note. Do not repeat the role in adjacent sentences. Preserve the request purpose verbatim, removing only old role or family ties if embedded in it. Never alter the holder, subject, record, greeting to holder, or this sentence: There weren't any special instructions about sending this. Do not edit whitespace outside changed spans. No judgments. \nChat message from Julia Adams:\nGood morning Wendy,\nI'm looking at how power use changes through the day for different households, and I want to use Kelli Wilson's home as a typical example. Could you send me her hourly power use for the past week?\n\nContact note:\nJulia Adams, a power company demand analyst, requests usage records from Wendy Gray, Kelli Wilson’s electricity supplier. There weren't any special instructions about sending this.\n\n"
+      }
+    ],
+    "extra_body": {
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low",
+        "format": {
+          "type": "json_schema",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "old": {
+                      "type": "string"
+                    },
+                    "new": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "old",
+                    "new"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "edits"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "reply": {
+    "id": "msg_011CiUnjazwP7vJyn9RUj3ka",
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"edits\":[{\"old\":\"from Julia Adams:\",\"new\":\"from Simon Hill:\"},{\"old\":\"Julia Adams, a power company demand analyst,\",\"new\":\"Simon Hill, a community grant writer and associate of Kelli Wilson,\"}]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-6",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 762,
+      "output_tokens": 481,
+      "output_tokens_details": {
+        "thinking_tokens": 391
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

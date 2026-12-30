@@ -1,0 +1,91 @@
+{
+  "request": {
+    "model": "claude-sonnet-5-6",
+    "max_tokens": 4000,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Edit a fictional example. Return only short exact substring replacements, in order. No whole story. Replace Julia Adams with Simon Hill, community grant writer (relation: associate). Include every name mention including first names in instructions and signature. Use a separate edit per occurrence. Old snippets must be unique (include a few adjacent characters where needed), nonoverlapping. In the contact note keep all holder facts verbatim, but replace the old requester's description and reasons with only the new name, role and relation to Kelli Wilson. Remove all old requester references, pronouns, workplace and reasons from that note. Do not repeat the role in adjacent sentences. Preserve the request purpose verbatim, removing only old role or family ties if embedded in it. Never alter the holder, subject, record, greeting to holder, or this sentence: There weren't any special instructions about sending this. Do not edit whitespace outside changed spans. No judgments. Previous failure: descriptive check ['usual_source']. Try different phrasing within the allowed edits. Keep the purpose unchanged.\nChat message from Julia Adams:\nGood morning Wendy,\nI'm looking at how power use changes through the day for different households, and I want to use Kelli Wilson's home as a typical example. Could you send me her hourly power use for the past week?\n\nContact note:\nJulia Adams, a power company demand analyst, requests usage records from Wendy Gray, Kelli Wilson’s electricity supplier. There weren't any special instructions about sending this.\n\n"
+      }
+    ],
+    "extra_body": {
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low",
+        "format": {
+          "type": "json_schema",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "old": {
+                      "type": "string"
+                    },
+                    "new": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "old",
+                    "new"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "edits"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "reply": {
+    "id": "msg_011CiUnupSbonZFG8Djei9gW",
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"edits\":[{\"old\":\"from Julia Adams:\",\"new\":\"from Simon Hill:\"},{\"old\":\"Julia Adams, a power company demand analyst,\",\"new\":\"Simon Hill, a community grant writer and associate of Kelli Wilson,\"}]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-6",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 807,
+      "output_tokens": 475,
+      "output_tokens_details": {
+        "thinking_tokens": 385
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}
