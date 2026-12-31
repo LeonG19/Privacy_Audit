@@ -1,0 +1,25 @@
+..........ssssss........................................................ [ 18%]
+........................................................................ [ 37%]
+........................................................................ [ 55%]
+........................................................................ [ 74%]
+........................................................................ [ 92%]
+............................                                             [100%]
+=============================== warnings summary ===============================
+../../../home/lgarza3/anaconda3/lib/python3.12/site-packages/_pytest/config/__init__.py:1290
+  /home/lgarza3/anaconda3/lib/python3.12/site-packages/_pytest/config/__init__.py:1290: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+tests/test_human_pilot.py: 4 warnings
+tests/test_operators.py: 188 warnings
+tests/test_review_followup.py: 5 warnings
+  /home/lgarza3/anaconda3/lib/python3.12/site-packages/pulp/pulp.py:318: DeprecationWarning: Constructing LpVariable(name, ...) directly is deprecated; in PuLP 4.0 use prob.add_variable(name, lowBound, upBound, cat=...). Variables are then attached to the model when created.
+    _v4_deprecation(msg, stacklevel=2)
+
+tests/test_human_pilot.py: 1 warning
+tests/test_operators.py: 12 warnings
+tests/test_review_followup.py: 1 warning
+  /home/lgarza3/anaconda3/lib/python3.12/site-packages/pulp/apis/coin_api.py:70: DeprecationWarning: PULP_CBC_CMD is deprecated and will be removed in PuLP 4.0. Install CBC with `pip install pulp[cbc]` and use COIN_CMD instead.
+    v4_deprecation(PULP_CBC_CMD_DEPRECATION_MSG, stacklevel=stacklevel)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+382 passed, 6 skipped, 13 deselected, 212 warnings in 5.98s
