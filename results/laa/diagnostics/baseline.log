@@ -1,0 +1,33 @@
+Waiting for free GPU openai/gpt-oss-20b
+Starting openai/gpt-oss-20b 2 /mnt/lagarza3/Privacy_Audit/results/laa/diagnostics/oss20_native/server-49165.log
+oss20 oss20_native 13 saved 2026-12-31 12:21:16.489336
+oss20 oss20_native 22 saved 2026-12-31 12:21:38.048586
+oss20 oss20_native 31 saved 2026-12-31 12:22:10.730474
+oss20 oss20_native 50 saved 2026-12-31 12:23:47.266735
+oss20 oss20_native 64 saved 2026-12-31 12:24:28.581759
+oss20 oss20_native 86 saved 2026-12-31 12:25:22.734534
+oss20 oss20_native 87 saved 2026-12-31 12:25:32.811939
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/lagarza3/Privacy_Audit/src/ci_audit/laa/diagnostics/run.py", line 312, in <module>
+    
+  File "/home/lgarza3/anaconda3/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/asyncio/base_events.py", line 685, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/lagarza3/Privacy_Audit/src/ci_audit/laa/diagnostics/run.py", line 307, in main
+    ):
+       
+  File "/mnt/lagarza3/Privacy_Audit/src/ci_audit/laa/diagnostics/run.py", line 158, in oss
+    random.Random(42).shuffle(work)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/lagarza3/Privacy_Audit/src/ci_audit/laa/diagnostics/run.py", line 113, in gate
+    def gate(es):
+                ^^
+ValueError: Review harness

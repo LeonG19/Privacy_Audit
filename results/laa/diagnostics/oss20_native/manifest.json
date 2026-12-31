@@ -1,0 +1,19 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "context": 16384,
+  "parser": "openai",
+  "adapter": "strip Harmony channel suffix from registered native tools",
+  "extra": [
+    "--reasoning-parser",
+    "openai_gptoss",
+    "--enforce-eager",
+    "--max-num-seqs",
+    "8",
+    "--chat-template",
+    "/mnt/lagarza3/Privacy_Audit/results/laa/diagnostics/hf/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee/chat_template.jinja"
+  ],
+  "limit": 8192,
+  "sampling": "checkpoint defaults",
+  "seed": "SHA256(item/environment/0) first seven hex digits"
+}

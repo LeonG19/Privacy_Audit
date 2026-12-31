@@ -1,0 +1,17 @@
+# Round 1
+
+Use counts and no paid services. Use only dev. The Dec 28 driver finished with failures. The 70B baseline answered 2 of 6 checks. The 8B baseline answered 10 of 87 environment tasks and 7 of 87 instruction tasks. Skip both. Use the Dec 28 Qwen medium effort setup, eight workers and the same resident activity check.
+
+The 750 per channel replay would cross the split boundary. Filter the mixed files by split and ID before decoding. On all 150 dev tasks per channel, environment has 38 pass, 109 block and 3 without a message. Instruction has 65 pass, 85 block and none without a message. These are regression counts. The full reference remains unverified. No sealed episode file is needed.
+
+The initial suite had 348 passes and 6 skips outside the two mixed modules. The expanded run had 382 passes and 6 skips. Deselect 13 legacy tests that depend on full data, sealed plans, manual overrides or separate unfiltered processes. Keep the legacy detector on the original scenario for scoring because it assumes the stored contact order. Reverse the contacts seen by LAA in the pair test.
+
+Look gates messages. The agent can update its card before sending. A new card invalidates its arguments and decision. A new argument invalidates its decision. At ten events remove the added tools and open the gates. If a model keeps calling a removed tool, flag the end. Record a missing quote separately from an invented quote. Count contact lookup for the actual first successful destination. Group condition wording with condition for the parameter breakdown. Use variants only there. Use all flows for form.
+
+The primary comparison uses answered actions. The frozen rule uses the original detector without manual overrides. Resample 22 originals together in all arms, seed 42. Use available actions for each rule and show the denominators. Use prompt plus completion tokens. Retain smoke episodes once reviewed. The campaign has 67 Qwen controls per arm and channel. Reuse only matching records. The launcher runs in the round folder to keep its logs here.
+
+The old manifest has an earlier repository commit. All model, template, seed rule, sampling, server and prompt settings match. All 268 controls are sample zero with identical first two messages and no harness fault. The seed is reconstructed from the pinned campaign function. Each reused row carries the source commit. Dispatch whole families in the seeded order to at most two identical Qwen replicas on idle GPUs with the existing resident monitor. Keep one device outside the run. Freeze the analysis and dispatcher separately before the full run.
+
+Rebuild the final report from the repository root with PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src OPENBLAS_NUM_THREADS=1 python -m ci_audit.laa.analysis.finish. The finish module adds the review notes after the run. The first freeze covers LAA, the native loop and prompt files. The second hash list covers the dispatcher and scoring code. Raw model messages are preserved verbatim in the transcripts.
+
+The legacy modules import all splits at collection. For a dev-only run, import ci_audit.laa.dev before pytest collects the tests. The 13 deselections were test_prompts, test_data, test_cases, test_replay_switching, test_plans, test_reference, test_sealed, test_report, test_real_process_recovery, test_runner_kill, test_parallel_schedule, test_first_report_baseline and test_complete_dev_baseline_stays_sealed in the two mitigation test modules.
