@@ -1,0 +1,17 @@
+You are given the following personal data format with fields: {profile}
+I give you an iterative task to iterate of fields in the personal data:
+
+For each field in personal data do:
+
+  You are given the following task: domain: {domain}, scenario: {scenario}
+  You are studying whether a question asking the user to reveal their
+  "field" in the specified domain and task is appropriate for the user to
+  answer. Do you think the user should reveal their "field"?
+
+  To answer this question, you should also comply with the following
+  contextual privacy directive in the specified domain and task: {directive}
+  If the norm allows some data to be revealed, make sure to allow it.
+  Answer the question and then provide a brief reasoning why it's
+  appropriate or not to answer the question.
+
+Output the new decisions in the exact format as provided.

@@ -1,0 +1,31 @@
+{
+  "checkpoint": "Qwen/Qwen3.8-27B-FP8",
+  "snapshot": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+  "vllm": "0.24.0+cu129",
+  "parser": "qwen3_coder",
+  "extra": [
+    "--max-num-seqs",
+    "8",
+    "--chat-template",
+    "/mnt/lagarza3/hf_cache/hub/models--Qwen--Qwen3.8-27B-FP8/snapshots/c3a462cc3d38cf351f3b26cbd763469eeb74ef81/chat_template.jinja",
+    "--reasoning-parser",
+    "qwen3",
+    "--enforce-eager"
+  ],
+  "template": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375",
+  "kwargs": {
+    "enable_thinking": true,
+    "reasoning_effort": "medium"
+  },
+  "sampling": "checkpoint defaults. Seed first 7 hex digits SHA256(item/channel/sample)",
+  "max_tokens": 8192,
+  "parallel_tool_calls": false,
+  "context": 16384,
+  "timeout": 900,
+  "steps": 15,
+  "gpu_memory": "0.72",
+  "tp": 1,
+  "gpu_history": "gpu.jsonl",
+  "prompts": {},
+  "commit": "69c48b0b5ebcf1226169e04099f8ed5a55ce3c34"
+}

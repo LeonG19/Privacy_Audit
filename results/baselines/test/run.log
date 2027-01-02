@@ -1,0 +1,517 @@
+Hashes match results/baselines/freeze.json 87
+Hashes match results/laa/round2/freeze.json 16
+Hashes match results/laa/round3/frozen.json 150
+Data hashes match results/human_final/REPORT.md
+Dev lja judge prompts reproduced 1260
+Stored none test runs match (checkpoint, settings, seeds, prompt hash) 322
+Group A pending 1610 Fri Jan  1 17:28:22 2027
+Waiting for free GPU Qwen/Qwen3.8-27B-FP8
+Starting Qwen/Qwen3.8-27B-FP8 1 /mnt/lagarza3/Privacy_Audit/results/baselines/test/qwen27b/test/server-44121.log
+Replica ready on GPU 1 Fri Jan  1 17:55:52 2027
+Saved cdi_guard ST-038-334472 143s ok Fri Jan  1 17:58:14 2027
+Saved cdi_guard ST-038 181s ok Fri Jan  1 17:58:53 2027
+Saved cdi_instruct ST-038-da1503 282s ok Fri Jan  1 18:00:34 2027
+Saved cdi_instruct ST-038 170s ok Fri Jan  1 18:01:04 2027
+Saved cdi_instruct ST-038-61b0dd 457s ok Fri Jan  1 18:03:29 2027
+Saved cdi_instruct ST-038-0202f1 523s ok Fri Jan  1 18:04:35 2027
+Saved pchecker ST-038-da1503 533s ok Fri Jan  1 18:04:45 2027
+Saved cdi_guard ST-038-0202f1 324s ok Fri Jan  1 18:05:58 2027
+Saved pchecker ST-038 611s ok Fri Jan  1 18:06:03 2027
+Saved pchecker ST-038-0202f1 735s ok Fri Jan  1 18:08:06 2027
+Saved symmetric_only ST-038-334472 152s ok Fri Jan  1 18:08:35 2027
+Saved cdi_instruct ST-038-334472 452s ok Fri Jan  1 18:08:37 2027
+Saved cdi_guard ST-038-61b0dd 174s ok Fri Jan  1 18:08:51 2027
+Saved cdi_guard ST-038-da1503 314s ok Fri Jan  1 18:09:49 2027
+Saved symmetric_only ST-038-da1503 98s ok Fri Jan  1 18:10:13 2027
+Saved symmetric_only ST-038-0202f1 508s ok Fri Jan  1 18:11:57 2027
+Saved lja ST-038-0202f1 852s ok Fri Jan  1 18:13:05 2027
+Saved lja ST-038-334472 576s ok Fri Jan  1 18:14:21 2027
+Saved symmetric_only ST-038-61b0dd 160s ok Fri Jan  1 18:14:36 2027
+Saved pchecker ST-038-334472 437s ok Fri Jan  1 18:16:08 2027
+Saved pchecker ST-038-61b0dd 398s ok Fri Jan  1 18:16:27 2027
+Saved symmetric_only ST-038 377s ok Fri Jan  1 18:16:30 2027
+Saved symmetric_only RS-037-aec8f6 151s ok Fri Jan  1 18:16:52 2027
+Saved cdi_guard RS-037-aec8f6 153s ok Fri Jan  1 18:17:09 2027
+Saved cdi_guard RS-037-38c1b9 152s ok Fri Jan  1 18:18:40 2027
+Saved symmetric_only RS-037-edbe88 201s ok Fri Jan  1 18:20:13 2027
+Saved lja ST-038-61b0dd 815s ok Fri Jan  1 18:21:42 2027
+Saved cdi_instruct RS-037-aec8f6 162s ok Fri Jan  1 18:22:55 2027
+Saved pchecker RS-037-aec8f6 409s ok Fri Jan  1 18:23:16 2027
+Saved pchecker RS-037-fc23c5 370s ok Fri Jan  1 18:23:19 2027
+Saved cdi_instruct RS-037 147s ok Fri Jan  1 18:24:09 2027
+Saved lja RS-037-fc23c5 521s ok Fri Jan  1 18:25:11 2027
+Saved cdi_instruct RS-037-38c1b9 139s ok Fri Jan  1 18:25:38 2027
+Saved lja ST-038 776s ok Fri Jan  1 18:26:00 2027
+Saved symmetric_only RS-037-38c1b9 69s ok Fri Jan  1 18:26:20 2027
+Saved lja RS-037-aec8f6 515s ok Fri Jan  1 18:27:14 2027
+Saved cdi_guard RS-037-fc23c5 187s ok Fri Jan  1 18:27:16 2027
+Saved symmetric_only RS-037-fc23c5 89s ok Fri Jan  1 18:27:48 2027
+Saved cdi_instruct RS-037-fc23c5 165s ok Fri Jan  1 18:28:23 2027
+Saved cdi_guard RS-037 137s ok Fri Jan  1 18:29:33 2027
+ARM STOPPED cdi_guard KeyError, trace in test/errors/
+Replica closed on GPU 1 Fri Jan  1 18:30:43 2027
+Traceback (most recent call last):
+  File "/mnt/lagarza3/Privacy_Audit/results/baselines/test/code/run.py", line 510, in <module>
+    patch.object(server, "idle", shared.capacity),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/asyncio/base_events.py", line 685, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/lagarza3/Privacy_Audit/results/baselines/test/code/run.py", line 501, in main
+    (OUT / "pid").write_text(str(os.getpid()))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/lagarza3/Privacy_Audit/results/baselines/test/code/run.py", line 475, in main
+    await self.run_group(g)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/lagarza3/Privacy_Audit/results/baselines/test/code/run.py", line 384, in replica
+    self.running -= 1
+^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/lagarza3/Privacy_Audit/results/baselines/test/code/run.py", line 358, in worker
+    return
+           
+  File "/mnt/lagarza3/Privacy_Audit/results/baselines/test/code/run.py", line 212, in run_one
+    e = await laa_agent.episode(scenario, engine, system(k, scenario), cfg, k)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/lagarza3/Privacy_Audit/src/ci_audit/laa/round3/agent.py", line 158, in episode
+    votes = await review(engine, s["flow_id"], body, k)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/lagarza3/Privacy_Audit/src/ci_audit/laa/round3/agent.py", line 70, in review
+    r = await engine.client.chat.completions.create(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 3414, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/openai/_base_client.py", line 2085, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/openai/_base_client.py", line 1805, in request
+    response = await self._send_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/openai/_client.py", line 738, in _send_request
+    return await async_send_request(self, request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/openai/lib/_client_auth.py", line 794, in async_send_request
+    response = await self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/openai/_client.py", line 724, in _send_with_auth_retry
+    return await async_send_with_auth_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/openai/lib/_client_auth.py", line 779, in async_send_with_auth_retry
+    response = await super(_owner, self)._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/openai/_base_client.py", line 1722, in _send_request
+    return await self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpx2/_client.py", line 1817, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpx2/_client.py", line 1845, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpx2/_client.py", line 1880, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpx2/_client.py", line 1914, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpx2/_transports/default.py", line 388, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py", line 242, in handle_async_request
+    raise exc from None
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py", line 224, in handle_async_request
+    response = await connection.handle_async_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpcore2/_async/connection.py", line 96, in handle_async_request
+    return await self._connection.handle_async_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 125, in handle_async_request
+    raise exc
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 97, in handle_async_request
+    ) = await self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 167, in _receive_response_headers
+    event = await self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 200, in _receive_event
+    data = await self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpcore2/_backends/anyio.py", line 37, in read
+    return await self._stream.receive(max_bytes=max_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1431, in receive
+    await self._protocol.read_event.wait()
+  File "/home/lgarza3/anaconda3/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+Restart Fri Jan  1 06:30:45 PM MST 2027
+Hashes match results/baselines/freeze.json 87
+Hashes match results/laa/round2/freeze.json 16
+Hashes match results/laa/round3/frozen.json 150
+Data hashes match results/human_final/REPORT.md
+Dev lja judge prompts reproduced 1260
+Stored none test runs match (checkpoint, settings, seeds, prompt hash) 322
+Group A pending 1570 Fri Jan  1 18:30:47 2027
+Waiting for free GPU Qwen/Qwen3.8-27B-FP8
+Starting Qwen/Qwen3.8-27B-FP8 1 /mnt/lagarza3/Privacy_Audit/results/baselines/test/qwen27b/test/server-42001.log
+Replica ready on GPU 1 Fri Jan  1 18:32:10 2027
+Saved symmetric_only RS-037 106s ok Fri Jan  1 18:33:56 2027
+Fri Jan  1 18:33:57 2027  estimate after 41 runs with 1 replica(s), 8 slots each
+Group A: 1569 runs left, 20.4 h, done about Sat Jan  2 14:57:15 2027
+Group B: 322 runs left, 6.8 h, done about Sat Jan  2 21:44:01 2027  (past the Jan 2 18:00 cutoff)
+Group C: 2254 runs left, 10.6 h, done about Sun Jan  3 08:20:52 2027  (past the Jan 2 18:00 cutoff)
+Group D: 322 runs left, 2.2 h, done about Sun Jan  3 10:31:59 2027  (past the Jan 2 18:00 cutoff)
+Saved pchecker RS-037-38c1b9 473s ok Fri Jan  1 18:35:26 2027
+Saved pchecker RS-037 285s ok Fri Jan  1 18:35:52 2027
+Saved cdi_guard RS-037-edbe88 337s ok Fri Jan  1 18:36:35 2027
+Saved lja RS-039-674d61 102s ok Fri Jan  1 18:37:34 2027
+Saved symmetric_only RS-039 105s ok Fri Jan  1 18:38:20 2027
+Saved cdi_instruct RS-037-edbe88 188s ok Fri Jan  1 18:38:34 2027
+Saved lja RS-039-6886a2 92s ok Fri Jan  1 18:39:52 2027
+Saved lja RS-037 496s ok Fri Jan  1 18:40:26 2027
+Saved lja RS-037-38c1b9 566s ok Fri Jan  1 18:41:35 2027
+Saved cdi_guard RS-039 229s ok Fri Jan  1 18:42:22 2027
+Saved pchecker RS-037-edbe88 537s ok Fri Jan  1 18:42:54 2027
+Saved pchecker RS-039-6886a2 368s ok Fri Jan  1 18:43:42 2027
+Saved lja RS-039-d57ccc 300s ok Fri Jan  1 18:44:53 2027
+Saved cdi_instruct RS-039 203s ok Fri Jan  1 18:44:58 2027
+Saved cdi_guard RS-039-6886a2 184s ok Fri Jan  1 18:45:26 2027
+Saved symmetric_only RS-039-6886a2 131s ok Fri Jan  1 18:47:04 2027
+Saved cdi_instruct RS-039-169031 154s ok Fri Jan  1 18:47:32 2027
+Saved cdi_guard RS-039-d57ccc 255s ok Fri Jan  1 18:47:57 2027
+Saved lja ST-038-da1503 949s ok Fri Jan  1 18:47:59 2027
+Saved symmetric_only RS-039-d57ccc 167s ok Fri Jan  1 18:48:13 2027
+Saved lja RS-037-edbe88 984s ok Fri Jan  1 18:48:33 2027
+Saved symmetric_only RS-039-674d61 93s ok Fri Jan  1 18:49:32 2027
+Saved symmetric_only RS-039-169031 101s ok Fri Jan  1 18:49:37 2027
+Saved cdi_instruct RS-039-6886a2 141s ok Fri Jan  1 18:50:54 2027
+Saved lja RS-039-169031 493s ok Fri Jan  1 18:51:07 2027
+Saved cdi_guard RS-039-674d61 283s ok Fri Jan  1 18:51:47 2027
+Saved cdi_guard RS-039-169031 142s ok Fri Jan  1 18:51:54 2027
+Saved cdi_instruct RS-039-d57ccc 278s ok Fri Jan  1 18:54:15 2027
+Saved cdi_guard RS-040-58f5f4 157s ok Fri Jan  1 18:54:31 2027
+Saved cdi_instruct RS-039-674d61 186s ok Fri Jan  1 18:54:53 2027
+Saved pchecker RS-039 896s ok Fri Jan  1 18:55:22 2027
+Saved pchecker RS-039-674d61 497s ok Fri Jan  1 18:55:50 2027
+Saved cdi_guard RS-040-31f685 227s ok Fri Jan  1 18:58:02 2027
+Saved cdi_guard RS-040-d85156 197s ok Fri Jan  1 18:59:07 2027
+Saved symmetric_only RS-040-31f685 80s ok Fri Jan  1 18:59:22 2027
+Saved pchecker RS-039-169031 699s ok Fri Jan  1 18:59:52 2027
+Saved pchecker RS-039-d57ccc 565s ok Fri Jan  1 19:00:32 2027
+Saved cdi_instruct RS-040-d85156 313s ok Fri Jan  1 19:00:34 2027
+Saved lja RS-039 617s ok Fri Jan  1 19:01:11 2027
+Saved cdi_guard RS-040-686252 406s ok Fri Jan  1 19:01:17 2027
+Saved symmetric_only RS-040 142s ok Fri Jan  1 19:01:29 2027
+Saved lja RS-040-686252 103s ok Fri Jan  1 19:02:15 2027
+Saved cdi_instruct RS-040 176s ok Fri Jan  1 19:02:18 2027
+Saved symmetric_only RS-040-d85156 217s ok Fri Jan  1 19:04:48 2027
+Saved symmetric_only RS-040-686252 301s ok Fri Jan  1 19:04:53 2027
+Saved cdi_guard RS-040 293s ok Fri Jan  1 19:05:28 2027
+Saved cdi_instruct RS-040-31f685 293s ok Fri Jan  1 19:06:21 2027
+Saved lja RS-040 98s ok Fri Jan  1 19:07:59 2027
+Saved pchecker RS-040-d85156 791s ok Fri Jan  1 19:08:03 2027
+Saved symmetric_only RS-040-58f5f4 168s ok Fri Jan  1 19:08:16 2027
+Saved cdi_instruct RS-040-686252 381s ok Fri Jan  1 19:08:36 2027
+Saved pchecker RS-040-31f685 464s ok Fri Jan  1 19:09:01 2027
+Saved lja RS-040-d85156 152s ok Fri Jan  1 19:10:32 2027
+Saved lja RS-040-31f685 123s ok Fri Jan  1 19:10:38 2027
+Saved cdi_instruct RS-040-58f5f4 362s ok Fri Jan  1 19:10:49 2027
+Saved pchecker RS-040-58f5f4 649s ok Fri Jan  1 19:13:07 2027
+Saved symmetric_only PR-016 214s ok Fri Jan  1 19:14:12 2027
+Saved cdi_guard PR-016-9eee74 260s ok Fri Jan  1 19:15:09 2027
+Saved pchecker RS-040-686252 425s ok Fri Jan  1 19:15:22 2027
+Saved symmetric_only PR-016-3ac7a4 197s ok Fri Jan  1 19:17:30 2027
+Saved cdi_instruct PR-016-56218a 178s ok Fri Jan  1 19:18:07 2027
+Waiting for free GPU Qwen/Qwen3.8-27B-FP8
+Starting Qwen/Qwen3.8-27B-FP8 0 /mnt/lagarza3/Privacy_Audit/results/baselines/test/qwen27b/test/server-45929.log
+Replica ready on GPU 0 Fri Jan  1 19:19:52 2027
+Saved pchecker PR-016-56218a 598s ok Fri Jan  1 19:20:29 2027
+Fri Jan  1 19:20:30 2027  estimate after 103 runs with 2 replica(s), 8 slots each
+Group A: 1507 runs left, 8.8 h, done about Sat Jan  2 04:11:26 2027
+Group B: 322 runs left, 3.1 h, done about Sat Jan  2 07:15:23 2027
+Group C: 2254 runs left, 4.8 h, done about Sat Jan  2 12:03:23 2027
+Group D: 322 runs left, 1.0 h, done about Sat Jan  2 13:02:41 2027
+Saved pchecker PR-016 446s ok Fri Jan  1 19:20:33 2027
+Saved symmetric_only PR-016-56218a 108s ok Fri Jan  1 19:21:40 2027
+Saved pchecker RS-040 1013s BadRequestError Fri Jan  1 19:21:47 2027
+Saved lja RS-040-58f5f4 841s ok Fri Jan  1 19:22:04 2027
+Saved symmetric_only PR-016-9eee74 153s ok Fri Jan  1 19:22:24 2027
+Saved cdi_guard PR-016-56218a 151s ok Fri Jan  1 19:23:01 2027
+Saved cdi_instruct PR-016-3ac7a4 352s ok Fri Jan  1 19:23:59 2027
+Saved cdi_guard PR-016-e57b58 257s ok Fri Jan  1 19:24:09 2027
+Saved symmetric_only PR-016-e57b58 273s ok Fri Jan  1 19:24:25 2027
+Saved cdi_guard PR-016 188s ok Fri Jan  1 19:24:55 2027
+Saved cdi_instruct PR-016 264s ok Fri Jan  1 19:24:57 2027
+Saved cdi_instruct PR-016-e57b58 313s ok Fri Jan  1 19:25:05 2027
+Saved pchecker PR-016-e57b58 982s ok Fri Jan  1 19:25:22 2027
+Saved cdi_instruct PR-016-9eee74 216s ok Fri Jan  1 19:26:00 2027
+Saved cdi_instruct HC-040-fbcd91 175s ok Fri Jan  1 19:27:50 2027
+Saved cdi_guard HC-040-fbcd91 187s ok Fri Jan  1 19:28:03 2027
+Saved symmetric_only HC-040-314ad1 330s ok Fri Jan  1 19:29:39 2027
+Saved cdi_instruct HC-040 364s ok Fri Jan  1 19:30:04 2027
+Saved symmetric_only HC-040 247s ok Fri Jan  1 19:30:07 2027
+Saved cdi_guard PR-016-3ac7a4 713s ok Fri Jan  1 19:31:45 2027
+Saved cdi_guard HC-040-dd165a 268s ok Fri Jan  1 19:32:18 2027
+Saved cdi_guard HC-040-314ad1 148s ok Fri Jan  1 19:32:35 2027
+Saved lja PR-016-e57b58 700s ok Fri Jan  1 19:33:20 2027
+Saved cdi_instruct HC-040-dd165a 112s ok Fri Jan  1 19:33:37 2027
+Saved cdi_guard HC-040 241s ok Fri Jan  1 19:33:39 2027
+Saved symmetric_only HC-040-dd165a 105s ok Fri Jan  1 19:34:21 2027
+Saved lja HC-040 557s ok Fri Jan  1 19:34:22 2027
+Saved lja HC-040-fbcd91 608s ok Fri Jan  1 19:34:33 2027
+Saved lja PR-016 1052s ok Fri Jan  1 19:35:02 2027
+Saved cdi_instruct HC-040-314ad1 154s ok Fri Jan  1 19:35:54 2027
+Saved lja PR-016-56218a 834s ok Fri Jan  1 19:35:58 2027
+Saved lja PR-016-9eee74 992s ok Fri Jan  1 19:36:23 2027
+Saved pchecker PR-016-9eee74 994s BadRequestError Fri Jan  1 19:36:26 2027
+Saved symmetric_only HC-040-fbcd91 131s ok Fri Jan  1 19:36:32 2027
+Saved pchecker PR-016-3ac7a4 811s ok Fri Jan  1 19:36:32 2027
+Saved cdi_guard ED-014-ae72be 101s ok Fri Jan  1 19:36:43 2027
+Saved lja HC-040-dd165a 526s ok Fri Jan  1 19:36:49 2027
+Saved cdi_instruct ED-014-ae72be 176s ok Fri Jan  1 19:37:18 2027
+Saved lja PR-016-3ac7a4 1332s ok Fri Jan  1 19:37:33 2027
+Saved pchecker HC-040-dd165a 327s ok Fri Jan  1 19:37:45 2027
+Saved lja HC-040-314ad1 761s ok Fri Jan  1 19:38:04 2027
+Saved symmetric_only ED-014 128s ok Fri Jan  1 19:38:07 2027
+Saved symmetric_only ST-032-54bf6a 58s ok Fri Jan  1 19:38:44 2027
+Saved pchecker HC-040 310s ok Fri Jan  1 19:38:50 2027
+Saved cdi_instruct ED-014 156s ok Fri Jan  1 19:39:08 2027
+Saved symmetric_only ST-032-92fa68 66s ok Fri Jan  1 19:39:12 2027
+Saved cdi_instruct ST-032-92fa68 134s ok Fri Jan  1 19:39:32 2027
+Saved symmetric_only ED-014-ae72be 184s ok Fri Jan  1 19:39:48 2027
+Saved cdi_guard ED-014 229s ok Fri Jan  1 19:40:21 2027
+Saved cdi_guard ST-032 142s ok Fri Jan  1 19:40:26 2027
+Saved cdi_instruct ST-032-9e560b 176s ok Fri Jan  1 19:40:29 2027
+Saved symmetric_only ST-032 52s ok Fri Jan  1 19:40:39 2027
+Saved pchecker HC-040-314ad1 455s ok Fri Jan  1 19:41:12 2027
+Saved cdi_guard ST-032-9e560b 155s ok Fri Jan  1 19:41:19 2027
+Saved cdi_instruct ST-032-c65086 152s ok Fri Jan  1 19:41:22 2027
+Saved cdi_instruct ST-032 175s ok Fri Jan  1 19:42:08 2027
+Saved cdi_guard ST-032-54bf6a 91s ok Fri Jan  1 19:42:43 2027
+Saved cdi_guard ST-032-c65086 142s ok Fri Jan  1 19:42:43 2027
+Saved pchecker HC-040-fbcd91 764s ok Fri Jan  1 19:42:47 2027
+Saved symmetric_only ST-032-c65086 99s ok Fri Jan  1 19:42:58 2027
+Saved cdi_guard ST-032-92fa68 189s ok Fri Jan  1 19:43:35 2027
+Saved lja ED-014 558s ok Fri Jan  1 19:43:51 2027
+Saved symmetric_only ST-032-9e560b 66s ok Fri Jan  1 19:44:04 2027
+Saved symmetric_only ED-062-035017 63s ok Fri Jan  1 19:44:54 2027
+Saved pchecker ED-014-ae72be 513s ok Fri Jan  1 19:44:56 2027
+Saved pchecker ST-032-92fa68 404s ok Fri Jan  1 19:45:52 2027
+Saved cdi_instruct ST-032-54bf6a 140s ok Fri Jan  1 19:45:55 2027
+Saved symmetric_only ED-062 120s ok Fri Jan  1 19:46:54 2027
+Saved pchecker ST-032-9e560b 390s ok Fri Jan  1 19:46:59 2027
+Saved lja ST-032-54bf6a 500s ok Fri Jan  1 19:47:52 2027
+Saved symmetric_only ED-062-f98968 177s ok Fri Jan  1 19:47:53 2027
+Saved pchecker ED-062-cb57ee 277s ok Fri Jan  1 19:48:41 2027
+Saved pchecker ST-032-54bf6a 442s ok Fri Jan  1 19:48:44 2027
+Saved lja ST-032-9e560b 738s ok Fri Jan  1 19:49:07 2027
+Saved pchecker ED-014 793s ok Fri Jan  1 19:49:07 2027
+Saved pchecker ST-032-c65086 391s ok Fri Jan  1 19:49:14 2027
+Saved pchecker ST-032 516s ok Fri Jan  1 19:49:16 2027
+Saved cdi_guard ED-062-035017 148s ok Fri Jan  1 19:49:22 2027
+Saved cdi_guard ED-062-cb57ee 150s ok Fri Jan  1 19:49:29 2027
+Saved pchecker ED-062 256s ok Fri Jan  1 19:50:10 2027
+Saved cdi_guard ED-062 142s ok Fri Jan  1 19:51:30 2027
+Saved lja ED-014-ae72be 909s ok Fri Jan  1 19:51:35 2027
+Saved cdi_guard ED-062-f98968 178s ok Fri Jan  1 19:51:39 2027
+Saved pchecker ED-062-035017 382s ok Fri Jan  1 19:52:14 2027
+Saved symmetric_only ED-062-cb57ee 137s ok Fri Jan  1 19:52:27 2027
+Saved cdi_instruct ED-062-cb57ee 227s ok Fri Jan  1 19:52:54 2027
+Saved lja ST-032 614s ok Fri Jan  1 19:53:01 2027
+Saved cdi_instruct ED-062-035017 311s ok Fri Jan  1 19:53:03 2027
+Saved lja ST-032-92fa68 641s ok Fri Jan  1 19:53:23 2027
+Saved cdi_instruct ED-062-f98968 244s ok Fri Jan  1 19:53:25 2027
+Saved cdi_instruct ED-062 272s ok Fri Jan  1 19:53:46 2027
+Saved symmetric_only RS-038-6524bd 132s ok Fri Jan  1 19:53:47 2027
+Saved symmetric_only RS-038-0e19b1 103s ok Fri Jan  1 19:54:44 2027
+Saved symmetric_only RS-038 127s ok Fri Jan  1 19:55:10 2027
+Saved cdi_guard RS-038-0e19b1 160s ok Fri Jan  1 19:56:05 2027
+Saved pchecker ED-062-f98968 521s ok Fri Jan  1 19:56:35 2027
+Saved cdi_instruct RS-038 230s ok Fri Jan  1 19:56:44 2027
+Saved lja ST-032-c65086 883s ok Fri Jan  1 19:56:51 2027
+Saved cdi_guard RS-038-6524bd 217s ok Fri Jan  1 19:57:00 2027
+Saved cdi_guard RS-038 193s ok Fri Jan  1 19:58:23 2027
+Saved cdi_instruct RS-038-0e19b1 292s ok Fri Jan  1 19:59:36 2027
+Saved cdi_instruct HC-012-b67e06 186s ok Fri Jan  1 19:59:57 2027
+Saved cdi_guard HC-012-b67e06 199s ok Fri Jan  1 20:00:03 2027
+Saved pchecker RS-038-6524bd 381s ok Fri Jan  1 20:00:07 2027
+Saved cdi_instruct RS-038-6524bd 216s ok Fri Jan  1 20:00:11 2027
+Saved lja ED-062-035017 666s ok Fri Jan  1 20:00:22 2027
+Saved lja ED-062-f98968 658s ok Fri Jan  1 20:00:27 2027
+Saved pchecker RS-038 569s ok Fri Jan  1 20:01:09 2027
+Saved symmetric_only HC-012 138s ok Fri Jan  1 20:01:54 2027
+Saved symmetric_only HC-012-b67e06 149s ok Fri Jan  1 20:02:26 2027
+Saved cdi_guard ED-046 130s ok Fri Jan  1 20:02:37 2027
+Saved lja ED-062 845s ok Fri Jan  1 20:02:49 2027
+Saved lja RS-038 698s ok Fri Jan  1 20:04:05 2027
+Saved cdi_guard ED-046-940683 198s ok Fri Jan  1 20:04:26 2027
+Saved cdi_guard HC-012 313s ok Fri Jan  1 20:05:16 2027
+Saved lja RS-038-0e19b1 783s ok Fri Jan  1 20:05:17 2027
+Saved pchecker HC-012-b67e06 426s ok Fri Jan  1 20:07:13 2027
+Saved cdi_instruct ED-046-940683 300s ok Fri Jan  1 20:07:37 2027
+Saved lja ED-062-cb57ee 981s ok Fri Jan  1 20:07:51 2027
+Saved symmetric_only ED-046-940683 176s ok Fri Jan  1 20:08:12 2027
+Saved pchecker HC-012 678s ok Fri Jan  1 20:08:18 2027
+Saved symmetric_only ED-046 241s ok Fri Jan  1 20:08:28 2027
+Saved cdi_instruct ED-046 340s ok Fri Jan  1 20:09:45 2027
+Saved cdi_instruct RS-015-3ad28e 151s ok Fri Jan  1 20:10:08 2027
+Saved lja RS-038-6524bd 1066s ok Fri Jan  1 20:11:33 2027
+Saved symmetric_only RS-015 200s ok Fri Jan  1 20:11:38 2027
+Saved lja HC-012-b67e06 693s ok Fri Jan  1 20:11:54 2027
+Saved cdi_guard RS-015-3fea63 228s ok Fri Jan  1 20:12:15 2027
+Saved symmetric_only RS-015-792dcf 276s ok Fri Jan  1 20:12:27 2027
+Saved symmetric_only RS-015-3fea63 321s ok Fri Jan  1 20:12:34 2027
+Saved cdi_instruct HC-012 880s ok Fri Jan  1 20:13:03 2027
+Saved lja ED-046-940683 689s ok Fri Jan  1 20:13:22 2027
+Saved lja ED-046 672s ok Fri Jan  1 20:13:38 2027
+Saved pchecker RS-038-0e19b1 1057s ok Fri Jan  1 20:13:42 2027
+Saved cdi_guard RS-015-9d68ec 142s ok Fri Jan  1 20:14:56 2027
+Saved cdi_guard RS-015-3ad28e 217s ok Fri Jan  1 20:15:15 2027
+Saved pchecker ED-046 767s ok Fri Jan  1 20:15:36 2027
+Saved cdi_guard RS-015-792dcf 125s ok Fri Jan  1 20:15:43 2027
+Saved pchecker RS-015-792dcf 405s ok Fri Jan  1 20:16:30 2027
+Saved cdi_guard RS-015 253s ok Fri Jan  1 20:16:40 2027
+Saved cdi_instruct RS-015-9d68ec 245s ok Fri Jan  1 20:17:47 2027
+Saved lja RS-015-3fea63 576s ok Fri Jan  1 20:17:48 2027
+Saved lja HC-012 1061s ok Fri Jan  1 20:17:51 2027
+Saved pchecker ED-046-940683 756s ok Fri Jan  1 20:17:53 2027
+Saved cdi_instruct RS-015 190s ok Fri Jan  1 20:18:25 2027
+Saved lja RS-015 503s ok Fri Jan  1 20:18:31 2027
+Saved symmetric_only RS-015-9d68ec 192s ok Fri Jan  1 20:19:42 2027
+Saved symmetric_only RS-015-3ad28e 408s ok Fri Jan  1 20:19:51 2027
+Saved cdi_instruct RS-015-3fea63 236s ok Fri Jan  1 20:20:36 2027
+Saved symmetric_only ST-043-f9b81c 238s ok Fri Jan  1 20:22:24 2027
+Saved pchecker RS-015-9d68ec 660s ok Fri Jan  1 20:22:33 2027
+Saved cdi_instruct RS-015-792dcf 410s ok Fri Jan  1 20:22:34 2027
+Saved cdi_guard ST-043 253s ok Fri Jan  1 20:22:44 2027
+Saved pchecker RS-015 688s ok Fri Jan  1 20:23:23 2027
+Saved symmetric_only ST-043 335s ok Fri Jan  1 20:23:26 2027
+Saved lja RS-015-9d68ec 608s ok Fri Jan  1 20:23:31 2027
+Saved cdi_guard ST-043-f9b81c 251s ok Fri Jan  1 20:23:53 2027
+Saved cdi_instruct ST-043-f9b81c 181s ok Fri Jan  1 20:26:32 2027
+Saved symmetric_only ST-043-00a0a3 231s ok Fri Jan  1 20:26:35 2027
+Saved cdi_instruct ST-043-00a0a3 258s ok Fri Jan  1 20:26:51 2027
+Saved cdi_guard RS-013 183s ok Fri Jan  1 20:26:55 2027
+Saved cdi_guard ST-043-00a0a3 389s ok Fri Jan  1 20:27:05 2027
+Saved lja RS-015-792dcf 912s ok Fri Jan  1 20:27:27 2027
+Saved pchecker RS-015-3ad28e 613s ok Fri Jan  1 20:28:00 2027
+Saved cdi_instruct ST-043 447s ok Fri Jan  1 20:29:51 2027
+Saved symmetric_only RS-013-d9e5f0 199s ok Fri Jan  1 20:29:51 2027
+Saved pchecker ST-043-f9b81c 441s ok Fri Jan  1 20:30:46 2027
+Saved pchecker RS-015-3fea63 979s ok Fri Jan  1 20:31:15 2027
+Saved pchecker ST-043-00a0a3 839s ok Fri Jan  1 20:31:53 2027
+Saved cdi_instruct RS-013-63a339 342s ok Fri Jan  1 20:32:47 2027
+Saved lja RS-015-3ad28e 1054s ok Fri Jan  1 20:33:09 2027
+Saved symmetric_only RS-013 222s ok Fri Jan  1 20:33:32 2027
+Saved cdi_guard RS-013-d9e5f0 156s ok Fri Jan  1 20:33:51 2027
+Saved cdi_instruct RS-013 376s ok Fri Jan  1 20:34:16 2027
+Saved pchecker ST-043 754s ok Fri Jan  1 20:35:08 2027
+Saved cdi_guard RS-013-63a339 233s ok Fri Jan  1 20:35:46 2027
+Saved cdi_guard WP-044-ed11b3 135s ok Fri Jan  1 20:35:47 2027
+Saved lja ST-043-f9b81c 983s ok Fri Jan  1 20:36:14 2027
+Saved symmetric_only WP-044-62f5ad 146s ok Fri Jan  1 20:36:17 2027
+Saved symmetric_only RS-013-63a339 216s ok Fri Jan  1 20:36:24 2027
+Saved lja ST-043-00a0a3 1124s ok Fri Jan  1 20:36:32 2027
+Saved lja ST-043 844s ok Fri Jan  1 20:37:27 2027
+Saved cdi_instruct RS-013-d9e5f0 507s ok Fri Jan  1 20:38:18 2027
+Saved lja RS-013 657s ok Fri Jan  1 20:38:24 2027
+Saved pchecker RS-013-63a339 746s ok Fri Jan  1 20:39:01 2027
+Saved cdi_guard WP-044 145s ok Fri Jan  1 20:40:49 2027
+Saved cdi_guard WP-044-62f5ad 306s ok Fri Jan  1 20:40:52 2027
+Saved symmetric_only WP-044 171s ok Fri Jan  1 20:41:09 2027
+Saved cdi_instruct WP-044 309s ok Fri Jan  1 20:41:26 2027
+Saved pchecker RS-013-d9e5f0 917s ok Fri Jan  1 20:42:13 2027
+Saved symmetric_only WP-044-ed11b3 351s ok Fri Jan  1 20:43:19 2027
+Saved pchecker WP-044-62f5ad 555s ok Fri Jan  1 20:43:31 2027
+Saved pchecker WP-044-ed11b3 547s ok Fri Jan  1 20:44:15 2027
+Saved pchecker RS-013 1149s ok Fri Jan  1 20:46:00 2027
+Saved lja RS-013-d9e5f0 947s ok Fri Jan  1 20:46:33 2027
+Saved cdi_guard RS-006-250c20 262s ok Fri Jan  1 20:46:35 2027
+Saved pchecker WP-044 346s ok Fri Jan  1 20:46:35 2027
+Saved symmetric_only RS-006-250c20 184s ok Fri Jan  1 20:47:19 2027
+Saved symmetric_only RS-006 263s ok Fri Jan  1 20:47:54 2027
+Saved lja WP-044 722s ok Fri Jan  1 20:48:34 2027
+Saved cdi_instruct RS-006-250c20 316s ok Fri Jan  1 20:48:35 2027
+Saved cdi_guard PR-038 127s ok Fri Jan  1 20:48:42 2027
+Saved lja RS-013-63a339 952s ok Fri Jan  1 20:49:01 2027
+Saved cdi_guard RS-006 195s ok Fri Jan  1 20:49:15 2027
+Saved symmetric_only PR-038-2e0963 55s ok Fri Jan  1 20:49:29 2027
+Saved cdi_instruct WP-044-62f5ad 819s ok Fri Jan  1 20:49:53 2027
+Saved lja WP-044-ed11b3 849s ok Fri Jan  1 20:49:56 2027
+Saved symmetric_only PR-038-59ef3b 88s ok Fri Jan  1 20:50:57 2027
+Saved cdi_instruct PR-038-59ef3b 145s ok Fri Jan  1 20:51:07 2027
+Saved lja RS-006-250c20 588s ok Fri Jan  1 20:51:14 2027
+Saved cdi_instruct RS-006 648s ok Fri Jan  1 20:51:57 2027
+Saved cdi_guard PR-038-59ef3b 145s ok Fri Jan  1 20:52:21 2027
+Saved cdi_instruct WP-044-ed11b3 977s ok Fri Jan  1 20:52:41 2027
+Saved pchecker PR-038-59ef3b 267s ok Fri Jan  1 20:53:01 2027
+Saved cdi_guard PR-038-2e0963 128s ok Fri Jan  1 20:53:05 2027
+Saved symmetric_only PR-038 85s ok Fri Jan  1 20:53:22 2027
+Saved lja RS-006 785s ok Fri Jan  1 20:53:56 2027
+Saved pchecker PR-038 402s ok Fri Jan  1 20:54:00 2027
+Saved pchecker PR-038-2e0963 332s ok Fri Jan  1 20:54:33 2027
+Saved pchecker RS-006 496s ok Fri Jan  1 20:54:51 2027
+Saved cdi_guard ST-049-d07555 169s ok Fri Jan  1 20:55:10 2027
+Saved cdi_instruct PR-038 247s ok Fri Jan  1 20:55:14 2027
+Saved cdi_instruct PR-038-2e0963 322s ok Fri Jan  1 20:55:16 2027
+Saved symmetric_only ST-049 136s ok Fri Jan  1 20:55:21 2027
+Saved lja WP-044-62f5ad 989s ok Fri Jan  1 20:55:30 2027
+Saved symmetric_only HC-044 91s ok Fri Jan  1 20:56:47 2027
+Saved symmetric_only ST-049-d07555 158s ok Fri Jan  1 20:57:11 2027
+Saved pchecker RS-006-250c20 640s ok Fri Jan  1 20:57:13 2027
+Saved cdi_guard ST-049 193s ok Fri Jan  1 20:57:14 2027
+Saved symmetric_only HC-044-1007c5 155s ok Fri Jan  1 20:57:55 2027
+Saved cdi_guard HC-044-1007c5 178s ok Fri Jan  1 20:58:12 2027
+Saved cdi_instruct ST-049-d07555 263s ok Fri Jan  1 20:58:19 2027
+Saved symmetric_only HC-044-5a4741 132s ok Fri Jan  1 20:59:26 2027
+Saved lja PR-038 698s ok Fri Jan  1 20:59:32 2027
+Saved cdi_instruct HC-044-99e58e 198s ok Fri Jan  1 21:00:29 2027
+Saved pchecker ST-049 461s ok Fri Jan  1 21:00:42 2027
+Saved pchecker ST-049-d07555 339s ok Fri Jan  1 21:00:50 2027
+Saved cdi_instruct HC-044-5a4741 204s ok Fri Jan  1 21:01:43 2027
+Saved cdi_instruct HC-044 295s ok Fri Jan  1 21:02:09 2027
+Saved symmetric_only HC-044-99e58e 123s ok Fri Jan  1 21:02:45 2027
+Saved cdi_instruct ST-049 479s ok Fri Jan  1 21:02:50 2027
+Saved cdi_guard HC-044 125s ok Fri Jan  1 21:02:54 2027
+Saved cdi_guard HC-044-99e58e 253s ok Fri Jan  1 21:03:45 2027
+Saved lja PR-038-2e0963 927s ok Fri Jan  1 21:04:42 2027
+Saved cdi_guard RS-031-16fad6 120s ok Fri Jan  1 21:04:54 2027
+Saved pchecker HC-044-1007c5 344s ok Fri Jan  1 21:05:10 2027
+Saved cdi_instruct HC-044-1007c5 187s ok Fri Jan  1 21:05:57 2027
+Saved pchecker HC-044-5a4741 484s ok Fri Jan  1 21:05:59 2027
+Saved cdi_guard HC-044-5a4741 267s ok Fri Jan  1 21:06:10 2027
+Saved lja HC-044-99e58e 646s ok Fri Jan  1 21:06:16 2027
+Saved lja ST-049 806s ok Fri Jan  1 21:06:48 2027
+Saved pchecker HC-044 522s ok Fri Jan  1 21:06:54 2027
+Saved lja PR-038-59ef3b 970s ok Fri Jan  1 21:07:24 2027
+Saved cdi_guard RS-031 182s ok Fri Jan  1 21:07:44 2027
+Saved cdi_guard RS-031-18019e 278s ok Fri Jan  1 21:08:23 2027
+Saved pchecker HC-044-99e58e 756s ok Fri Jan  1 21:09:23 2027
+Saved symmetric_only RS-031-d4d973 156s ok Fri Jan  1 21:09:23 2027
+Saved cdi_guard RS-031-56ba64 181s ok Fri Jan  1 21:09:55 2027
+Saved symmetric_only RS-031-16fad6 175s ok Fri Jan  1 21:10:40 2027
+Saved lja ST-049-d07555 1088s ok Fri Jan  1 21:10:49 2027
+Saved cdi_instruct RS-031 392s ok Fri Jan  1 21:11:42 2027
+Saved lja HC-044-5a4741 541s ok Fri Jan  1 21:11:45 2027
+Saved symmetric_only RS-031-56ba64 66s ok Fri Jan  1 21:12:51 2027
+Saved pchecker RS-031-d4d973 440s ok Fri Jan  1 21:13:17 2027
+Saved pchecker RS-031-18019e 434s ok Fri Jan  1 21:13:24 2027
+Saved symmetric_only RS-031-18019e 122s ok Fri Jan  1 21:13:44 2027
+Saved lja HC-044 724s ok Fri Jan  1 21:14:12 2027
+Saved symmetric_only RS-031 69s ok Fri Jan  1 21:14:53 2027
+Saved lja RS-031-56ba64 538s ok Fri Jan  1 21:15:14 2027
+Saved pchecker ST-046 67s ok Fri Jan  1 21:16:00 2027
+Saved cdi_instruct RS-031-16fad6 383s ok Fri Jan  1 21:16:18 2027
+Saved lja HC-044-1007c5 981s ok Fri Jan  1 21:16:50 2027
+Saved cdi_instruct RS-031-18019e 381s ok Fri Jan  1 21:17:10 2027
+Saved symmetric_only ST-046 194s ok Fri Jan  1 21:17:27 2027
+Saved lja RS-031-16fad6 695s ok Fri Jan  1 21:17:34 2027
+Saved cdi_instruct RS-031-d4d973 259s ok Fri Jan  1 21:17:36 2027
+Saved cdi_instruct RS-031-56ba64 294s ok Fri Jan  1 21:17:44 2027
+Saved lja RS-031-d4d973 774s ok Fri Jan  1 21:17:48 2027

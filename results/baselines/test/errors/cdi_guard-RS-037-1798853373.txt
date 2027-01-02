@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/mnt/lagarza3/Privacy_Audit/results/baselines/test/code/run.py", line 360, in worker
+    self.save(job, e)
+  File "/mnt/lagarza3/Privacy_Audit/results/baselines/test/code/run.py", line 293, in save
+    self.estimate()
+  File "/mnt/lagarza3/Privacy_Audit/results/baselines/test/code/run.py", line 334, in estimate
+    ratio = sum(e["latency_s"] for e in seen) / sum(mean(dev[e["condition"]]) for e in seen)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/lagarza3/Privacy_Audit/results/baselines/test/code/run.py", line 334, in <genexpr>
+    ratio = sum(e["latency_s"] for e in seen) / sum(mean(dev[e["condition"]]) for e in seen)
+                                                         ~~~^^^^^^^^^^^^^^^^
+KeyError: 'pchecker'

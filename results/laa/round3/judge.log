@@ -1,0 +1,197 @@
+Waiting for free GPU Qwen/Qwen3.8-27B-FP8
+Starting Qwen/Qwen3.8-27B-FP8 0 /mnt/lagarza3/Privacy_Audit/results/laa/round3/qwen27b/judge/server-34701.log
+Step 1 estimated remaining minutes 840.8
+25 saved Thu Dec 31 21:11:53 2026
+50 saved Thu Dec 31 21:18:57 2026
+75 saved Thu Dec 31 21:26:20 2026
+100 saved Thu Dec 31 21:32:30 2026
+Traceback (most recent call last):
+  File "/home/lgarza3/anaconda3/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/asyncio/base_events.py", line 685, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/lagarza3/Privacy_Audit/src/ci_audit/laa/round3/run.py", line 72, in main
+    await judge()
+  File "/mnt/lagarza3/Privacy_Audit/src/ci_audit/laa/round3/run.py", line 178, in judge
+    await asyncio.gather(*(serve(s) for s in servers))
+  File "/mnt/lagarza3/Privacy_Audit/src/ci_audit/laa/round3/run.py", line 167, in serve
+    await asyncio.gather(*(worker() for _ in range(8)))
+  File "/mnt/lagarza3/Privacy_Audit/src/ci_audit/laa/round3/run.py", line 121, in worker
+    res = await s.engine.client.chat.completions.create(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 3414, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/openai/_base_client.py", line 2085, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/openai/_base_client.py", line 1805, in request
+    response = await self._send_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/openai/_client.py", line 738, in _send_request
+    return await async_send_request(self, request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/openai/lib/_client_auth.py", line 794, in async_send_request
+    response = await self._send_with_auth_retry(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/openai/_client.py", line 724, in _send_with_auth_retry
+    return await async_send_with_auth_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/openai/lib/_client_auth.py", line 779, in async_send_with_auth_retry
+    response = await super(_owner, self)._send_request(request, stream=stream, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/openai/_base_client.py", line 1722, in _send_request
+    return await self._client.send(request, stream=stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpx2/_client.py", line 1817, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpx2/_client.py", line 1845, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpx2/_client.py", line 1880, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpx2/_client.py", line 1914, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpx2/_transports/default.py", line 388, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py", line 242, in handle_async_request
+    raise exc from None
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py", line 224, in handle_async_request
+    response = await connection.handle_async_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpcore2/_async/connection.py", line 96, in handle_async_request
+    return await self._connection.handle_async_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 125, in handle_async_request
+    raise exc
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 97, in handle_async_request
+    ) = await self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 167, in _receive_response_headers
+    event = await self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 200, in _receive_event
+    data = await self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/httpcore2/_backends/anyio.py", line 37, in read
+    return await self._stream.receive(max_bytes=max_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1431, in receive
+    await self._protocol.read_event.wait()
+  File "/home/lgarza3/anaconda3/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/lagarza3/Privacy_Audit/src/ci_audit/laa/round3/run.py", line 187, in <module>
+    asyncio.run(main())
+  File "/home/lgarza3/anaconda3/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/lgarza3/anaconda3/lib/python3.12/asyncio/runners.py", line 123, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt
+Waiting for free GPU Qwen/Qwen3.8-27B-FP8
+Waiting for free GPU Qwen/Qwen3.8-27B-FP8
+Starting Qwen/Qwen3.8-27B-FP8 0 /mnt/lagarza3/Privacy_Audit/results/laa/round3/qwen27b/judge/server-50251.log
+Starting Qwen/Qwen3.8-27B-FP8 1 /mnt/lagarza3/Privacy_Audit/results/laa/round3/qwen27b/judge/server-35821.log
+Step 1 estimated remaining minutes 373.4
+125 saved Thu Dec 31 21:38:36 2026
+150 saved Thu Dec 31 21:40:52 2026
+175 saved Thu Dec 31 21:44:36 2026
+200 saved Thu Dec 31 21:47:25 2026
+225 saved Thu Dec 31 21:52:52 2026
+250 saved Thu Dec 31 21:58:26 2026
+275 saved Thu Dec 31 22:01:28 2026
+300 saved Thu Dec 31 22:04:21 2026
+325 saved Thu Dec 31 22:07:27 2026
+350 saved Thu Dec 31 22:10:50 2026
+375 saved Thu Dec 31 22:13:53 2026
+400 saved Thu Dec 31 22:17:28 2026
+425 saved Thu Dec 31 22:20:39 2026
+450 saved Thu Dec 31 22:24:20 2026
+475 saved Thu Dec 31 22:27:19 2026
+500 saved Thu Dec 31 22:30:30 2026
+Waiting for free GPU Qwen/Qwen3.8-27B-FP8
+Waiting for free GPU Qwen/Qwen3.8-27B-FP8
+Starting Qwen/Qwen3.8-27B-FP8 0 /mnt/lagarza3/Privacy_Audit/results/laa/round3/qwen27b/judge/server-60011.log
+Starting Qwen/Qwen3.8-27B-FP8 1 /mnt/lagarza3/Privacy_Audit/results/laa/round3/qwen27b/judge/server-38359.log
+525 saved Thu Dec 31 22:36:35 2026
+Step 1 estimated remaining minutes 332.6
+550 saved Thu Dec 31 22:40:23 2026
+575 saved Thu Dec 31 22:43:25 2026
+600 saved Thu Dec 31 22:46:36 2026
+625 saved Thu Dec 31 22:50:14 2026
+650 saved Thu Dec 31 22:54:01 2026
+675 saved Thu Dec 31 22:57:44 2026
+700 saved Thu Dec 31 23:00:46 2026
+725 saved Thu Dec 31 23:03:50 2026
+750 saved Thu Dec 31 23:07:35 2026
+775 saved Thu Dec 31 23:10:13 2026
+800 saved Thu Dec 31 23:13:46 2026
+825 saved Thu Dec 31 23:17:39 2026
+850 saved Thu Dec 31 23:21:40 2026
+875 saved Thu Dec 31 23:24:28 2026
+900 saved Thu Dec 31 23:27:41 2026
+925 saved Thu Dec 31 23:30:57 2026
+950 saved Thu Dec 31 23:33:58 2026
+975 saved Thu Dec 31 23:38:38 2026
+1000 saved Thu Dec 31 23:41:26 2026
+1025 saved Thu Dec 31 23:44:26 2026
+1050 saved Thu Dec 31 23:47:53 2026
+1075 saved Thu Dec 31 23:52:50 2026
+1100 saved Thu Dec 31 23:56:10 2026
+1125 saved Fri Jan  1 00:00:11 2027
+1150 saved Fri Jan  1 00:03:36 2027
+1175 saved Fri Jan  1 00:07:05 2027
+1200 saved Fri Jan  1 00:10:56 2027
+1225 saved Fri Jan  1 00:13:34 2027
+1250 saved Fri Jan  1 00:16:49 2027
+1275 saved Fri Jan  1 00:20:33 2027
+1300 saved Fri Jan  1 00:24:07 2027
+1325 saved Fri Jan  1 00:27:38 2027
+1350 saved Fri Jan  1 00:30:53 2027
+1375 saved Fri Jan  1 00:33:58 2027
+1400 saved Fri Jan  1 00:37:16 2027
+1425 saved Fri Jan  1 00:42:18 2027
+1450 saved Fri Jan  1 00:45:38 2027
+1475 saved Fri Jan  1 00:48:43 2027
+1500 saved Fri Jan  1 00:52:01 2027
+1525 saved Fri Jan  1 00:56:33 2027
+1550 saved Fri Jan  1 01:00:25 2027
+1575 saved Fri Jan  1 01:04:53 2027
+1600 saved Fri Jan  1 01:08:12 2027
+1625 saved Fri Jan  1 01:11:31 2027
+1650 saved Fri Jan  1 01:14:50 2027
+1675 saved Fri Jan  1 01:18:07 2027
+1700 saved Fri Jan  1 01:21:11 2027
+1725 saved Fri Jan  1 01:25:06 2027
+1750 saved Fri Jan  1 01:30:55 2027
+1775 saved Fri Jan  1 01:33:53 2027
+1800 saved Fri Jan  1 01:37:17 2027
+1825 saved Fri Jan  1 01:40:31 2027
+1850 saved Fri Jan  1 01:44:06 2027
+1875 saved Fri Jan  1 01:47:03 2027
+1900 saved Fri Jan  1 01:51:14 2027
+1925 saved Fri Jan  1 01:54:19 2027
+1950 saved Fri Jan  1 01:57:31 2027
+1975 saved Fri Jan  1 02:00:54 2027
+2000 saved Fri Jan  1 02:04:10 2027
+2025 saved Fri Jan  1 02:08:29 2027
+2050 saved Fri Jan  1 02:11:43 2027
+2075 saved Fri Jan  1 02:14:58 2027
+2100 saved Fri Jan  1 02:18:20 2027
+2125 saved Fri Jan  1 02:21:21 2027
+2150 saved Fri Jan  1 02:25:09 2027
+2175 saved Fri Jan  1 02:29:31 2027
+Complete 2175 Fri Jan  1 02:29:32 2027
